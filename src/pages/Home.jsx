@@ -12,6 +12,9 @@ import Button from '../components/ui/Button'
 import OutlineButton from '../components/ui/OutlineButton'
 import Tag from '../components/ui/Tag'
 import { Link } from 'react-router-dom'
+import SocialLink from '../components/ui/SocialLink'
+import { useSocials } from '../hooks/useSocials'
+import avatar from '../assets/images/avatar.svg'
 
 export default function Home() {
   const { data: profile } = useProfile()
@@ -22,24 +25,55 @@ export default function Home() {
   const { data: certifications = [] } = useCertifications()
   const { data: streams } = useStreams()
   const { data: contributions } = useContributions()
+  const { data: socials = [] } = useSocials()
   const featuredProjects = projects.filter((project) => project.featured)
 
   return (
     <Container as="div" className="space-y-12 px-4 pb-16 sm:px-6">
-      <section className="flex flex-col items-center pt-12 text-center sm:pt-16">
-        {profile?.avatar && <img src={profile.avatar} alt="" className="mb-6 size-28 rounded-full object-cover" />}
-        <h1 className="font-heading text-display text-text-heading">{profile?.name}</h1>
-        <p className="mt-2 font-body text-body-lg text-text-body">{profile?.headline?.join(' • ')}</p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-          {profile?.availableForHire && <Button>{profile.availableForHire ? 'Available for Hire' : ''}</Button>}
-          {profile?.email && <Button href={`mailto:${profile.email}`}>Email Me</Button>}
+      <section className="mx-auto w-full max-w-5xl">
+        <div className="relative flex h-60 items-center justify-center border-x border-transparent bg-hero-banner opacity-50 [border-image:linear-gradient(to_bottom,transparent,var(--color-border-default))_1] dark:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark))_1]">
+          <img
+            src={avatar}
+            alt="Desk avatar illustration"
+            width="121"
+            height="144"
+            className="h-28 w-auto mask-[linear-gradient(to_bottom,black,transparent)] sm:h-36"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-hero-lines" aria-hidden="true" />
         </div>
-        {profile?.funSidePrompt && (
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <p className="font-body text-body-lg text-text-body">{profile.funSidePrompt}</p>
-            <Button href="/interesting">{profile.funSideCta}</Button>
+        <div className="flex min-h-[314px] flex-col items-start border-x border-transparent px-3 pt-6 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
+          <h1 className="font-heading text-display leading-10 font-bold text-text-strong">{profile?.name}</h1>
+          <p className="pt-2 font-heading text-hero-title leading-7 font-normal text-text-muted">
+            {profile?.headline?.join(' • ')}
+          </p>
+          <div className="mt-5 flex min-h-7 flex-wrap items-center gap-2">
+            {profile?.availableForHire && <Button>Available for Hire</Button>}
+            {profile?.availableForHire && (
+              <span className="font-heading text-body-lg leading-7 font-thin text-text-subtle">or</span>
+            )}
+            <Button href={profile?.email ? `mailto:${profile.email}` : undefined}>Email Me</Button>
           </div>
-        )}
+          {profile?.funSidePrompt && (
+            <div className="mt-6 flex min-h-14 flex-wrap items-center gap-5 sm:gap-[57.42px]">
+              <p className="font-heading text-hero-title leading-7 font-thin tracking-[1px] text-text-subtle">
+                {profile.funSidePrompt}
+              </p>
+              <Button
+                href="/interesting"
+                className="h-10 w-[200px] rounded-[10.4px] border-2 border-brand-fun bg-bg-button-fixed px-[16.8px] py-[8.4px] text-fun-side leading-6 tracking-[1px] text-text-button-fixed shadow-[0_3px_0_0_var(--color-brand-fun),0_12px_18px_-8px_var(--color-brand-fun-shadow-soft)] transition-none"
+              >
+                {profile.funSideCta}
+              </Button>
+            </div>
+          )}
+          {socials.length > 0 && (
+            <div className="mt-0 flex min-h-[78px] w-full flex-wrap items-center justify-center gap-x-8 gap-y-2 border-y border-border-default py-3 sm:h-[78px] sm:flex-nowrap">
+              {socials.map((social) => (
+                <SocialLink key={social.id} {...social} />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       {career.length > 0 && <section>
