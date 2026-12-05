@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
-/* Class-based dark mode: `dark:` utilities apply under <html class="dark">. */
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Class-based dark mode: `dark:` utilities apply under <html class="dark">.
+ * A `.light` element forces light mode for its subtree.
+ */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
 
 /*
  * Design tokens from Figma file 7dJAW9XMgYgocwcqsaUmyX.
@@ -10,6 +13,7 @@
  */
 @theme static {
   /* Fonts */
+  --font-heading: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -45,6 +49,10 @@
   --text-display--line-height: 2.5rem;
   --text-heading: 1.5rem;             /* Heading/Section 24/32 Manrope 600 */
   --text-heading--line-height: 2rem;
+  --text-section: 1.5rem;
+  --text-section--line-height: 2rem;
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: 1.25rem;
   --text-card: 1.125rem;              /* Heading/Card   18/28 Manrope 700 */
   --text-card--line-height: 1.75rem;
   --text-body-lg: 1rem;               /* Body/Large (+ Medium) 16/24 */
@@ -82,6 +90,30 @@
   --color-border-strong: #71717a;
   --color-border-subtle: #90909266;
   --color-border-faint: #e7d2f91a;
+}
+
+/* Same values as the Light mode in @theme, so a .light subtree stays light inside html.dark. */
+.light {
+  --color-bg-page: #ffffff;
+  --color-bg-muted: #e4e4e7;
+  --color-bg-inverse: #000000;
+  --color-bg-grid-cell: #9ca3af33;
+  --color-bg-grid-cell-faint: #9ca3af0d;
+  --color-text-primary: #06030a;
+  --color-text-heading: #18181b;
+  --color-text-body: #475569;
+  --color-text-secondary: #909097;
+  --color-text-muted: #909092;
+  --color-text-strong: #3f3f46;
+  --color-text-accent: #3f3f47;
+  --color-text-eyebrow: #7f833a;
+  --color-text-subtle: #a1a1aa;
+  --color-text-on-inverse: #ffffff;
+  --color-text-danger: #cd0000;
+  --color-border-default: #e4e4e7;
+  --color-border-strong: #71717a;
+  --color-border-subtle: #90909266;
+  --color-border-faint: #f4f4f5;
 }
 
 @layer base {

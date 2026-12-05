@@ -10,12 +10,12 @@ const realApi = {
   getCareer: () => apiClient.get('/career'),
   getSkills: () => apiClient.get('/skills'),
   getProjects: () => apiClient.get('/projects'),
-  getProjectBySlug: (slug) => apiClient.get(`/projects/${slug}`),
+  getProjectBySlug: (slug) => apiClient.get(`/projects/${encodeURIComponent(slug)}`),
   getBlogs: () => apiClient.get('/blogs'),
-  getBlogBySlug: (slug) => apiClient.get(`/blogs/${slug}`),
+  getBlogBySlug: (slug) => apiClient.get(`/blogs/${encodeURIComponent(slug)}`),
   getCertifications: () => apiClient.get('/certifications'),
   getStreams: () => apiClient.get('/streams'),
-  getContributions: () => apiClient.get('/contributions'),
+  getContributions: () => apiClient.get('/github/contributions'),
 }
 
 export const api = usingFakeApi ? fakeApi : realApi

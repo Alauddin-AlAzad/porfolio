@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const STORAGE_KEY = 'theme'
+const STORAGE_KEY = 'portfolio-theme'
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light'
