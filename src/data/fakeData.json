@@ -120,41 +120,35 @@
       "links": {}
     }
   ],
-  "skills": [
-    {
-      "category": "Web Development",
-      "items": [
-        "Python",
-        "TypeScript",
-        "JavaScript",
-        "ReactJS",
-        "NextJS",
-        "Node.js",
-        "PostgreSQL",
-        "Git"
-      ]
-    },
-    {
-      "category": "ML / AI",
-      "items": [
-        "Machine Learning",
-        "Deep Learning",
-        "Generative AI",
-        "NLP",
-        "Embeddings",
-        "AI Evaluation",
-        "PyTorch",
-        "NumPy",
-        "Pandas",
-        "LangChain",
-        "LLM APIs",
-        "RAG",
-        "Semantic Search",
-        "PostgreSQL / pgvector",
-        "FastAPI"
-      ]
-    }
-  ],
+  "skills": {
+    "web": [
+      { "name": "Python", "value": 85 },
+      { "name": "TypeScript", "value": 95 },
+      { "name": "JavaScript", "value": 100 },
+      { "name": "ReactJS", "value": 85 },
+      { "name": "NextJS", "value": 80 },
+      { "name": "Node.js", "value": 75 },
+      { "name": "PostgreSQL", "value": 70 },
+      { "name": "Git", "value": 100 }
+    ],
+    "ml": [
+      { "name": "Machine Learning", "value": 100 },
+      { "name": "Deep Learning", "value": 100 },
+      { "name": "Generative AI", "value": 94 },
+      { "name": "NLP", "value": 100 },
+      { "name": "Embeddings", "value": 89 },
+      { "name": "AI Evaluation", "value": 78 },
+      { "name": "PyTorch", "value": 89 },
+      { "name": "NumPy", "value": 89 },
+      { "name": "Pandas", "value": 88 },
+      { "name": "LangChain", "value": 77 },
+      { "name": "LLM APIs", "value": 94 },
+      { "name": "RAG", "value": 94 },
+      { "name": "Semantic Search", "value": 78 },
+      { "name": "PostgreSQL / pgvector", "value": 78 },
+      { "name": "FastAPI", "value": 78 }
+    ]
+  },
   "projects": [
     {
       "id": 1,

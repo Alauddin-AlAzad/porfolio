@@ -71,6 +71,11 @@
   --text-caption--line-height: normal;
   --color-brand-fun: #312e81;
   --color-brand-fun-shadow: #4f46e5;
+  --color-radar-glow-light: #e4e4e7;
+  --background-image-skills-glow-light: radial-gradient(ellipse, color-mix(in srgb, var(--color-radar-glow-light) 80%, transparent), transparent 72%);
+  --color-radar-glow-dark-top: #a1a1aa;
+  --color-radar-glow-dark-bottom: #72523f;
+  --background-image-radar-glow-dark: linear-gradient(to bottom, var(--color-radar-glow-dark-top), var(--color-radar-glow-dark-bottom));
   --color-career-selected: #f97316;
   --color-career-line: #c0c0c0;
   --color-mountain-dark: #d7c6f7;

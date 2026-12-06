@@ -1,6 +1,6 @@
 import { useProfile } from '../hooks/useProfile'
 import Career from '../components/home/Career'
-import { useSkills } from '../hooks/useSkills'
+import Skills from '../components/home/Skills'
 import { useProjects } from '../hooks/useProjects'
 import { useBlogs } from '../hooks/useBlogs'
 import { useCertifications } from '../hooks/useCertifications'
@@ -18,7 +18,6 @@ import avatar from '../assets/images/avatar.svg'
 
 export default function Home() {
   const { data: profile } = useProfile()
-  const { data: skills = [] } = useSkills()
   const { data: projects = [] } = useProjects()
   const { data: blogs = [] } = useBlogs()
   const { data: certifications = [] } = useCertifications()
@@ -77,19 +76,7 @@ export default function Home() {
 
       <Career />
 
-      {skills.length > 0 && <section>
-        <SectionHeader eyebrow="Core" title="Skills" />
-        <div className="mt-5 grid gap-6 sm:grid-cols-2">
-          {skills.map((group) => (
-            <div key={group.category}>
-              <h3 className="mb-3 font-heading text-card text-text-heading">{group.category}</h3>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((skill) => <Tag key={skill}>{skill}</Tag>)}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>}
+      <Skills />
 
       {featuredProjects.length > 0 && <section>
         <SectionHeader eyebrow="Selected Work" title="Projects" action={<Link to="/projects"><OutlineButton>Show All Projects</OutlineButton></Link>} />
