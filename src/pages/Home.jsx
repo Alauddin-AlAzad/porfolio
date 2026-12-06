@@ -1,7 +1,7 @@
 import { useProfile } from '../hooks/useProfile'
 import Career from '../components/home/Career'
+import FeaturedProjects from '../components/home/FeaturedProjects'
 import Skills from '../components/home/Skills'
-import { useProjects } from '../hooks/useProjects'
 import { useBlogs } from '../hooks/useBlogs'
 import { useCertifications } from '../hooks/useCertifications'
 import { useStreams } from '../hooks/useStreams'
@@ -10,7 +10,6 @@ import Container from '../components/layout/Container'
 import SectionHeader from '../components/ui/SectionHeader'
 import Button from '../components/ui/Button'
 import OutlineButton from '../components/ui/OutlineButton'
-import Tag from '../components/ui/Tag'
 import { Link } from 'react-router-dom'
 import SocialLink from '../components/ui/SocialLink'
 import { useSocials } from '../hooks/useSocials'
@@ -18,13 +17,11 @@ import avatar from '../assets/images/avatar.svg'
 
 export default function Home() {
   const { data: profile } = useProfile()
-  const { data: projects = [] } = useProjects()
   const { data: blogs = [] } = useBlogs()
   const { data: certifications = [] } = useCertifications()
   const { data: streams } = useStreams()
   const { data: contributions } = useContributions()
   const { data: socials = [] } = useSocials()
-  const featuredProjects = projects.filter((project) => project.featured)
 
   return (
     <Container as="div" className="space-y-12 px-4 pb-16 sm:px-6">
@@ -78,18 +75,7 @@ export default function Home() {
 
       <Skills />
 
-      {featuredProjects.length > 0 && <section>
-        <SectionHeader eyebrow="Selected Work" title="Projects" action={<Link to="/projects"><OutlineButton>Show All Projects</OutlineButton></Link>} />
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <article key={project.id} className="rounded-lg border border-border-default p-5">
-              <h3 className="font-heading text-card text-text-heading">{project.title}</h3>
-              {project.description && <p className="mt-2 font-body text-body text-text-body">{project.description}</p>}
-              <div className="mt-4 flex flex-wrap gap-2">{project.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-            </article>
-          ))}
-        </div>
-      </section>}
+      <FeaturedProjects />
 
       {blogs.length > 0 && <section>
         <SectionHeader eyebrow="Writing" title="Blogs" action={<Link to="/blogs"><OutlineButton>View All Blogs</OutlineButton></Link>} />

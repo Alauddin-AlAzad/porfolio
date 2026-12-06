@@ -76,6 +76,7 @@
   --color-radar-glow-dark-top: #a1a1aa;
   --color-radar-glow-dark-bottom: #72523f;
   --background-image-radar-glow-dark: linear-gradient(to bottom, var(--color-radar-glow-dark-top), var(--color-radar-glow-dark-bottom));
+  --background-image-project-hatch: repeating-linear-gradient(135deg, transparent 0 2px, var(--color-border-faint) 2px 3px);
   --color-career-selected: #f97316;
   --color-career-line: #c0c0c0;
   --color-mountain-dark: #d7c6f7;
