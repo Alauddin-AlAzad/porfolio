@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useCareer } from '../../hooks/useCareer'
 import { useProfile } from '../../hooks/useProfile'
 import Container from '../layout/Container'
@@ -7,17 +7,22 @@ import OutlineButton from '../ui/OutlineButton'
 import { FileDownloadIcon, LinkedInIcon, RecordIcon, TwitterIcon, WebsiteIcon } from '../ui/icons'
 import mountains from '../../assets/images/mountains.svg?url'
 
+const PLOT = { width: 1022, height: 276, containerHeight: 572 }
 const PEAKS = [
-  { x: 12.5, top: 110, guide: 200 },
-  { x: 31, top: 221, guide: 60 },
-  { x: 38.6, top: 253.75, guide: 30 },
-  { x: 56, top: 329.66, guide: 30 },
-  { x: 68.5, top: 285.48, guide: 30 },
-  { x: 81, top: 238.56, guide: 30 },
+  { x: 127.86, y: 14.05, cardTop: 110 },
+  { x: 316.92, y: 25, cardTop: 221 },
+  { x: 393.58, y: 27.75, cardTop: 253.75 },
+  { x: 572.42, y: 103.66, cardTop: 329.66 },
+  { x: 700.17, y: 59.48, cardTop: 285.48 },
+  { x: 827.92, y: 27.44, cardTop: 238.56 },
 ]
 
 function formatDates(item) {
   return [item.start, item.end].filter(Boolean).join(' - ')
+}
+
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max)
 }
 
 function CareerCard({ item }) {
@@ -29,14 +34,14 @@ function CareerCard({ item }) {
   const dates = formatDates(item)
 
   return (
-    <article className="relative z-10 w-full max-w-[316px] rounded bg-bg-page p-2 text-text-body shadow-lg sm:absolute sm:left-1/2 sm:top-0 sm:-translate-x-1/2">
-      <div className="flex items-center gap-4">
+    <article className="relative z-10 w-full max-w-[316px] rounded bg-bg-page p-2 text-text-body shadow-lg">
+      <div className="flex items-start gap-4">
         <div className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-md bg-bg-muted text-caption font-bold text-text-strong">
           {item.logo ? <img src={item.logo} alt="" className="size-full object-cover" /> : item.organization?.charAt(0)}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <h3 className="truncate font-heading text-label font-bold leading-4 text-text-strong">{item.organization}</h3>
+          <div className="flex flex-wrap items-start gap-2">
+            <h3 className="min-w-0 flex-1 whitespace-normal break-words font-heading text-label font-bold leading-4 text-text-strong">{item.organization}</h3>
             <div className="flex shrink-0 items-center gap-2 text-text-muted">
               {links.map(({ key, href, Icon, label }) => (
                 href ? (
@@ -64,7 +69,23 @@ export default function Career() {
   const { data: career = [] } = useCareer()
   const { data: profile } = useProfile()
   const [selectedId, setSelectedId] = useState(null)
+  const [plotSize, setPlotSize] = useState({ width: PLOT.width, height: PLOT.containerHeight })
+  const plotRef = useRef(null)
   const selected = career.find((item) => item.id === selectedId) ?? career[0]
+  const plotTop = plotSize.height - PLOT.height * plotSize.height / PLOT.containerHeight
+  const cardWidth = Math.min(316, Math.max(0, plotSize.width - 16))
+  const selectedPeak = PEAKS[career.findIndex((item) => item.id === selected?.id)] ?? PEAKS[0]
+  const selectedCardLeft = selectedPeak
+    ? clamp(selectedPeak.x * plotSize.width / PLOT.width - cardWidth / 2, 8, plotSize.width - cardWidth - 8)
+    : 8
+
+  useEffect(() => {
+    const plot = plotRef.current
+    if (!plot) return undefined
+    const observer = new ResizeObserver(([entry]) => setPlotSize({ width: entry.contentRect.width, height: entry.contentRect.height }))
+    observer.observe(plot)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <Container as="section" className="px-3">
@@ -86,8 +107,8 @@ export default function Career() {
       </header>
 
 
-      <div className="relative isolate mt-4 min-h-[572px] overflow-hidden border-x border-transparent [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1]">
-        <div className="absolute inset-x-0 bottom-0 h-[276px] bg-text-strong dark:bg-mountain-dark" style={{ maskImage: `url(${mountains})`, WebkitMaskImage: `url(${mountains})`, maskPosition: 'center bottom', WebkitMaskPosition: 'center bottom', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }} aria-hidden="true" />
+      <div ref={plotRef} className="relative isolate mt-4 h-[572px] overflow-visible border-x border-transparent [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1]">
+        <div className="absolute inset-x-0 bottom-0 h-[276px] bg-text-secondary/70 dark:bg-mountain-dark" style={{ maskImage: `url(${mountains})`, WebkitMaskImage: `url(${mountains})`, maskPosition: 'center bottom', WebkitMaskPosition: 'center bottom', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }} aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-hero-lines" aria-hidden="true" />
 
         <div className="relative z-10 px-2 pt-2 sm:hidden">
@@ -103,27 +124,36 @@ export default function Career() {
         </div>
 
         {career.map((item, index) => {
-          const peak = PEAKS[index] ?? { x: 12 + index * 12, top: 300, guide: 30 }
+          const peak = PEAKS[index] ?? { x: 12 + index * 12, y: 120, cardTop: 300 }
           const active = selected?.id === item.id
           const dates = formatDates(item)
+          const x = peak.x * plotWidth / PLOT.width
+          const renderedPlotHeight = PLOT.height * plotSize.height / PLOT.containerHeight
+          const tipY = plotTop + peak.y * renderedPlotHeight / PLOT.height
+          const labelHeight = 36
+          const lineTop = active ? peak.cardTop : peak.cardTop + labelHeight
+          const lineHeight = Math.max(0, tipY - lineTop)
+          const labelWidth = Math.min(242, plotWidth - 16)
+          const labelLeft = clamp(x - labelWidth / 2, 8, plotWidth - labelWidth - 8)
 
           return (
-            <div key={item.id} className="absolute hidden sm:block" style={{ left: `${peak.x}%`, top: peak.top }}>
-              <span className={`absolute left-1/2 top-0 w-px -translate-x-1/2 ${active ? 'bg-career-selected' : 'bg-career-line'}`} style={{ height: active ? 200 : peak.guide }} aria-hidden="true" />
-              {active ? (
-                <div className="absolute left-1/2 top-0 z-20 w-[316px] -translate-x-1/2">
-                  <CareerCard item={item} />
-                </div>
-              ) : (
-                <button type="button" aria-pressed="false" onClick={() => setSelectedId(item.id)} className="absolute left-1/2 top-[-40px] z-10 inline-flex max-w-[242px] -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded border border-border-default bg-bg-page px-2 py-2 font-heading text-label font-medium text-text-strong shadow-sm opacity-80 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-border-strong">
+            <div key={item.id} className="absolute hidden sm:block" style={{ left: x, top: 0 }}>
+              <span className={`absolute left-0 top-0 w-px ${active ? 'bg-career-selected' : 'bg-career-line'}`} style={{ top: lineTop, height: lineHeight }} aria-hidden="true" />
+              {!active && (
+                <button type="button" aria-pressed="false" onClick={() => setSelectedId(item.id)} className="absolute z-10 inline-flex h-9 items-center gap-2 rounded border border-border-default bg-bg-page px-2 font-heading text-label font-medium text-text-strong shadow-sm opacity-80 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-border-strong" style={{ top: peak.cardTop, left: labelLeft - x, width: labelWidth }}>
                   <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-bg-muted text-caption font-bold">{item.logo ? <img src={item.logo} alt="" className="size-full rounded-md object-cover" /> : item.organization?.charAt(0)}</span>
-                  <span className="truncate">{item.organization}</span>
+                  <span className="min-w-0 flex-1 whitespace-normal text-left leading-4">{item.organization}</span>
                 </button>
               )}
               {!active && (dates || item.location) && <span className="sr-only">{dates} {item.location}</span>}
             </div>
           )
         })}
+        {selected && selectedPeak && (
+          <div className="absolute z-20 hidden sm:block" style={{ top: selectedPeak.cardTop, left: selectedCardLeft, width: cardWidth }}>
+            <CareerCard item={selected} />
+          </div>
+        )}
       </div>
     </Container>
   )
