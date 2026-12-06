@@ -37,17 +37,20 @@ export default function FeaturedProjects() {
   const featured = projects.filter((project) => project.featured)
   const [activeIndex, setActiveIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [imageFailed, setImageFailed] = useState(false)
   const touchStart = useRef(null)
-  const activeProject = featured[activeIndex]
+  const activeProject = featured[activeIndex % Math.max(featured.length, 1)]
 
   const move = (direction) => {
     if (!featured.length) return
+    setImageFailed(false)
     setActiveIndex((index) => (index + direction + featured.length) % featured.length)
   }
 
   useEffect(() => {
     if (paused || featured.length < 2) return undefined
     const timer = window.setInterval(() => {
+      setImageFailed(false)
       setActiveIndex((index) => (index + 1) % featured.length)
     }, 4000)
     return () => window.clearInterval(timer)
@@ -110,35 +113,27 @@ export default function FeaturedProjects() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.35 }}
             >
-              {activeProject.image ? (
-                <img src={activeProject.image} alt="" className="absolute inset-0 size-full object-cover" />
+              {activeProject.image && !imageFailed ? (
+                <img src={activeProject.image} alt={`${activeProject.title} preview`} onError={() => setImageFailed(true)} className="absolute inset-0 size-full object-cover" />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-bg-muted bg-project-hatch px-6 text-center">
                   <span className="font-heading text-section font-semibold text-text-muted">{activeProject.title}</span>
                 </div>
               )}
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-bg-inverse via-bg-inverse/85 to-transparent px-4 pb-8 pt-20 text-text-on-inverse sm:px-8 sm:pb-10 sm:pt-28">
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-bg-inverse via-bg-inverse/85 to-transparent px-4 pb-8 pt-12 text-text-on-inverse sm:px-8 sm:pb-10 sm:pt-14">
                 <h3 className="font-heading text-card font-bold">{activeProject.title}</h3>
                 {activeProject.description && <p className="mt-1 line-clamp-1 font-body text-body text-text-on-inverse/90">{activeProject.description}</p>}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {(activeProject.tags ?? []).map((tag) => <Tag key={tag} className="border-border-subtle bg-bg-page/90 text-text-body">{tag}</Tag>)}
                 </div>
               </div>
-              <span className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-1 rounded-full bg-bg-page/85 p-1 text-text-secondary" aria-hidden="true">
-                <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-                  <circle cx="8" cy="8" r="6" />
-                  <path d="M2 8h12M8 2c1.6 1.7 2.4 3.7 2.4 6S9.6 12.3 8 14M8 2C6.4 3.7 5.6 5.7 5.6 8S6.4 12.3 8 14" />
-                </svg>
-              </span>
             </m.div>
           </LazyMotion>
-          {featured.length > 1 && (
-            <div className="absolute bottom-3 left-4 z-20 flex items-center gap-1.5 sm:bottom-4 sm:left-8" aria-label={`Project ${activeIndex + 1} of ${featured.length}`}>
-              {featured.map((project, index) => (
-                <button key={project.id} type="button" aria-label={`Show ${project.title}`} aria-current={index === activeIndex ? 'true' : undefined} onClick={() => setActiveIndex(index)} className={`size-2 rounded-full transition-colors ${index === activeIndex ? 'bg-text-on-inverse' : 'bg-text-on-inverse/45'}`} />
-              ))}
-            </div>
-          )}
+          <div className="absolute bottom-4 left-4 z-20 flex items-center gap-1.5 sm:left-6" role="group" aria-label={`Project ${activeIndex + 1} of ${featured.length}`}>
+            {featured.map((project, index) => (
+              <button key={project.id} type="button" aria-label={`Show ${project.title}`} aria-current={index === activeIndex ? 'true' : undefined} onClick={() => setActiveIndex(index)} className={`size-2 rounded-full transition-colors ${index === activeIndex ? 'bg-text-on-inverse' : 'bg-text-on-inverse/45'}`} />
+            ))}
+          </div>
           </div>
           <FrameRail orientation="vertical" />
         </div>
