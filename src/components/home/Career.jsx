@@ -127,14 +127,14 @@ export default function Career() {
           const peak = PEAKS[index] ?? { x: 12 + index * 12, y: 120, cardTop: 300 }
           const active = selected?.id === item.id
           const dates = formatDates(item)
-          const x = peak.x * plotWidth / PLOT.width
+          const x = peak.x * plotSize.width / PLOT.width
           const renderedPlotHeight = PLOT.height * plotSize.height / PLOT.containerHeight
           const tipY = plotTop + peak.y * renderedPlotHeight / PLOT.height
           const labelHeight = 36
           const lineTop = active ? peak.cardTop : peak.cardTop + labelHeight
           const lineHeight = Math.max(0, tipY - lineTop)
-          const labelWidth = Math.min(242, plotWidth - 16)
-          const labelLeft = clamp(x - labelWidth / 2, 8, plotWidth - labelWidth - 8)
+          const labelWidth = Math.min(242, plotSize.width - 16)
+          const labelLeft = clamp(x - labelWidth / 2, 8, plotSize.width - labelWidth - 8)
 
           return (
             <div key={item.id} className="absolute hidden sm:block" style={{ left: x, top: 0 }}>
