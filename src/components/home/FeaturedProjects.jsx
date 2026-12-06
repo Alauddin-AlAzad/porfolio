@@ -104,7 +104,7 @@ export default function FeaturedProjects() {
         <FrameRail />
         <div className="flex items-stretch gap-2">
           <FrameRail orientation="vertical" />
-          <div className="relative my-2 aspect-[1.78] min-h-[220px] min-w-0 flex-1 overflow-hidden rounded-xl border border-border-default bg-bg-muted">
+          <div className="group relative my-2 aspect-[1.78] min-h-[220px] min-w-0 flex-1 overflow-hidden rounded-xl border border-border-default bg-bg-muted">
           <LazyMotion features={domAnimation}>
             <m.div
               key={activeProject.id}
@@ -120,6 +120,7 @@ export default function FeaturedProjects() {
                   <span className="font-heading text-section font-semibold text-text-muted">{activeProject.title}</span>
                 </div>
               )}
+              {activeProject.comingSoon && <Tag className="absolute right-4 top-4 z-20 border-border-subtle bg-bg-page/90 text-text-body">Coming soon</Tag>}
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-bg-inverse via-bg-inverse/85 to-transparent px-4 pb-8 pt-12 text-text-on-inverse sm:px-8 sm:pb-10 sm:pt-14">
                 <h3 className="font-heading text-card font-bold">{activeProject.title}</h3>
                 {activeProject.description && <p className="mt-1 line-clamp-1 font-body text-body text-text-on-inverse/90">{activeProject.description}</p>}
@@ -129,9 +130,15 @@ export default function FeaturedProjects() {
               </div>
             </m.div>
           </LazyMotion>
+          <button type="button" onClick={() => move(-1)} aria-label="Previous featured project" className="absolute inset-y-0 left-0 z-10 flex w-1/2 items-center justify-start p-3 text-text-on-inverse opacity-0 transition-opacity group-hover:opacity-70 focus-visible:opacity-100 sm:p-5">
+            <span className="rounded-full bg-bg-inverse/40 p-2"><svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></span>
+          </button>
+          <button type="button" onClick={() => move(1)} aria-label="Next featured project" className="absolute inset-y-0 right-0 z-10 flex w-1/2 items-center justify-end p-3 text-text-on-inverse opacity-0 transition-opacity group-hover:opacity-70 focus-visible:opacity-100 sm:p-5">
+            <span className="rounded-full bg-bg-inverse/40 p-2"><svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></span>
+          </button>
           <div className="absolute bottom-4 left-4 z-20 flex items-center gap-1.5 sm:left-6" role="group" aria-label={`Project ${activeIndex + 1} of ${featured.length}`}>
             {featured.map((project, index) => (
-              <button key={project.id} type="button" aria-label={`Show ${project.title}`} aria-current={index === activeIndex ? 'true' : undefined} onClick={() => setActiveIndex(index)} className={`size-2 rounded-full transition-colors ${index === activeIndex ? 'bg-text-on-inverse' : 'bg-text-on-inverse/45'}`} />
+              <button key={project.id} type="button" aria-label={`Show ${project.title}`} aria-current={index === activeIndex ? 'true' : undefined} onClick={() => { setImageFailed(false); setActiveIndex(index) }} className={`size-2 rounded-full transition-colors ${index === activeIndex ? 'bg-text-on-inverse' : 'bg-text-on-inverse/45'}`} />
             ))}
           </div>
           </div>

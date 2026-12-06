@@ -157,88 +157,89 @@
       "title": "SudoResume",
       "description": "AI-Powered Platform for ATS-Friendly and Optimized Resumes.",
       "status": "live",
-      "tags": [
-        "NextJS",
-        "TypeScript",
-        "Tailwind",
-        "Prisma",
-        "Postgres",
-        "LLM",
-        "HTML",
-        "Langchain"
-      ],
+      "tags": ["NextJS", "TypeScript", "Tailwind", "Prisma", "Postgres", "LLM", "HTML", "Langchain"],
       "image": null,
-      "links": {
-        "live": "#",
-        "source": null
-      },
-      "featured": true
-    },
-    {
-      "id": 2,
-      "slug": "production-rag-pipeline",
-      "number": "no. 002",
-      "title": "Production RAG Pipeline",
-      "description": null,
-      "status": "archived",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "Celery",
-        "Postgres",
-        "RAG",
-        "LLM",
-        "AI"
-      ],
-      "image": null,
-      "links": {
-        "live": null,
-        "source": "#"
-      },
-      "featured": false
+      "links": {"live": "#", "source": null},
+      "featured": true,
+      "comingSoon": false
     },
     {
       "id": 3,
       "slug": "ai-text-detection-model",
       "number": "no. 003",
       "title": "AI Text Detection Model",
-      "description": null,
+      "description": "A machine-learning model for detecting AI-generated text.",
       "status": "live",
-      "tags": [
-        "Pytorch",
-        "Numpy",
-        "Pandas",
-        "Machine Learning",
-        "Deep Learning",
-        "Python"
-      ],
+      "tags": ["Pytorch", "Numpy", "Pandas", "Machine Learning", "Deep Learning", "Python"],
       "image": null,
-      "links": {
-        "live": "#",
-        "source": "#"
-      },
-      "featured": false
+      "links": {"live": "#", "source": "#"},
+      "featured": true,
+      "comingSoon": true
+    },
+    {
+      "id": 6,
+      "slug": "melanoma-detection",
+      "number": "no. 006",
+      "title": "Melanoma Detection",
+      "description": "A deep-learning project for melanoma image detection.",
+      "status": "archived",
+      "tags": ["Machine Learning", "Deep Learning", "Python", "CNN", "TensorFlow", "Pandas", "Keras"],
+      "image": null,
+      "links": {"live": null, "source": "#"},
+      "featured": true,
+      "comingSoon": true
+    },
+    {
+      "id": 8,
+      "slug": "quicktag",
+      "number": "no. 008",
+      "title": "QuickTag",
+      "description": "A quick tagging app built with a modern full-stack toolkit.",
+      "status": "live",
+      "tags": ["Postgres", "Prisma", "TypeScript", "NextJS", "HTML", "Tailwind"],
+      "image": null,
+      "links": {"live": "#", "source": "#"},
+      "featured": true,
+      "comingSoon": true
+    },
+    {
+      "id": 2,
+      "slug": "production-rag-pipeline",
+      "number": "no. 002",
+      "title": "Production RAG Pipeline",
+      "description": "A production-ready retrieval-augmented generation pipeline.",
+      "status": "archived",
+      "tags": ["Python", "FastAPI", "Celery", "Postgres", "RAG", "LLM", "AI"],
+      "image": null,
+      "links": {"live": null, "source": "#"},
+      "featured": true,
+      "comingSoon": true
     },
     {
       "id": 4,
       "slug": "prompt-forge",
       "number": "no. 004",
       "title": "Prompt Forge",
-      "description": null,
+      "description": "Create, test and organize reusable prompts for LLM workflows.",
       "status": "live",
-      "tags": [
-        "TypeScript",
-        "NextJS",
-        "LLM",
-        "Tailwind",
-        "Langchain"
-      ],
+      "tags": ["TypeScript", "NextJS", "LLM", "Tailwind", "Langchain"],
       "image": null,
-      "links": {
-        "live": "#",
-        "source": null
-      },
-      "featured": false
+      "links": {"live": "#", "source": null},
+      "featured": true,
+      "comingSoon": true
+    },
+    {
+      "id": 7,
+      "slug": "news-recommendation-system",
+      "number": "no. 007",
+      "title": "News Recommendation System",
+      "description": "A personalized news recommender using machine-learning techniques.",
+      "status": "archived",
+      "tags": ["Pandas", "TensorFlow", "Machine Learning", "Python"],
+      "image": null,
+      "links": {"live": null, "source": "#"},
+      "featured": true,
+      "comingSoon": true
     },
     {
       "id": 5,
@@ -247,84 +248,9 @@
       "title": "Ask the Web",
       "description": null,
       "status": "live",
-      "tags": [
-        "NextJS",
-        "NextUI",
-        "Tailwind",
-        "TypeScript",
-        "HTML",
-        "Upstash"
-      ],
+      "tags": ["NextJS", "NextUI", "Tailwind", "TypeScript", "HTML", "Upstash"],
       "image": null,
-      "links": {
-        "live": "#",
-        "source": null
-      },
-      "featured": false
-    },
-    {
-      "id": 6,
-      "slug": "melanoma-detection",
-      "number": "no. 006",
-      "title": "Melanoma Detection",
-      "description": null,
-      "status": "archived",
-      "tags": [
-        "Machine Learning",
-        "Deep Learning",
-        "Python",
-        "CNN",
-        "TensorFlow",
-        "Pandas",
-        "Keras"
-      ],
-      "image": null,
-      "links": {
-        "live": null,
-        "source": "#"
-      },
-      "featured": false
-    },
-    {
-      "id": 7,
-      "slug": "news-recommendation-system",
-      "number": "no. 007",
-      "title": "News Recommendation System",
-      "description": null,
-      "status": "archived",
-      "tags": [
-        "Pandas",
-        "TensorFlow",
-        "Machine Learning",
-        "Python"
-      ],
-      "image": null,
-      "links": {
-        "live": null,
-        "source": "#"
-      },
-      "featured": false
-    },
-    {
-      "id": 8,
-      "slug": "quicktag",
-      "number": "no. 008",
-      "title": "QuickTag",
-      "description": null,
-      "status": "live",
-      "tags": [
-        "Postgres",
-        "Prisma",
-        "TypeScript",
-        "NextJS",
-        "HTML",
-        "Tailwind"
-      ],
-      "image": null,
-      "links": {
-        "live": "#",
-        "source": "#"
-      },
+      "links": {"live": "#", "source": null},
       "featured": false
     },
     {
@@ -334,17 +260,9 @@
       "title": "Portfolio Version 1",
       "description": null,
       "status": "live",
-      "tags": [
-        "3D Modeling",
-        "ThreeJS",
-        "HTML",
-        "JavaScript"
-      ],
+      "tags": ["3D Modeling", "ThreeJS", "HTML", "JavaScript"],
       "image": null,
-      "links": {
-        "live": "#",
-        "source": null
-      },
+      "links": {"live": "#", "source": null},
       "featured": false
     }
   ],
