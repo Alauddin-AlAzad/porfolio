@@ -71,6 +71,9 @@
   --text-caption--line-height: normal;
   --color-brand-fun: #312e81;
   --color-brand-fun-shadow: #4f46e5;
+  --color-career-selected: #f97316;
+  --color-career-line: #c0c0c0;
+  --color-mountain-dark: #d7c6f7;
   --color-banner-radial-light: #e4e4e7;
   --color-bg-button-fixed: #e4e4e7;
   --color-text-button-fixed: #09090b;
@@ -101,9 +104,8 @@
   --color-text-subtle: #e7d2f9;
   --color-text-on-inverse: #ffffff;
   --color-text-danger: #ff9e1f;
-  --color-brand-fun: #312e81;
-  --color-brand-fun-shadow: #4f46e5;
   --color-banner-radial-dark: #362843;
+  --color-mountain-dark: #d7c6f7;
   --color-banner-linear-dark: #09040e;
   --color-bg-button-fixed: #e4e4e7;
   --color-text-button-fixed: #09090b;

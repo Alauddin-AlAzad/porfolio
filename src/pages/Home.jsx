@@ -1,5 +1,5 @@
 import { useProfile } from '../hooks/useProfile'
-import { useCareer } from '../hooks/useCareer'
+import Career from '../components/home/Career'
 import { useSkills } from '../hooks/useSkills'
 import { useProjects } from '../hooks/useProjects'
 import { useBlogs } from '../hooks/useBlogs'
@@ -18,7 +18,6 @@ import avatar from '../assets/images/avatar.svg'
 
 export default function Home() {
   const { data: profile } = useProfile()
-  const { data: career = [] } = useCareer()
   const { data: skills = [] } = useSkills()
   const { data: projects = [] } = useProjects()
   const { data: blogs = [] } = useBlogs()
@@ -76,20 +75,7 @@ export default function Home() {
         </div>
       </section>
 
-      {career.length > 0 && <section>
-        <SectionHeader eyebrow="So Far" title="Career" />
-        <ul className="mt-5 divide-y divide-border-default border-y border-border-default">
-          {career.map((item) => (
-            <li key={item.id} className="flex flex-wrap justify-between gap-2 py-4">
-              <div>
-                <h3 className="font-heading text-card text-text-heading">{item.organization}</h3>
-                {item.role && <p className="font-body text-body text-text-body">{item.role}</p>}
-              </div>
-              <p className="font-body text-body text-text-muted">{[item.start, item.end, item.location].filter(Boolean).join(' · ')}</p>
-            </li>
-          ))}
-        </ul>
-      </section>}
+      <Career />
 
       {skills.length > 0 && <section>
         <SectionHeader eyebrow="Core" title="Skills" />
