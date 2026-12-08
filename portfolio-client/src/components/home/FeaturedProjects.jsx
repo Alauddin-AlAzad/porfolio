@@ -33,12 +33,12 @@ function buildRingSegments(width, height) {
   const borderW = compact ? 1 : 1.5
   const innerW = strokeW - borderW * 2
   const c = strokeW / 2
-  const r = compact ? 12 : 26
+  const r = compact ? 16 : 26
   const gap = compact ? 4 : 8
   const delta = strokeW + gap
 
-  const armX = compact ? 36 : Math.min(84, Math.max(40, (width - 2 * (c + r)) * 0.095))
-  const armY = compact ? 22 : Math.min(44, Math.max(20, (height - 2 * (c + r)) * 0.088))
+  const armX = compact ? 38 : Math.min(84, Math.max(40, (width - 2 * (c + r)) * 0.095))
+  const armY = compact ? 24 : Math.min(44, Math.max(20, (height - 2 * (c + r)) * 0.088))
 
   const xL = c
   const xR = width - c
@@ -86,10 +86,11 @@ function buildRingSegments(width, height) {
   return { compact, strokeW, innerW, paths }
 }
 
-function fitLabel(text, maxLen, compact) {
-  const baseFont = compact ? 7.5 : 11
+function fitLabel(text, maxLen, compact, isCorner = false) {
+  const baseFont = compact ? (isCorner ? 6.5 : 7.2) : 11
   const charWidth = baseFont * 0.58
-  const maxChars = Math.max(4, Math.floor((maxLen - (compact ? 6 : 16)) / charWidth))
+  const padAllowance = compact ? (isCorner ? 22 : 8) : 16
+  const maxChars = Math.max(4, Math.floor((maxLen - padAllowance) / charWidth))
   if (text.length <= maxChars) return { label: text, fontSize: baseFont }
 
   // Slightly tighten font for longer desktop titles before truncating.
@@ -193,7 +194,7 @@ export default function FeaturedProjects() {
           <svg
             viewBox={`0 0 ${ringSize.width} ${ringSize.height}`}
             className="pointer-events-none absolute inset-0 size-full overflow-visible"
-            aria-hidden="true"
+            aria-label="Project ring navigation"
           >
             <defs>
               {ring.paths.map((segment, index) => (
@@ -211,11 +212,12 @@ export default function FeaturedProjects() {
                 project?.title ?? 'Coming soon',
                 segment.maxLen,
                 ring.compact,
+                Boolean(block.corner),
               )
 
               if (disabled) {
                 return (
-                  <g key={index} opacity={0.3}>
+                  <g key={`empty-${index}`} opacity={0.3}>
                     <use
                       href={`#${pathId}`}
                       fill="none"
@@ -246,7 +248,7 @@ export default function FeaturedProjects() {
 
               return (
                 <g
-                  key={project.id}
+                  key={`proj-${project.id}`}
                   role="button"
                   tabIndex={0}
                   aria-label={`Show ${project.title}`}
@@ -320,7 +322,7 @@ export default function FeaturedProjects() {
                   className="size-full object-cover"
                 />
               ) : (
-                <div className="flex size-full items-center justify-center bg-bg-muted bg-project-hatch px-6 text-center">
+                <div className="flex size-full items-center justify-center bg-bg-muted bg-project-hatch px-6 pb-20 text-center sm:pb-28">
                   <span className="font-heading text-section font-semibold text-text-muted">
                     {activeProject.title}
                   </span>

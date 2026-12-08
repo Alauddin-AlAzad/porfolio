@@ -5,7 +5,7 @@ import { socialIcons } from './socialIcons'
  * Figma "Social Link": 24px icon + label (hero row). With `iconOnly` it renders just the icon
  * (footer). Use `iconClassName` to resize the icon (the footer uses 16px on mobile).
  */
-export default function SocialLink({ id, label, url, iconOnly = false, className, iconClassName }) {
+export default function SocialLink({ id, label, url, iconOnly = false, className, iconClassName, labelClassName }) {
   const Icon = socialIcons[id]
   const external = url && /^https?:/.test(url)
   return (
@@ -25,7 +25,7 @@ export default function SocialLink({ id, label, url, iconOnly = false, className
         <Icon className={cn('size-6 shrink-0 text-text-muted transition-colors group-hover:text-text-strong', iconClassName)} />
       )}
       {!iconOnly && (
-        <span className="font-heading text-body-lg font-medium text-text-muted transition-colors group-hover:text-text-strong">
+        <span className={cn('font-heading text-body-lg font-medium text-text-muted transition-colors group-hover:text-text-strong', labelClassName)}>
           {label}
         </span>
       )}

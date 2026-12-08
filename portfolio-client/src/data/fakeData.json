@@ -506,7 +506,7 @@
       "issuer": "LangChain Academy",
       "date": "2025-07-26",
       "logo": null,
-      "url": null
+      "url": "https://academy.langchain.com/certificates/h7mct4cfbg"
     },
     {
       "id": 2,
@@ -514,7 +514,7 @@
       "issuer": "Hugging Face",
       "date": "2025-06-23",
       "logo": null,
-      "url": null
+      "url": "https://cdn-uploads.huggingface.co/production/uploads/noauth/R6_9fP3HJXTKqFThVhsD6.webp"
     },
     {
       "id": 3,
@@ -522,7 +522,7 @@
       "issuer": "threejs.journey",
       "date": "2024-12-08",
       "logo": null,
-      "url": null
+      "url": "https://threejs-journey.com/certificate/view/6385"
     },
     {
       "id": 4,
@@ -530,7 +530,7 @@
       "issuer": "NVIDIA",
       "date": "2024-07-19",
       "logo": null,
-      "url": null
+      "url": "https://learn.nvidia.com/certificates?id=N7f0NzfWQwGuVSO6WQKQNw"
     },
     {
       "id": 5,
@@ -538,11 +538,51 @@
       "issuer": "Udacity",
       "date": "2021-06-12",
       "logo": null,
-      "url": null
+      "url": "https://www.udacity.com/certificate/WMANP5L4"
+    },
+    {
+      "id": 6,
+      "title": "Lyft Back-End Engineering Virtual Experience Program",
+      "issuer": "Forage",
+      "date": "2022-08-21",
+      "logo": null,
+      "url": "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Lyft/xSw9echtixLAoPdsH_Lyft_hJ4GMPqFuqSD4gZMr_1661103104218_completion_certificate.pdf"
+    },
+    {
+      "id": 7,
+      "title": "PostgreSQL for Everybody",
+      "issuer": "Coursera",
+      "date": "2021-05-06",
+      "logo": null,
+      "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/JP4R888BSDKL"
+    },
+    {
+      "id": 8,
+      "title": "[PCAP-31-03] PCAP – Certified Associate in Python Programming",
+      "issuer": "Python Institute",
+      "date": "2021-02-01",
+      "logo": null,
+      "url": "https://www.credly.com/badges/030f7c29-c305-45b0-ae36-9ecc7513dc64"
+    },
+    {
+      "id": 9,
+      "title": "Introduction to TensorFlow for Artificial Intelligence, ML, and DL",
+      "issuer": "Coursera",
+      "date": "2020-07-12",
+      "logo": null,
+      "url": "https://www.coursera.org/account/accomplishments/verify/RXBFHLSQ7K2N"
+    },
+    {
+      "id": 10,
+      "title": "Algorithm and Data Structures",
+      "issuer": "AlgoExpert",
+      "date": "2020-04-24",
+      "logo": null,
+      "url": "https://certificate.algoexpert.io/AlgoExpert%20Certificate%20AE-ef9887b724"
     }
   ],
   "streams": {
-    "channelUrl": null,
+    "channelUrl": "https://youtube.com/@prasoonmahawarYT/",
     "videos": [
       {
         "id": 1,
@@ -550,8 +590,8 @@
         "label": "Series [Trailer]",
         "duration": "00:03:36",
         "track": "V3",
-        "thumbnail": null,
-        "url": null
+        "thumbnail": "https://i.ytimg.com/vi/cibk7G-jHQw/maxresdefault.jpg",
+        "url": "https://www.youtube.com/watch?v=cibk7G-jHQw"
       },
       {
         "id": 2,
@@ -559,8 +599,8 @@
         "label": null,
         "duration": "02:25:48",
         "track": "V2",
-        "thumbnail": null,
-        "url": null
+        "thumbnail": "https://i.ytimg.com/vi/-GK1e4KZqhw/maxresdefault.jpg",
+        "url": "https://www.youtube.com/watch?v=-GK1e4KZqhw"
       },
       {
         "id": 3,
@@ -568,8 +608,8 @@
         "label": null,
         "duration": "01:51:16",
         "track": "V1",
-        "thumbnail": null,
-        "url": null
+        "thumbnail": "https://i.ytimg.com/vi/w5jCfXLh6_I/maxresdefault.jpg",
+        "url": "https://youtube.com/watch?v=w5jCfXLh6_I"
       },
       {
         "id": 4,
@@ -577,8 +617,8 @@
         "label": null,
         "duration": "01:44:09",
         "track": "V3",
-        "thumbnail": null,
-        "url": null
+        "thumbnail": "https://i.ytimg.com/vi/rxOUmSJTQBk/maxresdefault.jpg",
+        "url": "https://www.youtube.com/watch?v=rxOUmSJTQBk"
       }
     ]
   },

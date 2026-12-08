@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 import { useTheme } from '../../hooks/useTheme'
 import { useSound } from '../../hooks/useSound'
-import { SunIcon, SoundOffIcon } from '../ui/icons'
+import { MoonIcon, SunIcon, SoundOffIcon, SoundOnIcon } from '../ui/icons'
 import Container from './Container'
 import avatar from '../../assets/images/avatar.svg'
 
@@ -10,8 +10,8 @@ const iconButton =
   'inline-flex items-center justify-center rounded-lg text-text-muted transition-colors hover:text-text-strong focus-visible:outline-2 focus-visible:outline-border-strong'
 
 export default function Header({ className }) {
-  const { toggleTheme } = useTheme()
-  const { toggleSound } = useSound()
+  const { theme, toggleTheme } = useTheme()
+  const { soundEnabled, toggleSound } = useSound()
 
   return (
     <header
@@ -41,9 +41,9 @@ export default function Header({ className }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={cn(iconButton, 'size-8 rounded-lg p-2')}
+            className={cn(iconButton, 'size-8 rounded-lg border border-border-strong/70 p-2')}
           >
-            <SunIcon className="size-4" />
+            {theme === 'dark' ? <MoonIcon className="size-4" /> : <SunIcon className="size-4" />}
           </button>
           <button
             type="button"
@@ -51,7 +51,7 @@ export default function Header({ className }) {
             aria-label="Toggle sound"
             className={cn(iconButton, 'h-[34.4px] rounded-lg px-[14.4px] py-[7.2px]')}
           >
-            <SoundOffIcon className="size-5" />
+            {soundEnabled ? <SoundOnIcon className="size-5" /> : <SoundOffIcon className="size-5" />}
           </button>
         </nav>
       </Container>

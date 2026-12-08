@@ -79,6 +79,24 @@
   --text-caption--line-height: normal;
   --color-brand-fun: #312e81;
   --color-brand-fun-shadow: #4f46e5;
+  --color-brand-fun-shadow-soft: #4f46e573;
+  --color-water-hi: #7dd3fc;
+  --color-water-lo: #4f7cf5;
+  --color-stream-playhead: #f87171;
+  --color-stream-ruler: #d4d4d8;
+  --color-stream-track-bg: #e4e4e799;
+  --color-stream-track-border: #e4e4e7;
+  --color-stream-hatch: #e4e4e780;
+  --color-stream-v3-a: #84cc16;
+  --color-stream-v3-a-border: #4d7c0f;
+  --color-stream-v3-b: #0ea5e9;
+  --color-stream-v3-b-border: #0369a1;
+  --color-stream-v2: #d946ef;
+  --color-stream-v2-border: #a21caf;
+  --color-stream-v1: #f43f5e;
+  --color-stream-v1-border: #be123c;
+  --color-stream-a1: #f59e0b;
+  --color-stream-a1-border: #b45309;
   --color-radar-glow-light: #e4e4e7;
   --background-image-skills-glow-light: radial-gradient(ellipse, color-mix(in srgb, var(--color-radar-glow-light) 80%, transparent), transparent 72%);
   --color-radar-glow-dark-top: #a1a1aa;
@@ -107,7 +125,7 @@
   --color-text-body: #e5e5e5;
   --color-text-secondary: #a1a1aa;
   --color-text-muted: #909092;
-  --color-text-strong: #3f3f46;
+  --color-text-strong: #fafafa;
   --color-text-accent: #ab66fd;
   --color-text-eyebrow: #a1a1aa;
 
@@ -124,6 +142,17 @@
   --color-contrib-2: #006d32;
   --color-contrib-3: #26a641;
   --color-contrib-4: #39d353;
+  --color-water-hi: #bae6fd;
+  --color-water-lo: #6d8cff;
+  --color-stream-ruler: #423251;
+  --color-stream-track-bg: #36284399;
+  --color-stream-track-border: #362843;
+  --color-stream-hatch: #3628435f;
+  --color-stream-v3-a-border: #d9f99d;
+  --color-stream-v3-b-border: #bae6fd;
+  --color-stream-v2-border: #f5d0fe;
+  --color-stream-v1-border: #fecdd3;
+  --color-stream-a1-border: #fde68a;
   --color-banner-radial-dark: #362843;
   --color-mountain-dark: #d7c6f7;
   --color-banner-linear-dark: #09040e;
@@ -178,4 +207,111 @@
   body {
     @apply bg-bg-page font-sans text-body text-text-body antialiased;
   }
+}
+
+/* Gooey water aura behind the "Get to the fun side" button */
+.fsb-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.fsw {
+  position: absolute;
+  left: 50%;
+  top: -84px;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.fsw__swell {
+  animation: fsw-swell var(--dur, 2.8s) ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fsw__bob {
+  animation: fsw-bob var(--dur, 2.4s) ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fsw__bubble {
+  animation: fsw-bubble var(--dur, 3s) ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fsw__hov {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation-play-state: paused;
+}
+
+.fsb-wrap:hover .fsw__hov,
+.fsb-wrap:focus-within .fsw__hov {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes fsw-swell {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(var(--sx, 0px), var(--sy, -3px)) scale(1.22);
+  }
+}
+
+@keyframes fsw-bob {
+  from {
+    transform: translate(0, 0) scale(0.92);
+  }
+  to {
+    transform: translate(var(--sx, 0px), var(--sy, 2px)) scale(1.25);
+  }
+}
+
+@keyframes fsw-bubble {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0.9;
+  }
+  70% {
+    transform: translate(var(--bx, 0px), var(--by, -8px)) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(var(--bx, 0px), var(--by, -12px)) scale(0.1);
+    opacity: 0;
+  }
+}
+
+.bg-stream-ruler {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-stream-ruler) 0,
+    var(--color-stream-ruler) 1px,
+    transparent 1px,
+    transparent 20px
+  );
+}
+
+.bg-stream-hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--color-stream-hatch) 0,
+    var(--color-stream-hatch) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.bg-fun-grid {
+  background-image:
+    linear-gradient(to right, var(--color-border-faint) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border-faint) 1px, transparent 1px);
+  background-size: 28px 28px;
 }

@@ -94,7 +94,7 @@ export default function Career() {
           <SectionHeader eyebrow="So Far" title="Career" className="shrink-0 pt-0" />
           <a href={profile?.careerVideoUrl || undefined} aria-disabled={!profile?.careerVideoUrl || undefined} className="flex items-center gap-2 text-text-danger">
             <RecordIcon className="h-[30px] w-20 shrink-0" />
-            <span className="font-body text-label font-thin leading-5">Hear me talk about it</span>
+            <span className="hidden font-body text-label font-thin leading-5 sm:inline">Hear me talk about it</span>
           </a>
         </div>
         <div className="flex shrink-0 items-center gap-2">

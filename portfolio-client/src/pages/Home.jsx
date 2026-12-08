@@ -1,25 +1,74 @@
-import { useProfile } from '../hooks/useProfile'
-import Career from '../components/home/Career'
-import FeaturedProjects from '../components/home/FeaturedProjects'
-import Skills from '../components/home/Skills'
-import GithubContributions from '../components/home/GithubContributions'
-import { useBlogs } from '../hooks/useBlogs'
-import { useCertifications } from '../hooks/useCertifications'
-import { useStreams } from '../hooks/useStreams'
-import Container from '../components/layout/Container'
-import SectionHeader from '../components/ui/SectionHeader'
-import Button from '../components/ui/Button'
-import OutlineButton from '../components/ui/OutlineButton'
+import { useId } from 'react'
 import { Link } from 'react-router-dom'
-import SocialLink from '../components/ui/SocialLink'
+import { useProfile } from '../hooks/useProfile'
 import { useSocials } from '../hooks/useSocials'
+import Career from '../components/home/Career'
+import Skills from '../components/home/Skills'
+import FeaturedProjects from '../components/home/FeaturedProjects'
+import GithubContributions from '../components/home/GithubContributions'
+import Streams from '../components/home/Streams'
+import Certifications from '../components/home/Certifications'
+import Container from '../components/layout/Container'
+import Button from '../components/ui/Button'
+import SocialLink from '../components/ui/SocialLink'
 import avatar from '../assets/images/avatar.svg'
+
+const AURA_CIRCLES = [
+  { className: 'fsw__swell', cx: 64, cy: 102, r: 22, sx: '-4px', sy: '-4px', dur: '2.6s' },
+  { className: 'fsw__swell', cx: 130, cy: 98, r: 24, sx: '0px', sy: '-5px', dur: '3.1s' },
+  { className: 'fsw__swell', cx: 196, cy: 102, r: 22, sx: '4px', sy: '-4px', dur: '2.8s' },
+  { className: 'fsw__bob', cx: 96, cy: 112, r: 18, sx: '-3px', sy: '3px', dur: '2.4s' },
+  { className: 'fsw__bob', cx: 164, cy: 112, r: 18, sx: '3px', sy: '3px', dur: '2.5s' },
+  { className: 'fsw__bubble fsw__hov', cx: 52, cy: 88, r: 6, bx: '-8px', by: '-14px', dur: '2.2s' },
+  { className: 'fsw__bubble fsw__hov', cx: 208, cy: 88, r: 6, bx: '8px', by: '-14px', dur: '2.4s' },
+]
+
+function FunSideAura() {
+  const id = useId()
+  const filterId = `fsw-goo-${id}`
+  const gradId = `fsw-grad-${id}`
+
+  return (
+    <svg className="fsw" width="260" height="150" viewBox="0 0 260 150" aria-hidden="true">
+      <defs>
+        <filter id={filterId}>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -8"
+          />
+        </filter>
+        <linearGradient id={gradId} x1="0" y1="14" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="var(--color-water-hi)" />
+          <stop offset="100%" stopColor="var(--color-water-lo)" />
+        </linearGradient>
+      </defs>
+      <g filter={`url(#${filterId})`} fill={`url(#${gradId})`}>
+        <rect x="44" y="84" width="172" height="36" rx="14" />
+        {AURA_CIRCLES.map((c, index) => (
+          <circle
+            key={index}
+            className={c.className}
+            cx={c.cx}
+            cy={c.cy}
+            r={c.r}
+            style={{
+              '--sx': c.sx,
+              '--sy': c.sy,
+              '--bx': c.bx,
+              '--by': c.by,
+              '--dur': c.dur,
+            }}
+          />
+        ))}
+      </g>
+    </svg>
+  )
+}
 
 export default function Home() {
   const { data: profile } = useProfile()
-  const { data: blogs = [] } = useBlogs()
-  const { data: certifications = [] } = useCertifications()
-  const { data: streams } = useStreams()
   const { data: socials = [] } = useSocials()
 
   return (
@@ -48,22 +97,25 @@ export default function Home() {
             <Button href={profile?.email ? `mailto:${profile.email}` : undefined}>Email Me</Button>
           </div>
           {profile?.funSidePrompt && (
-            <div className="mt-6 flex min-h-14 flex-wrap items-center gap-5 sm:gap-[57.42px]">
+            <div className="mt-6 hidden min-h-14 flex-wrap items-center gap-5 sm:flex sm:gap-[57.42px]">
               <p className="font-heading text-hero-title leading-7 font-thin tracking-[1px] text-text-subtle">
                 {profile.funSidePrompt}
               </p>
-              <Button
-                href="/interesting"
-                className="h-10 w-[200px] rounded-[10.4px] border-2 border-brand-fun bg-bg-button-fixed px-[16.8px] py-[8.4px] text-fun-side leading-6 tracking-[1px] text-text-button-fixed shadow-[0_3px_0_0_var(--color-brand-fun),0_12px_18px_-8px_var(--color-brand-fun-shadow-soft)] transition-none"
-              >
-                {profile.funSideCta}
-              </Button>
+              <div className="fsb-wrap">
+                <FunSideAura />
+                <Link
+                  to="/interesting"
+                  className="relative z-10 inline-flex h-10 w-[200px] items-center justify-center rounded-[10.4px] border-2 border-brand-fun bg-bg-button-fixed px-[16.8px] py-[8.4px] font-heading text-fun-side font-medium leading-6 tracking-[1px] text-text-button-fixed shadow-[0_3px_0_0_var(--color-brand-fun),0_12px_18px_-8px_var(--color-brand-fun-shadow-soft)] transition-transform active:translate-y-px"
+                >
+                  {profile.funSideCta}
+                </Link>
+              </div>
             </div>
           )}
           {socials.length > 0 && (
-            <div className="mt-0 flex min-h-[78px] w-full flex-wrap items-center justify-center gap-x-8 gap-y-2 border-y border-border-default py-3 sm:h-[78px] sm:flex-nowrap">
+            <div className="mt-6 flex min-h-[78px] w-full flex-wrap items-center justify-center gap-x-8 gap-y-2 border-y border-border-default py-3 sm:mt-0 sm:h-[78px] sm:flex-nowrap">
               {socials.map((social) => (
-                <SocialLink key={social.id} {...social} />
+                <SocialLink key={social.id} {...social} labelClassName="hidden sm:inline" />
               ))}
             </div>
           )}
@@ -76,44 +128,11 @@ export default function Home() {
 
       <FeaturedProjects />
 
-      {blogs.length > 0 && <section>
-        <SectionHeader eyebrow="Writing" title="Blogs" action={<Link to="/blogs"><OutlineButton>View All Blogs</OutlineButton></Link>} />
-        <ul className="mt-5 divide-y divide-border-default border-y border-border-default">
-          {blogs.slice(0, 3).map((blog) => (
-            <li key={blog.id} className="py-4">
-              <h3 className="font-heading text-card text-text-heading">{blog.title}</h3>
-              {blog.subtitle && <p className="mt-1 font-body text-body text-text-body">{blog.subtitle}</p>}
-            </li>
-          ))}
-        </ul>
-      </section>}
-
-      {certifications.length > 0 && <section>
-        <SectionHeader eyebrow="Learning" title="Certifications" />
-        <ul className="mt-5 divide-y divide-border-default border-y border-border-default">
-          {certifications.map((certification) => (
-            <li key={certification.id} className="flex flex-wrap justify-between gap-2 py-4">
-              <p className="font-heading text-body-lg text-text-heading">{certification.title}</p>
-              <p className="font-body text-body text-text-muted">{certification.issuer}</p>
-            </li>
-          ))}
-        </ul>
-      </section>}
-
-      {streams?.videos?.length > 0 && (
-        <section>
-          <SectionHeader eyebrow="Videos" title="Streams" />
-          <ul className="mt-5 divide-y divide-border-default border-y border-border-default">
-            {streams.videos.map((video) => (
-              <li key={video.id} className="flex flex-wrap justify-between gap-2 py-4">
-                <p className="font-heading text-card text-text-heading">{video.title}</p>
-                <p className="font-mono text-label text-text-muted">{video.duration}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
       <GithubContributions />
+
+      <Streams />
+
+      <Certifications />
     </Container>
   )
 }
