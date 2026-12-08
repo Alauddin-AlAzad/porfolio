@@ -1,0 +1,931 @@
+{
+  "profile": {
+    "name": "Prasoon Mahawar",
+    "firstName": "Prasoon",
+    "headline": [
+      "Machine Learning Engineer",
+      "FullStack Engineer",
+      "F1 Enthusiast"
+    ],
+    "availableForHire": true,
+    "email": null,
+    "resumeUrl": "#",
+    "careerVideoUrl": "#",
+    "avatar": null,
+    "funSidePrompt": "Prefer to go beyond the minimal?",
+    "funSideCta": "Get to the fun side",
+    "funSideDisclaimer": "Disclaimer: Interact with different object in the scene",
+    "footer": {
+      "copyright": "© 2026 Prasoon Mahawar. All rights reserved.",
+      "tagline": "🤘🏻 Busy being awesome"
+    },
+    "handle": "@prasoonmahawar"
+  },
+  "socials": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": null
+    },
+    {
+      "id": "twitter",
+      "label": "Twitter",
+      "url": null
+    },
+    {
+      "id": "github",
+      "label": "Github",
+      "url": null
+    },
+    {
+      "id": "youtube",
+      "label": "Youtube",
+      "url": null
+    },
+    {
+      "id": "peerlist",
+      "label": "Peerlist",
+      "url": null
+    }
+  ],
+  "career": [
+    {
+      "id": 1,
+      "type": "education",
+      "organization": "Liverpool John Moores University",
+      "role": "Master of Science(MS) in AI&ML",
+      "start": "Jan 2023",
+      "end": "Jul 2025",
+      "location": "Liverpool, UK (Remote)",
+      "logo": "/images/career/ljmu.png",
+      "links": {
+        "website": null,
+        "twitter": null,
+        "linkedin": null
+      }
+    },
+    {
+      "id": 2,
+      "type": "work",
+      "organization": "Agilite",
+      "role": "Senior Software Developer",
+      "start": "Jan 2023",
+      "end": "Jul 2025",
+      "location": "Liverpool, UK (Remote)",
+      "logo": "/images/career/agilite.png",
+      "links": {}
+    },
+    {
+      "id": 3,
+      "type": "work",
+      "organization": "Maximl Labs",
+      "role": "Senior Software Developer",
+      "start": "Jan 2023",
+      "end": "Jul 2025",
+      "location": "Liverpool, UK (Remote)",
+      "logo": "/images/career/maximl-labs.png",
+      "links": {}
+    },
+    {
+      "id": 4,
+      "type": "work",
+      "organization": "Oracle Solution Services(India)",
+      "role": "Staff Consultant",
+      "start": "Jan 2023",
+      "end": "Jul 2025",
+      "location": "Liverpool, UK (Remote)",
+      "logo": "/images/career/oracle.png",
+      "links": {}
+    },
+    {
+      "id": 5,
+      "type": "work",
+      "organization": "ASM Enterprise Solutions",
+      "role": "Associate Consultant",
+      "start": "Jan 2023",
+      "end": "Jul 2025",
+      "location": "Liverpool, UK (Remote)",
+      "logo": "/images/career/asm-enterprise.svg",
+      "links": {}
+    },
+    {
+      "id": 6,
+      "type": "education",
+      "organization": "Poornima College of Engineering",
+      "role": "Bachelor of Technology (B.Tech), Computer Science",
+      "start": "Jan 2023",
+      "end": "Jul 2025",
+      "location": "Liverpool, UK (Remote)",
+      "logo": "/images/career/poornima-college.png",
+      "links": {}
+    }
+  ],
+  "skills": {
+    "web": [
+      { "name": "Python", "value": 85 },
+      { "name": "TypeScript", "value": 95 },
+      { "name": "JavaScript", "value": 100 },
+      { "name": "ReactJS", "value": 85 },
+      { "name": "NextJS", "value": 80 },
+      { "name": "Node.js", "value": 75 },
+      { "name": "PostgreSQL", "value": 70 },
+      { "name": "Git", "value": 100 }
+    ],
+    "ml": [
+      { "name": "Machine Learning", "value": 100 },
+      { "name": "Deep Learning", "value": 100 },
+      { "name": "Generative AI", "value": 94 },
+      { "name": "NLP", "value": 100 },
+      { "name": "Embeddings", "value": 89 },
+      { "name": "AI Evaluation", "value": 78 },
+      { "name": "PyTorch", "value": 89 },
+      { "name": "NumPy", "value": 89 },
+      { "name": "Pandas", "value": 88 },
+      { "name": "LangChain", "value": 77 },
+      { "name": "LLM APIs", "value": 94 },
+      { "name": "RAG", "value": 94 },
+      { "name": "Semantic Search", "value": 78 },
+      { "name": "PostgreSQL / pgvector", "value": 78 },
+      { "name": "FastAPI", "value": 78 }
+    ]
+  },
+  "projects": [
+    {
+      "id": 1,
+      "slug": "sudoresume",
+      "number": "no. 001",
+      "title": "SudoResume",
+      "description": "AI-Powered Platform for ATS-Friendly and Optimized Resumes.",
+      "status": "live",
+      "tags": ["NextJS", "TypeScript", "Tailwind", "Prisma", "Postgres", "LLM", "HTML", "Langchain"],
+      "image": null,
+      "links": {"live": "#", "source": null},
+      "featured": true,
+      "comingSoon": false,
+      "framePosition": "top-left"
+    },
+    {
+      "id": 3,
+      "slug": "ai-text-detection-model",
+      "number": "no. 003",
+      "title": "AI Text Detection Model",
+      "description": "A machine-learning model for detecting AI-generated text.",
+      "status": "live",
+      "tags": ["Pytorch", "Numpy", "Pandas", "Machine Learning", "Deep Learning", "Python"],
+      "image": null,
+      "links": {"live": "#", "source": "#"},
+      "featured": true,
+      "comingSoon": true,
+      "framePosition": "top-middle"
+    },
+    {
+      "id": 6,
+      "slug": "melanoma-detection",
+      "number": "no. 006",
+      "title": "Melanoma Detection",
+      "description": "A deep-learning project for melanoma image detection.",
+      "status": "archived",
+      "tags": ["Machine Learning", "Deep Learning", "Python", "CNN", "TensorFlow", "Pandas", "Keras"],
+      "image": null,
+      "links": {"live": null, "source": "#"},
+      "featured": true,
+      "comingSoon": true,
+      "framePosition": "top-right"
+    },
+    {
+      "id": 8,
+      "slug": "quicktag",
+      "number": "no. 008",
+      "title": "QuickTag",
+      "description": "A quick tagging app built with a modern full-stack toolkit.",
+      "status": "live",
+      "tags": ["Postgres", "Prisma", "TypeScript", "NextJS", "HTML", "Tailwind"],
+      "image": null,
+      "links": {"live": "#", "source": "#"},
+      "featured": true,
+      "comingSoon": true,
+      "framePosition": "right-bottom"
+    },
+    {
+      "id": 2,
+      "slug": "production-rag-pipeline",
+      "number": "no. 002",
+      "title": "Production RAG Pipeline",
+      "description": "A production-ready retrieval-augmented generation pipeline.",
+      "status": "archived",
+      "tags": ["Python", "FastAPI", "Celery", "Postgres", "RAG", "LLM", "AI"],
+      "image": null,
+      "links": {"live": null, "source": "#"},
+      "featured": true,
+      "comingSoon": true,
+      "framePosition": "bottom-second"
+    },
+    {
+      "id": 4,
+      "slug": "prompt-forge",
+      "number": "no. 004",
+      "title": "Prompt Forge",
+      "description": "Create, test and organize reusable prompts for LLM workflows.",
+      "status": "live",
+      "tags": ["TypeScript", "NextJS", "LLM", "Tailwind", "Langchain"],
+      "image": null,
+      "links": {"live": "#", "source": null},
+      "featured": true,
+      "comingSoon": true,
+      "framePosition": "bottom-fourth"
+    },
+    {
+      "id": 7,
+      "slug": "news-recommendation-system",
+      "number": "no. 007",
+      "title": "News Recommendation System",
+      "description": "A personalized news recommender using machine-learning techniques.",
+      "status": "archived",
+      "tags": ["Pandas", "TensorFlow", "Machine Learning", "Python"],
+      "image": null,
+      "links": {"live": null, "source": "#"},
+      "featured": true,
+      "comingSoon": true,
+      "framePosition": "left-bottom"
+    },
+    {
+      "id": 5,
+      "slug": "ask-the-web",
+      "number": "no. 005",
+      "title": "Ask the Web",
+      "description": null,
+      "status": "live",
+      "tags": ["NextJS", "NextUI", "Tailwind", "TypeScript", "HTML", "Upstash"],
+      "image": null,
+      "links": {"live": "#", "source": null},
+      "featured": false
+    },
+    {
+      "id": 9,
+      "slug": "portfolio-version-1",
+      "number": "no. 009",
+      "title": "Portfolio Version 1",
+      "description": null,
+      "status": "live",
+      "tags": ["3D Modeling", "ThreeJS", "HTML", "JavaScript"],
+      "image": null,
+      "links": {"live": "#", "source": null},
+      "featured": false
+    }
+  ],
+  "blogs": [
+    {
+      "id": 1,
+      "slug": "charting-your-course",
+      "title": "Charting Your Course",
+      "subtitle": "How to Launch an AI Research Career in 2026",
+      "date": "2026-03-13",
+      "tags": [
+        "AI"
+      ],
+      "url": null
+    },
+    {
+      "id": 2,
+      "slug": "how-not-to-do-a-research",
+      "title": "How not to do a research",
+      "subtitle": "The Anti-Handbook",
+      "date": "2026-03-06",
+      "tags": [
+        "Research"
+      ],
+      "url": null
+    },
+    {
+      "id": 3,
+      "slug": "sam-3d",
+      "title": "SAM 3D",
+      "subtitle": "Powerful 3D Reconstruction for Physical World Images",
+      "date": "2026-03-04",
+      "tags": [
+        "3D Object Generation"
+      ],
+      "url": null
+    },
+    {
+      "id": 4,
+      "slug": "beyond-the-prompt",
+      "title": "Beyond the Prompt",
+      "subtitle": "Unmasking AI Authorship Through Stylometry.",
+      "date": "2025-01-04",
+      "tags": [
+        "AI Authorship"
+      ],
+      "url": null
+    },
+    {
+      "id": 5,
+      "slug": "nginx",
+      "title": "Nginx",
+      "subtitle": "A beginners guide to Nginx.",
+      "date": "2022-03-27",
+      "tags": [
+        "Nginx"
+      ],
+      "url": null
+    },
+    {
+      "id": 6,
+      "slug": "introduction-to-git",
+      "title": "Introduction to Git",
+      "subtitle": "Introduction to Git.",
+      "date": "2019-08-28",
+      "tags": [
+        "Git"
+      ],
+      "url": null
+    }
+  ],
+  "certifications": [
+    {
+      "id": 1,
+      "title": "Building Ambient Agents with LangGraph",
+      "issuer": "LangChain Academy",
+      "date": "2025-07-26",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 2,
+      "title": "Hugging Face Agents Course",
+      "issuer": "Hugging Face",
+      "date": "2025-06-23",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 3,
+      "title": "Three.js Journey",
+      "issuer": "threejs.journey",
+      "date": "2024-12-08",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 4,
+      "title": "Fundamentals of Accelerated Computing with CUDA Python",
+      "issuer": "NVIDIA",
+      "date": "2024-07-19",
+      "logo": null,
+      "url": null
+    },
+    {
+      "id": 5,
+      "title": "Front End Web Developer Nanodegree",
+      "issuer": "Udacity",
+      "date": "2021-06-12",
+      "logo": null,
+      "url": null
+    }
+  ],
+  "streams": {
+    "channelUrl": null,
+    "videos": [
+      {
+        "id": 1,
+        "title": "GPU Kernel Engineering",
+        "label": "Series [Trailer]",
+        "duration": "00:03:36",
+        "track": "V3",
+        "thumbnail": null,
+        "url": null
+      },
+      {
+        "id": 2,
+        "title": "Production RAG Pipeline",
+        "label": null,
+        "duration": "02:25:48",
+        "track": "V2",
+        "thumbnail": null,
+        "url": null
+      },
+      {
+        "id": 3,
+        "title": "Build Your Own LLM",
+        "label": null,
+        "duration": "01:51:16",
+        "track": "V1",
+        "thumbnail": null,
+        "url": null
+      },
+      {
+        "id": 4,
+        "title": "Google DeepMind's Embedding Gemma",
+        "label": null,
+        "duration": "01:44:09",
+        "track": "V3",
+        "thumbnail": null,
+        "url": null
+      }
+    ]
+  },
+  "contributions": {
+    "source": "github",
+    "year": 2025,
+    "total": 400,
+    "months": [
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "levels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "weeks": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/*
+ * Class-based dark mode: `dark:` utilities apply under <html class="dark">.
+ * A `.light` element forces light mode for its subtree.
+ */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
+
+/*
+ * Design tokens from Figma file 7dJAW9XMgYgocwcqsaUmyX.
+ * Colors: variable collection "Color", Light mode here, Dark mode under `.dark`.
+ * Naming: Figma `color/bg/page` -> `--color-bg-page` -> classes `bg-bg-page`, `text-bg-page`, ...
+ */
+@theme static {
+  /* Fonts */
+  --font-heading: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Background */
+  --color-bg-page: #ffffff;
+  --color-bg-muted: #e4e4e7;
+  --color-bg-inverse: #000000;
+  --color-bg-grid-cell: #9ca3af33;
+  --color-bg-grid-cell-faint: #9ca3af0d;
+
+  /* Text */
+  --color-text-primary: #06030a;
+  --color-text-heading: #18181b;
+  --color-text-body: #475569;
+  --color-text-secondary: #909097;
+  --color-text-muted: #909092;
+  --color-text-strong: #3f3f46;
+  --color-text-accent: #3f3f47;
+  --color-text-eyebrow: #7f833a;
+  --color-text-subtle: #a1a1aa;
+  --color-text-on-inverse: #ffffff;
+  --color-text-danger: #cd0000;
+
+  /* Border */
+  --color-border-default: #e4e4e7;
+  --color-border-strong: #71717a;
+  --color-border-subtle: #90909266;
+  --color-border-faint: #f4f4f5;
+  /* Text sizes, from the Figma text styles (size / line-height). */
+  --text-display: 2.25rem;            /* Display/Name   36/40 Manrope 400 */
+  --text-display--line-height: 2.5rem;
+  --text-hero-title: 1.25rem;
+  --text-hero-title--line-height: 1.75rem;
+  --text-fun-side: 0.875rem;
+  --text-fun-side--line-height: 1.5rem;
+  --text-heading: 1.5rem;             /* Heading/Section 24/32 Manrope 600 */
+  --text-heading--line-height: 2rem;
+  --text-section: 1.5rem;
+  --text-section--line-height: 2rem;
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: 1.25rem;
+  --text-card: 1.125rem;              /* Heading/Card   18/28 Manrope 700 */
+  --text-card--line-height: 1.75rem;
+  --text-body-lg: 1rem;               /* Body/Large (+ Medium) 16/24 */
+  --text-body-lg--line-height: 1.5rem;
+  --text-body: 0.875rem;              /* Body/Medium, Regular, Light 14/20 Inter */
+  --text-body--line-height: 1.25rem;
+  --text-label: 0.75rem;              /* Label/Small (+ Bold) 12/16 */
+  --text-label--line-height: 1rem;
+  --text-tag: 0.6875rem;              /* Label/Tag 11/17 Inter 600 */
+  --text-tag--line-height: 1.0625rem;
+  --text-caption: 0.684375rem;        /* Caption/Bold 10.95/auto Inter 700 */
+  --text-caption--line-height: normal;
+  --color-brand-fun: #312e81;
+  --color-brand-fun-shadow: #4f46e5;
+  --color-radar-glow-light: #e4e4e7;
+  --background-image-skills-glow-light: radial-gradient(ellipse, color-mix(in srgb, var(--color-radar-glow-light) 80%, transparent), transparent 72%);
+  --color-radar-glow-dark-top: #a1a1aa;
+  --color-radar-glow-dark-bottom: #72523f;
+  --background-image-radar-glow-dark: linear-gradient(to bottom, var(--color-radar-glow-dark-top), var(--color-radar-glow-dark-bottom));
+  --background-image-project-hatch: repeating-linear-gradient(135deg, transparent 0 2px, var(--color-border-faint) 2px 3px);
+  --color-career-selected: #f97316;
+  --color-career-line: #c0c0c0;
+  --color-mountain-dark: #d7c6f7;
+  --color-banner-radial-light: #e4e4e7;
+  --color-bg-button-fixed: #e4e4e7;
+  --color-text-button-fixed: #09090b;
+  --background-image-hero-banner: repeating-radial-gradient(circle at 0 0, transparent 0, var(--color-banner-radial-light) 5px), repeating-linear-gradient(var(--color-banner-radial-light), transparent);
+  --background-image-hero-lines: linear-gradient(to right, var(--color-border-default), transparent, var(--color-border-default));
+}
+
+.dark {
+  --color-bg-page: #06030a;
+  --color-bg-muted: #06030a;
+  --color-bg-inverse: #000000;
+  --color-bg-grid-cell: #9ca3af33;
+  --color-bg-grid-cell-faint: #9ca3af0d;
+
+  --color-text-primary: #fafafa;
+  --color-text-heading: #fafafa;
+  --color-text-body: #e5e5e5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #909092;
+  --color-text-strong: #3f3f46;
+  --color-text-accent: #ab66fd;
+  --color-text-eyebrow: #a1a1aa;
+
+  --color-border-default: #e7d2f933;
+  --color-border-strong: #71717a;
+  --color-border-subtle: #90909266;
+  --color-border-faint: #e7d2f91a;
+  --color-text-subtle: #e7d2f9;
+  --color-text-on-inverse: #ffffff;
+  --color-text-danger: #ff9e1f;
+  --color-banner-radial-dark: #362843;
+  --color-mountain-dark: #d7c6f7;
+  --color-banner-linear-dark: #09040e;
+  --color-bg-button-fixed: #e4e4e7;
+  --color-text-button-fixed: #09090b;
+  --background-image-hero-banner: repeating-radial-gradient(circle at 0 0, transparent 0, var(--color-banner-radial-dark) 5px), repeating-linear-gradient(var(--color-banner-radial-dark), transparent);
+  --background-image-hero-lines: linear-gradient(to right, var(--color-banner-radial-dark), transparent, var(--color-banner-radial-dark));
+
+  --color-border-default: #e7d2f933;
+  --color-border-strong: #71717a;
+  --color-border-subtle: #90909266;
+  --color-border-faint: #e7d2f91a;
+}
+
+/* Same values as the Light mode in @theme, so a .light subtree stays light inside html.dark. */
+.light {
+  --color-bg-page: #ffffff;
+  --color-bg-muted: #e4e4e7;
+  --color-bg-inverse: #000000;
+  --color-bg-grid-cell: #9ca3af33;
+  --color-bg-grid-cell-faint: #9ca3af0d;
+  --color-text-primary: #06030a;
+  --color-text-heading: #18181b;
+  --color-text-body: #475569;
+  --color-text-secondary: #909097;
+  --color-text-muted: #909092;
+  --color-text-strong: #3f3f46;
+  --color-text-accent: #3f3f47;
+  --color-text-eyebrow: #7f833a;
+  --color-text-subtle: #a1a1aa;
+  --color-text-on-inverse: #ffffff;
+  --color-text-danger: #cd0000;
+  --color-border-default: #e4e4e7;
+  --color-border-strong: #71717a;
+  --color-border-subtle: #90909266;
+  --color-border-faint: #f4f4f5;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg-page font-sans text-body text-text-body antialiased;
+  }
+}
