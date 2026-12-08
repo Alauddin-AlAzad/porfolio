@@ -236,9 +236,9 @@
         "HTML",
         "Langchain"
       ],
-      "image": null,
+      "image": "/images/projects/sudoresume.svg",
       "links": {
-        "live": "#",
+        "live": "https://sudoresume.com/",
         "source": null
       },
       "featured": true,
@@ -260,9 +260,9 @@
         "Deep Learning",
         "Python"
       ],
-      "image": null,
+      "image": "/images/projects/ai-text-detection-model.svg",
       "links": {
-        "live": "#",
+        "live": "https://realtext.vercel.app/",
         "source": "#"
       },
       "featured": true,
@@ -285,10 +285,10 @@
         "Pandas",
         "Keras"
       ],
-      "image": null,
+      "image": "/images/projects/melanoma-detection.svg",
       "links": {
         "live": null,
-        "source": "#"
+        "source": "https://github.com/prasoonmhwr/Malenoma_Detection_Assignment"
       },
       "featured": true,
       "comingSoon": true,
@@ -309,10 +309,10 @@
         "HTML",
         "Tailwind"
       ],
-      "image": null,
+      "image": "/images/projects/quicktag.svg",
       "links": {
-        "live": "#",
-        "source": "#"
+        "live": "https://quicktag.fyi/",
+        "source": "https://github.com/prasoonmhwr/quick-tag"
       },
       "featured": true,
       "comingSoon": true,
@@ -334,10 +334,10 @@
         "LLM",
         "AI"
       ],
-      "image": null,
+      "image": "/images/projects/production-rag-pipeline.svg",
       "links": {
         "live": null,
-        "source": "#"
+        "source": "https://github.com/prasoonmhwr/rag-pipeline"
       },
       "featured": true,
       "comingSoon": true,
@@ -357,9 +357,9 @@
         "Tailwind",
         "Langchain"
       ],
-      "image": null,
+      "image": "/images/projects/prompt-forge.svg",
       "links": {
-        "live": "#",
+        "live": "https://prompt-forge-v1.vercel.app/",
         "source": null
       },
       "featured": true,
@@ -379,7 +379,7 @@
         "Machine Learning",
         "Python"
       ],
-      "image": null,
+      "image": "/images/projects/news-recommendation-system.svg",
       "links": {
         "live": null,
         "source": "#"

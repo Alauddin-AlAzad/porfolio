@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#FAF8F5"/>
+  <text x="480" y="64" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="24" fill="#18181B">Production RAG Architecture</text>
+  <g font-family="sans-serif" font-weight="700" font-size="14">
+    <rect x="86" y="130" width="150" height="74" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="161" y="172" text-anchor="middle" fill="#1E293B">Documents</text>
+    <rect x="304" y="130" width="166" height="74" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="387" y="164" text-anchor="middle" fill="#1D4ED8">Postgres</text>
+    <text x="387" y="184" text-anchor="middle" font-size="12" font-weight="500" fill="#3B82F6">+ pgvector</text>
+    <rect x="538" y="130" width="150" height="74" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <text x="613" y="172" text-anchor="middle" fill="#047857">FastAPI</text>
+    <rect x="756" y="130" width="128" height="74" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+    <text x="820" y="172" text-anchor="middle" fill="#6D28D9">Gemini</text>
+    <path d="M236 167 H298 M470 167 H532 M688 167 H750" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="186" y="256" width="230" height="82" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="301" y="294" text-anchor="middle" fill="#334155">Async Ingestion</text>
+    <text x="301" y="314" text-anchor="middle" font-size="12" font-weight="500" fill="#64748B">Celery + Redis Queue</text>
+    <rect x="466" y="256" width="308" height="82" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="620" y="294" text-anchor="middle" fill="#334155">Row-Level Access Control</text>
+    <text x="620" y="314" text-anchor="middle" font-size="12" font-weight="500" fill="#64748B">&quot;What is pgvector?&quot;</text>
+  </g>
+</svg>
