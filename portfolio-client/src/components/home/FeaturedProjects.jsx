@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { LazyMotion, domAnimation, m } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useProjects } from '../../hooks/useProjects'
+import { cn } from '../../lib/cn'
 import OutlineButton from '../ui/OutlineButton'
 import SectionHeader from '../ui/SectionHeader'
 import Tag from '../ui/Tag'
+import { GithubIcon, WebsiteIcon } from '../ui/icons'
 
 const RING_LAYOUT = [
   { edge: 'top', slot: 'top-left', corner: 'top-left' },
@@ -23,57 +25,116 @@ const RING_LAYOUT = [
   { edge: 'left', slot: null },
 ]
 
-function CurvedBlockText({ id, corner, children }) {
-  const paths = {
-    'top-left': 'M8 40 C8 22 22 8 40 8 H116',
-    'top-right': 'M4 8 H80 C98 8 112 22 112 40',
-    'bottom-right': 'M112 8 C112 26 98 40 80 40 H4',
-    'bottom-left': 'M116 40 H40 C22 40 8 26 8 8',
-  }
-  return (
-    <svg viewBox="0 0 120 48" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
-      <defs><path id={id} d={paths[corner]} /></defs>
-      <text className="fill-current font-heading text-caption font-semibold">
-        <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{children}</textPath>
-      </text>
-    </svg>
-  )
+function buildRingSegments(width, height) {
+  if (width < 40 || height < 40) return null
+
+  const compact = width < 640
+  const strokeW = compact ? 18.4 : 40
+  const borderW = compact ? 1 : 1.5
+  const innerW = strokeW - borderW * 2
+  const c = strokeW / 2
+  const r = compact ? 12 : 26
+  const gap = compact ? 4 : 8
+  const delta = strokeW + gap
+
+  const armX = compact ? 36 : Math.min(84, Math.max(40, (width - 2 * (c + r)) * 0.095))
+  const armY = compact ? 22 : Math.min(44, Math.max(20, (height - 2 * (c + r)) * 0.088))
+
+  const xL = c
+  const xR = width - c
+  const yT = c
+  const yB = height - c
+
+  const topStart = xL + r + armX
+  const topEnd = xR - r - armX
+  const sideTop = yT + r + armY
+  const sideBot = yB - r - armY
+
+  const tx0 = topStart + delta
+  const tx1 = topEnd - delta
+  const tPillLen = Math.max(10, (tx1 - tx0 - 2 * delta) / 3)
+
+  const sy0 = sideTop + delta
+  const sy1 = sideBot - delta
+  const sPillLen = Math.max(10, (sy1 - sy0 - delta) / 2)
+
+  const cornerLen = armY + (Math.PI * r) / 2 + armX
+  const straightTopLen = tPillLen + strokeW * 0.3
+  const straightSideLen = sPillLen + strokeW * 0.3
+
+  const paths = [
+    // Top-left corner -> Top-right corner
+    { d: `M ${xL} ${sideTop} L ${xL} ${yT + r} A ${r} ${r} 0 0 1 ${xL + r} ${yT} L ${topStart} ${yT}`, maxLen: cornerLen },
+    { d: `M ${tx0} ${yT} L ${tx0 + tPillLen} ${yT}`, maxLen: straightTopLen },
+    { d: `M ${tx0 + tPillLen + delta} ${yT} L ${tx0 + 2 * tPillLen + delta} ${yT}`, maxLen: straightTopLen },
+    { d: `M ${tx0 + 2 * tPillLen + 2 * delta} ${yT} L ${tx1} ${yT}`, maxLen: straightTopLen },
+    { d: `M ${topEnd} ${yT} L ${xR - r} ${yT} A ${r} ${r} 0 0 1 ${xR} ${yT + r} L ${xR} ${sideTop}`, maxLen: cornerLen },
+    // Right edge (top-to-bottom)
+    { d: `M ${xR} ${sy0} L ${xR} ${sy0 + sPillLen}`, maxLen: straightSideLen },
+    { d: `M ${xR} ${sy0 + sPillLen + delta} L ${xR} ${sy1}`, maxLen: straightSideLen },
+    // Bottom edge (right-to-left slot order, left-to-right text paths)
+    { d: `M ${topEnd} ${yB} L ${xR - r} ${yB} A ${r} ${r} 0 0 0 ${xR} ${yB - r} L ${xR} ${sideBot}`, maxLen: cornerLen },
+    { d: `M ${tx0 + 2 * tPillLen + 2 * delta} ${yB} L ${tx1} ${yB}`, maxLen: straightTopLen },
+    { d: `M ${tx0 + tPillLen + delta} ${yB} L ${tx0 + 2 * tPillLen + delta} ${yB}`, maxLen: straightTopLen },
+    { d: `M ${tx0} ${yB} L ${tx0 + tPillLen} ${yB}`, maxLen: straightTopLen },
+    { d: `M ${xL} ${sideBot} L ${xL} ${yB - r} A ${r} ${r} 0 0 0 ${xL + r} ${yB} L ${topStart} ${yB}`, maxLen: cornerLen },
+    // Left edge (bottom-to-top)
+    { d: `M ${xL} ${sy1} L ${xL} ${sy0 + sPillLen + delta}`, maxLen: straightSideLen },
+    { d: `M ${xL} ${sy0 + sPillLen} L ${xL} ${sy0}`, maxLen: straightSideLen },
+  ]
+
+  return { compact, strokeW, innerW, paths }
 }
 
-function ProjectBlock({ block, project, active, onSelect }) {
-  const disabled = !project
-  const side = block.edge === 'left' || block.edge === 'right'
-  const colors = disabled
-    ? 'cursor-default border-border-subtle bg-bg-page/40 text-text-muted/50'
-    : active
-      ? 'border-text-secondary bg-text-secondary text-text-on-inverse'
-      : 'border-border-subtle bg-bg-page text-text-body hover:bg-bg-muted'
-  const shape = block.corner ? 'rounded-[18px]' : 'rounded-full'
-  const orientation = side ? 'w-6 flex-col sm:w-10' : 'h-6 sm:h-10'
-  const common = `relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden border ${shape} ${orientation} ${colors}`
-  const label = project?.title ?? 'Coming soon'
-  const content = block.corner
-    ? <CurvedBlockText id={`featured-${block.corner}`} corner={block.corner}>{label}</CurvedBlockText>
-    : <span className={`px-1 text-center font-heading text-caption font-semibold leading-tight ${side ? 'w-max max-w-[160px] rotate-90 truncate whitespace-nowrap' : 'max-w-full truncate'}`}>{label}</span>
+function fitLabel(text, maxLen, compact) {
+  const baseFont = compact ? 7.5 : 11
+  const charWidth = baseFont * 0.58
+  const maxChars = Math.max(4, Math.floor((maxLen - (compact ? 6 : 16)) / charWidth))
+  if (text.length <= maxChars) return { label: text, fontSize: baseFont }
 
-  if (disabled) return <button type="button" disabled tabIndex={-1} aria-label="Coming soon" className={common}>{content}</button>
-  return <button type="button" onClick={onSelect} aria-label={`Show ${project.title}`} aria-pressed={active} className={common}>{content}</button>
+  // Slightly tighten font for longer desktop titles before truncating.
+  if (!compact && text.length <= maxChars + 4) {
+    return { label: text, fontSize: 9.5 }
+  }
+  return {
+    label: `${text.slice(0, Math.max(3, maxChars - 1)).trimEnd()}…`,
+    fontSize: compact ? baseFont : 9.5,
+  }
 }
 
 export default function FeaturedProjects() {
   const { data: projects = [] } = useProjects()
   const featured = projects.filter((project) => project.featured)
   const [activeIndex, setActiveIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [imageFailed, setImageFailed] = useState(false)
+  const [ringSize, setRingSize] = useState({ width: 0, height: 0 })
+  const ringRef = useRef(null)
   const touchStart = useRef(null)
+  const ringId = useId()
   const activeProject = featured[activeIndex % Math.max(featured.length, 1)]
+
+  useEffect(() => {
+    const el = ringRef.current
+    if (!el) return undefined
+
+    const updateSize = () => {
+      setRingSize({ width: el.clientWidth, height: el.clientHeight })
+    }
+    updateSize()
+
+    const observer = new ResizeObserver(updateSize)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [activeProject?.id])
+
+  if (!activeProject) return null
 
   const move = (direction) => {
     if (!featured.length) return
     setImageFailed(false)
     setActiveIndex((index) => (index + direction + featured.length) % featured.length)
   }
+
   const selectProject = (project) => {
     const index = featured.findIndex((item) => item.id === project?.id)
     if (index >= 0) {
@@ -82,23 +143,10 @@ export default function FeaturedProjects() {
     }
   }
 
-  useEffect(() => {
-    if (paused || featured.length < 2) return undefined
-    const timer = window.setInterval(() => {
-      setImageFailed(false)
-      setActiveIndex((index) => (index + 1) % featured.length)
-    }, 4000)
-    return () => window.clearInterval(timer)
-  }, [featured.length, paused])
+  const onTouchStart = (event) => {
+    touchStart.current = event.touches[0]?.clientX ?? null
+  }
 
-  if (!activeProject) return null
-
-  const projectForSlot = (slot) => featured.find((project) => project.framePosition === slot)
-  const renderBlocks = (edge) => RING_LAYOUT.filter((block) => block.edge === edge).map((block, index) => {
-    const project = projectForSlot(block.slot)
-    return <ProjectBlock key={`${edge}-${index}`} block={block} project={project} active={project?.id === activeProject.id} onSelect={() => selectProject(project)} />
-  })
-  const onTouchStart = (event) => { touchStart.current = event.touches[0]?.clientX ?? null }
   const onTouchEnd = (event) => {
     if (touchStart.current === null) return
     const endX = event.changedTouches[0]?.clientX
@@ -106,6 +154,7 @@ export default function FeaturedProjects() {
     if (endX !== undefined && endX - touchStart.current < -45) move(1)
     touchStart.current = null
   }
+
   const onKeyDown = (event) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
@@ -113,36 +162,222 @@ export default function FeaturedProjects() {
     }
   }
 
+  const ring = buildRingSegments(ringSize.width, ringSize.height)
+  const projectForSlot = (slot) => featured.find((project) => project.framePosition === slot)
+
   return (
     <section className="mx-auto w-full max-w-5xl px-3">
-      <SectionHeader eyebrow="Featured" title="Projects" className="pt-10" action={<Link to="/projects"><OutlineButton>Show All Projects</OutlineButton></Link>} />
-      <div className="mt-6" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onKeyDown={onKeyDown} tabIndex={0} role="region" aria-roledescription="carousel" aria-label="Featured projects. Use frame buttons, swipe, or arrow keys to change project.">
-        <div className="flex h-6 gap-2 sm:h-10">{renderBlocks('top')}</div>
-        <div className="my-2 flex items-stretch gap-2">
-          <div className="flex w-6 flex-col-reverse gap-2 sm:w-10">{renderBlocks('left')}</div>
-          <div className="group relative aspect-[1.78] min-h-[220px] min-w-0 flex-1 overflow-hidden rounded-xl border border-border-default bg-bg-muted">
-            <LazyMotion features={domAnimation}>
-              <m.div key={activeProject.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
-                {activeProject.image && !imageFailed ? (
-                  <img src={activeProject.image} alt={`${activeProject.title} preview`} onError={() => setImageFailed(true)} className="absolute inset-0 size-full object-cover" />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center bg-bg-muted bg-project-hatch px-6 text-center"><span className="font-heading text-section font-semibold text-text-muted">{activeProject.title}</span></div>
-                )}
-                {activeProject.comingSoon && <Tag className="absolute right-4 top-4 z-20 border-border-subtle bg-bg-page/90 text-text-body">Coming soon</Tag>}
-                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-bg-inverse via-bg-inverse/85 to-transparent px-4 pb-8 pt-12 text-text-on-inverse sm:px-8 sm:pb-10 sm:pt-14">
-                  <h3 className="font-heading text-card font-bold">{activeProject.title}</h3>
-                  {activeProject.description && <p className="mt-1 line-clamp-1 font-body text-body text-text-on-inverse/90">{activeProject.description}</p>}
-                  <div className="mt-2 flex flex-wrap gap-1.5">{(activeProject.tags ?? []).map((tag) => <Tag key={tag} className="border-border-subtle bg-bg-page/90 text-text-body">{tag}</Tag>)}</div>
-                  <a href={activeProject.links?.live || '#'} aria-label={`${activeProject.title} website`} className="absolute bottom-3 left-4 inline-flex size-5 items-center justify-center rounded-full text-text-on-inverse hover:bg-bg-page/20 sm:left-8">
-                    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M2 8h12M8 2c1.6 1.7 2.4 3.7 2.4 6S9.6 12.3 8 14M8 2C6.4 3.7 5.6 5.7 5.6 8S6.4 12.3 8 14" /></svg>
-                  </a>
+      <SectionHeader
+        eyebrow="Featured"
+        title="Projects"
+        className="pt-10"
+        action={
+          <Link to="/projects">
+            <OutlineButton>Show All Projects</OutlineButton>
+          </Link>
+        }
+      />
+
+      <div
+        ref={ringRef}
+        className="relative mt-6 p-[22px] sm:p-12"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        onKeyDown={onKeyDown}
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured projects. Use frame buttons, swipe, or arrow keys to change project."
+      >
+        {ring && (
+          <svg
+            viewBox={`0 0 ${ringSize.width} ${ringSize.height}`}
+            className="pointer-events-none absolute inset-0 size-full overflow-visible"
+            aria-hidden="true"
+          >
+            <defs>
+              {ring.paths.map((segment, index) => (
+                <path key={index} id={`${ringId}-seg-${index}`} d={segment.d} />
+              ))}
+            </defs>
+
+            {RING_LAYOUT.map((block, index) => {
+              const project = projectForSlot(block.slot)
+              const disabled = !project
+              const isActive = Boolean(project && project.id === activeProject.id)
+              const segment = ring.paths[index]
+              const pathId = `${ringId}-seg-${index}`
+              const { label, fontSize } = fitLabel(
+                project?.title ?? 'Coming soon',
+                segment.maxLen,
+                ring.compact,
+              )
+
+              if (disabled) {
+                return (
+                  <g key={index} opacity={0.3}>
+                    <use
+                      href={`#${pathId}`}
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeWidth={ring.strokeW}
+                      className="stroke-border-subtle dark:stroke-text-subtle/40"
+                    />
+                    <use
+                      href={`#${pathId}`}
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeWidth={ring.innerW}
+                      className="stroke-bg-page"
+                    />
+                    <text
+                      textAnchor="middle"
+                      dy="0.35em"
+                      fontSize={fontSize}
+                      className="select-none fill-text-muted font-heading font-semibold dark:fill-text-subtle/60"
+                    >
+                      <textPath href={`#${pathId}`} startOffset="50%">
+                        {label}
+                      </textPath>
+                    </text>
+                  </g>
+                )
+              }
+
+              return (
+                <g
+                  key={project.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Show ${project.title}`}
+                  aria-pressed={isActive}
+                  onClick={() => selectProject(project)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      selectProject(project)
+                    }
+                  }}
+                  className="pointer-events-auto cursor-pointer outline-none"
+                >
+                  <use
+                    href={`#${pathId}`}
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeWidth={ring.strokeW}
+                    className={cn(
+                      'transition-colors duration-300',
+                      isActive
+                        ? 'stroke-text-muted dark:stroke-text-subtle'
+                        : 'stroke-border-subtle hover:stroke-border-strong dark:stroke-text-subtle/40 dark:hover:stroke-text-subtle/80',
+                    )}
+                  />
+                  {!isActive && (
+                    <use
+                      href={`#${pathId}`}
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeWidth={ring.innerW}
+                      className="stroke-bg-page"
+                    />
+                  )}
+                  <text
+                    textAnchor="middle"
+                    dy="0.35em"
+                    fontSize={fontSize}
+                    className={cn(
+                      'select-none font-heading font-semibold transition-colors duration-300',
+                      isActive
+                        ? 'fill-text-button-fixed'
+                        : 'fill-text-body dark:fill-text-subtle',
+                    )}
+                  >
+                    <textPath href={`#${pathId}`} startOffset="50%">
+                      {label}
+                    </textPath>
+                  </text>
+                </g>
+              )
+            })}
+          </svg>
+        )}
+
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-border-default bg-bg-muted shadow-lg md:aspect-video dark:border-text-subtle/70">
+          <LazyMotion features={domAnimation}>
+            <m.div
+              key={activeProject.id}
+              className="absolute inset-0"
+              initial={{ opacity: 0, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, filter: 'blur(0px)' }}
+              transition={{ duration: 0.35 }}
+            >
+              {activeProject.image && !imageFailed ? (
+                <img
+                  src={activeProject.image}
+                  alt={`${activeProject.title} preview`}
+                  draggable={false}
+                  onError={() => setImageFailed(true)}
+                  className="size-full object-cover"
+                />
+              ) : (
+                <div className="flex size-full items-center justify-center bg-bg-muted bg-project-hatch px-6 text-center">
+                  <span className="font-heading text-section font-semibold text-text-muted">
+                    {activeProject.title}
+                  </span>
                 </div>
-              </m.div>
-            </LazyMotion>
-          </div>
-          <div className="flex w-6 flex-col gap-2 sm:w-10">{renderBlocks('right')}</div>
+              )}
+
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-bg-inverse via-bg-inverse/80 to-transparent p-3 text-text-on-inverse sm:p-6">
+                <h3 className="font-heading text-base font-bold text-text-on-inverse sm:text-section">
+                  {activeProject.title}
+                </h3>
+                {activeProject.description && (
+                  <p className="mt-1 hidden line-clamp-1 font-body text-body text-text-on-inverse/90 sm:block">
+                    {activeProject.description}
+                  </p>
+                )}
+                {(activeProject.tags ?? []).length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    {activeProject.tags.map((tag) => (
+                      <Tag
+                        key={tag}
+                        className="rounded-sm border-border-subtle bg-bg-page/75 px-1.5 py-0 font-semibold text-text-body dark:text-text-subtle"
+                      >
+                        {tag}
+                      </Tag>
+                    ))}
+                  </div>
+                )}
+                {(activeProject.links?.live || activeProject.links?.source) && (
+                  <div className="mt-2 flex items-center gap-3 text-text-on-inverse/90 dark:text-text-subtle">
+                    {activeProject.links?.live && (
+                      <a
+                        href={activeProject.links.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${activeProject.title} website`}
+                        className="inline-flex size-5 items-center justify-center rounded-full transition-colors hover:text-text-on-inverse"
+                      >
+                        <WebsiteIcon className="size-4" />
+                      </a>
+                    )}
+                    {activeProject.links?.source && (
+                      <a
+                        href={activeProject.links.source}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${activeProject.title} source code`}
+                        className="inline-flex size-5 items-center justify-center rounded-full transition-colors hover:text-text-on-inverse"
+                      >
+                        <GithubIcon className="size-4" />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+            </m.div>
+          </LazyMotion>
         </div>
-        <div className="flex h-6 flex-row-reverse gap-2 sm:h-10">{renderBlocks('bottom')}</div>
       </div>
     </section>
   )
