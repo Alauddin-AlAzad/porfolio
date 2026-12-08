@@ -38,6 +38,14 @@
   --color-text-subtle: #a1a1aa;
   --color-text-on-inverse: #ffffff;
   --color-text-danger: #cd0000;
+  --color-text-link: #646cff;
+
+  /* GitHub contributions */
+  --color-contrib-0: #ebedf0;
+  --color-contrib-1: #9be9a8;
+  --color-contrib-2: #40c463;
+  --color-contrib-3: #30a14e;
+  --color-contrib-4: #216e39;
 
   /* Border */
   --color-border-default: #e4e4e7;
@@ -110,6 +118,12 @@
   --color-text-subtle: #e7d2f9;
   --color-text-on-inverse: #ffffff;
   --color-text-danger: #ff9e1f;
+  --color-text-link: #818cf8;
+  --color-contrib-0: #161b22;
+  --color-contrib-1: #0e4429;
+  --color-contrib-2: #006d32;
+  --color-contrib-3: #26a641;
+  --color-contrib-4: #39d353;
   --color-banner-radial-dark: #362843;
   --color-mountain-dark: #d7c6f7;
   --color-banner-linear-dark: #09040e;
@@ -142,6 +156,12 @@
   --color-text-subtle: #a1a1aa;
   --color-text-on-inverse: #ffffff;
   --color-text-danger: #cd0000;
+  --color-text-link: #646cff;
+  --color-contrib-0: #ebedf0;
+  --color-contrib-1: #9be9a8;
+  --color-contrib-2: #40c463;
+  --color-contrib-3: #30a14e;
+  --color-contrib-4: #216e39;
   --color-border-default: #e4e4e7;
   --color-border-strong: #71717a;
   --color-border-subtle: #90909266;

@@ -2,10 +2,10 @@ import { useProfile } from '../hooks/useProfile'
 import Career from '../components/home/Career'
 import FeaturedProjects from '../components/home/FeaturedProjects'
 import Skills from '../components/home/Skills'
+import GithubContributions from '../components/home/GithubContributions'
 import { useBlogs } from '../hooks/useBlogs'
 import { useCertifications } from '../hooks/useCertifications'
 import { useStreams } from '../hooks/useStreams'
-import { useContributions } from '../hooks/useContributions'
 import Container from '../components/layout/Container'
 import SectionHeader from '../components/ui/SectionHeader'
 import Button from '../components/ui/Button'
@@ -20,7 +20,6 @@ export default function Home() {
   const { data: blogs = [] } = useBlogs()
   const { data: certifications = [] } = useCertifications()
   const { data: streams } = useStreams()
-  const { data: contributions } = useContributions()
   const { data: socials = [] } = useSocials()
 
   return (
@@ -114,12 +113,7 @@ export default function Home() {
           </ul>
         </section>
       )}
-      {contributions?.weeks?.length > 0 && (
-        <section>
-          <SectionHeader eyebrow="Open Source" title="GitHub Contributions" />
-          <p className="mt-4 font-body text-body text-text-body">{contributions.total}</p>
-        </section>
-      )}
+      <GithubContributions />
     </Container>
   )
 }
