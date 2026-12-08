@@ -495,7 +495,7 @@ export default function FeaturedProjects() {
                     disabled
                       ? 'fill-text-muted dark:fill-text-subtle/60'
                       : isActive
-                        ? 'fill-text-button-fixed'
+                        ? 'fill-bg-inverse'
                         : 'fill-text-body dark:fill-text-subtle',
                   )}
                 >
@@ -536,7 +536,7 @@ export default function FeaturedProjects() {
                 )}
 
                 <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-bg-inverse via-bg-inverse/80 to-transparent p-3 text-text-on-inverse sm:p-6">
-                  <h3 className="font-heading text-base font-bold text-text-on-inverse sm:text-section">
+                  <h3 className="font-heading text-body-lg font-bold text-text-on-inverse sm:text-section">
                     {activeProject.title}
                   </h3>
                   {activeProject.description && (
@@ -549,7 +549,7 @@ export default function FeaturedProjects() {
                       {activeProject.tags.map((tag) => (
                         <Tag
                           key={tag}
-                          className="rounded-sm border-border-subtle bg-bg-page/75 px-1.5 py-0 font-semibold text-text-body dark:text-text-subtle"
+                          className="rounded-[2px] border-border-strong bg-bg-muted px-1 py-0 font-semibold text-text-muted dark:border-transparent dark:bg-bg-page/50 dark:text-text-subtle"
                         >
                           {tag}
                         </Tag>

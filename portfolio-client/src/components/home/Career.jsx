@@ -34,15 +34,15 @@ function CareerCard({ item }) {
   const dates = formatDates(item)
 
   return (
-    <article className="relative z-10 w-full max-w-[316px] rounded bg-bg-page p-2 text-text-body shadow-lg">
+    <article className="relative z-10 w-full max-w-[316px] rounded bg-bg-page p-2 text-text-body shadow-lg dark:bg-bg-inverse">
       <div className="flex items-start gap-4">
         <div className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-md bg-bg-muted text-caption font-bold text-text-strong">
           {item.logo ? <img src={item.logo} alt="" className="size-full object-cover" /> : item.organization?.charAt(0)}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start gap-2">
-            <h3 className="min-w-0 flex-1 whitespace-normal break-words font-heading text-label font-bold leading-4 text-text-strong">{item.organization}</h3>
-            <div className="flex shrink-0 items-center gap-2 text-text-muted">
+            <h3 className="min-w-0 flex-1 whitespace-normal break-words font-heading text-label font-bold leading-4 text-text-strong dark:text-text-subtle">{item.organization}</h3>
+            <div className="hidden shrink-0 items-center gap-2 text-text-muted sm:flex">
               {links.map(({ key, href, Icon, label }) => (
                 href ? (
                   <a key={key} href={href} target="_blank" rel="noreferrer" aria-label={`${item.organization} ${label}`} className="rounded-sm focus-visible:outline-2 focus-visible:outline-border-strong">
@@ -54,12 +54,12 @@ function CareerCard({ item }) {
               ))}
             </div>
           </div>
-          {item.role && <p className="font-body text-label leading-5 text-text-secondary">{item.role}</p>}
+          {item.role && <p className="font-body text-label font-medium text-text-secondary sm:text-body">{item.role}</p>}
         </div>
       </div>
-      {(dates || item.location) && <div className="mt-1 flex flex-wrap items-center gap-x-1 font-body text-label leading-5 text-text-secondary">
+      {(dates || item.location) && <div className="mt-1 flex flex-wrap items-center gap-x-1 font-body text-label font-medium text-text-secondary sm:text-body">
         {dates && <span>{dates}</span>}
-        {item.location && <span>{dates ? '• ' : ''}{item.location}</span>}
+        {item.location && <span className="hidden sm:inline">{dates ? '• ' : ''}{item.location}</span>}
       </div>}
     </article>
   )
@@ -92,14 +92,14 @@ export default function Career() {
       <header className="flex min-h-[92px] flex-wrap items-center justify-between gap-4 pt-6 sm:flex-nowrap sm:pt-10">
         <div className="flex min-w-0 items-center gap-6">
           <SectionHeader eyebrow="So Far" title="Career" className="shrink-0 pt-0" />
-          <a href={profile?.careerVideoUrl || undefined} aria-disabled={!profile?.careerVideoUrl || undefined} className="flex items-center gap-2 text-text-danger">
+          <a href={profile?.careerVideoUrl || undefined} aria-disabled={!profile?.careerVideoUrl || undefined} className="flex items-center gap-2 text-text-danger dark:text-text-danger/80">
             <RecordIcon className="h-[30px] w-20 shrink-0" />
-            <span className="hidden font-body text-label font-thin leading-5 sm:inline">Hear me talk about it</span>
+            <span className="hidden font-body text-body font-thin sm:inline">Hear me talk about it</span>
           </a>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="font-body text-body text-text-subtle">Need a copy?</span>
-          <OutlineButton href={profile?.resumeUrl || undefined} className="h-9 w-20 gap-2 rounded-md border-border-strong bg-bg-muted/50 px-2 font-body text-body font-normal text-text-muted shadow-none hover:bg-bg-muted">
+          <span className="font-body text-body text-text-subtle dark:text-text-secondary/70">Need a copy?</span>
+          <OutlineButton href={profile?.resumeUrl || undefined} className="h-9 w-20 gap-2 rounded-md border-border-strong bg-bg-muted px-2 font-body text-body font-normal text-text-muted shadow-none hover:bg-bg-muted/80 dark:border-text-subtle dark:bg-bg-page dark:text-text-subtle dark:hover:bg-bg-muted">
             <FileDownloadIcon className="size-3" />
             Resume
           </OutlineButton>

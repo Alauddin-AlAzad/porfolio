@@ -52,6 +52,8 @@
   --color-border-strong: #71717a;
   --color-border-subtle: #90909266;
   --color-border-faint: #f4f4f5;
+  --color-button-border: #a1a1aa;
+  --color-button-shadow: #71717a;
   /* Text sizes, from the Figma text styles (size / line-height). */
   --text-display: 2.25rem;            /* Display/Name   36/40 Manrope 400 */
   --text-display--line-height: 2.5rem;
@@ -165,6 +167,8 @@
   --color-border-strong: #71717a;
   --color-border-subtle: #90909266;
   --color-border-faint: #e7d2f91a;
+  --color-button-border: #52525b;
+  --color-button-shadow: #b06dff;
 }
 
 /* Same values as the Light mode in @theme, so a .light subtree stays light inside html.dark. */
@@ -195,6 +199,8 @@
   --color-border-strong: #71717a;
   --color-border-subtle: #90909266;
   --color-border-faint: #f4f4f5;
+  --color-button-border: #a1a1aa;
+  --color-button-shadow: #71717a;
 }
 
 @layer base {

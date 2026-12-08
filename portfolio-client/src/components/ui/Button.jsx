@@ -9,9 +9,9 @@ export default function Button({ icon: Icon, children, href, className, type = '
   const resolvedIcon = Icon ?? (children === 'Available for Hire' ? HireIcon : children === 'Email Me' ? EmailIcon : null)
   const IconComponent = resolvedIcon
   const classes = cn(
-    'inline-flex h-7 items-center justify-center gap-0 rounded-[7px] border border-border-strong bg-bg-muted',
-    'px-[14.4px] pt-2 pb-[7.2px] shadow-[0_1px_1px_0_var(--color-border-strong)]',
-    'font-heading text-label font-medium text-text-heading',
+    'inline-flex h-7 items-center justify-center gap-0 rounded-[7px] border border-button-border bg-bg-muted',
+    'px-[14.4px] pt-2 pb-[7.2px] shadow-[0_1px_1px_0_var(--color-button-shadow)]',
+    'font-heading text-tag font-medium text-text-heading sm:text-label',
     'transition-[transform,box-shadow] duration-100 active:translate-y-px active:shadow-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong',
     'disabled:pointer-events-none disabled:opacity-50',

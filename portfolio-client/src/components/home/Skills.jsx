@@ -57,7 +57,7 @@ function SkillRadar({ skills, type }) {
         {skills.map((skill, index) => {
           const label = labels[index]
           return (
-            <text key={skill.name} x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="middle" className="fill-text-body font-body text-label font-bold">
+            <text key={skill.name} x={label.x} y={label.y} textAnchor={label.anchor} dominantBaseline="middle" className="fill-text-body font-body text-label font-bold dark:fill-text-on-inverse">
               {(label.lines ?? [skill.name]).map((line, lineIndex) => (
                 <tspan key={`${skill.name}-${lineIndex}`} x={label.x} dy={lineIndex === 0 && label.lines ? '-0.5em' : lineIndex > 0 ? '1em' : 0}>{line}</tspan>
               ))}
@@ -78,12 +78,12 @@ export default function Skills() {
       <SectionHeader eyebrow="Core" title="Skills" className="pt-10" />
       <div className="mt-4 grid grid-cols-1 items-start gap-6 border-x border-transparent px-3 pt-8 pb-10 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] sm:grid-cols-[1fr_1px_1fr] sm:gap-6">
         <div className="min-w-0 border-b border-border-default pb-6 sm:border-b-0 sm:pb-0">
-          <h3 className="mb-3 text-center font-heading text-card font-bold text-text-muted">Web Development</h3>
+          <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">Web Development</h3>
           <SkillRadar skills={skills.web} type="web" />
         </div>
         <div className="hidden h-[224px] bg-border-subtle sm:block" aria-hidden="true" />
         <div className="min-w-0">
-          <h3 className="mb-3 text-center font-heading text-card font-bold text-text-muted">ML / AI</h3>
+          <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">ML / AI</h3>
           <SkillRadar skills={skills.ml} type="ml" />
         </div>
       </div>

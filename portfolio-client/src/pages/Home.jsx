@@ -85,8 +85,10 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-0 h-px bg-hero-lines" aria-hidden="true" />
         </div>
         <div className="flex min-h-[314px] flex-col items-start border-x border-transparent px-3 pt-6 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
-          <h1 className="font-heading text-display leading-10 font-bold text-text-strong">{profile?.name}</h1>
-          <p className="pt-2 font-heading text-hero-title leading-7 font-normal text-text-muted">
+          <h1 className="font-heading text-[1.875rem] leading-9 font-bold text-text-strong sm:text-display">
+            {profile?.name}
+          </h1>
+          <p className="pt-2 font-heading text-body-lg font-normal text-text-muted sm:text-hero-title dark:text-text-subtle">
             {profile?.headline?.join(' • ')}
           </p>
           <div className="mt-5 flex min-h-7 flex-wrap items-center gap-2">
@@ -98,7 +100,7 @@ export default function Home() {
           </div>
           {profile?.funSidePrompt && (
             <div className="mt-6 hidden min-h-14 flex-wrap items-center gap-5 sm:flex sm:gap-[57.42px]">
-              <p className="font-heading text-hero-title leading-7 font-thin tracking-[1px] text-text-subtle">
+              <p className="font-heading text-hero-title leading-7 font-thin tracking-[1px] text-text-subtle dark:text-text-secondary/70">
                 {profile.funSidePrompt}
               </p>
               <div className="fsb-wrap">

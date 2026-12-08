@@ -7,7 +7,7 @@ import Container from './Container'
 import avatar from '../../assets/images/avatar.svg'
 
 const iconButton =
-  'inline-flex items-center justify-center rounded-lg text-text-muted transition-colors hover:text-text-strong focus-visible:outline-2 focus-visible:outline-border-strong'
+  'inline-flex items-center justify-center rounded-lg text-text-muted transition-colors hover:text-text-strong focus-visible:outline-2 focus-visible:outline-border-strong dark:text-text-subtle'
 
 export default function Header({ className }) {
   const { theme, toggleTheme } = useTheme()
@@ -16,7 +16,9 @@ export default function Header({ className }) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 h-[73px] w-full px-4 py-4 backdrop-blur-[8px]',
+        'sticky top-0 z-50 h-[73px] w-full border-b border-transparent px-4 py-4 backdrop-blur-[8px]',
+        '[border-image:linear-gradient(to_right,transparent,var(--color-border-default),var(--color-border-default),transparent)_1]',
+        'dark:[border-image:linear-gradient(to_right,transparent,var(--color-banner-radial-dark),var(--color-banner-radial-dark),transparent)_1]',
         'bg-linear-to-b from-bg-page from-0% via-bg-page via-50% to-bg-page/0',
         className,
       )}
@@ -33,7 +35,7 @@ export default function Header({ className }) {
         <nav className="flex h-[34.4px] items-center">
           <Link
             to="/blogs"
-            className="h-6 px-2 font-body text-body-lg font-medium text-text-muted transition-colors hover:text-text-strong"
+            className="h-6 px-2 font-body text-body-lg font-normal text-text-muted transition-colors hover:text-text-strong dark:text-text-subtle"
           >
             Blogs
           </Link>
@@ -41,7 +43,7 @@ export default function Header({ className }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={cn(iconButton, 'size-8 rounded-lg border border-border-strong/70 p-2')}
+            className={cn(iconButton, 'size-8 rounded-lg p-2')}
           >
             {theme === 'dark' ? <MoonIcon className="size-4" /> : <SunIcon className="size-4" />}
           </button>

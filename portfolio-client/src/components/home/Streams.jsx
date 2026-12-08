@@ -283,7 +283,7 @@ export default function Streams() {
 
           {/* V3 */}
           <div className="flex h-12 border-t border-stream-track-border">
-            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-mono text-label text-text-secondary dark:text-text-subtle">
+            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-sans text-label text-text-muted dark:text-text-subtle">
               V3
             </span>
             <div className="bg-stream-hatch flex flex-1 items-center gap-1 p-1">
@@ -309,7 +309,7 @@ export default function Streams() {
 
           {/* V2 */}
           <div className="flex h-12 border-t border-stream-track-border">
-            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-mono text-label text-text-secondary dark:text-text-subtle">
+            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-sans text-label text-text-muted dark:text-text-subtle">
               V2
             </span>
             <div className="bg-stream-hatch flex flex-1 items-center gap-1 p-1">
@@ -329,7 +329,7 @@ export default function Streams() {
 
           {/* V1 */}
           <div className="flex h-12 border-t border-stream-track-border">
-            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-mono text-label text-text-secondary dark:text-text-subtle">
+            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-sans text-label text-text-muted dark:text-text-subtle">
               V1
             </span>
             <div className="bg-stream-hatch flex flex-1 items-center gap-1 p-1">
@@ -348,7 +348,7 @@ export default function Streams() {
 
           {/* A1 */}
           <div className="flex h-12 border-y border-stream-track-border">
-            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-mono text-label text-text-secondary dark:text-text-subtle">
+            <span className="flex h-full w-10 shrink-0 items-center justify-center border-r border-stream-track-border bg-stream-track-bg font-sans text-label text-text-muted dark:text-text-subtle">
               A1
             </span>
             <div className="bg-stream-hatch flex flex-1 items-center gap-1 p-1">

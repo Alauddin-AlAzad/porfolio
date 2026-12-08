@@ -13,8 +13,8 @@
   <rect x="96" y="42" width="24" height="24" rx="4" stroke="#18181B" stroke-width="2"/>
   <rect x="102" y="48" width="12" height="12" fill="#18181B"/>
   <text x="130" y="61" font-family="sans-serif" font-weight="700" font-size="18" fill="#18181B">QuickTag</text>
-  <rect x="758" y="38" width="106" height="34" rx="8" fill="#0F172A"/>
-  <text x="811" y="60" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12" fill="#FFFFFF">Get Dynamic</text>
+  <rect x="694" y="38" width="106" height="34" rx="8" fill="#0F172A"/>
+  <text x="747" y="60" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12" fill="#FFFFFF">Get Dynamic</text>
   <text x="480" y="168" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="40" fill="#18181B">
     Generate <tspan fill="url(#dyn)">Dynamic</tspan> &amp; Static
   </text>

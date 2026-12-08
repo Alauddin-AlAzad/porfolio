@@ -11,7 +11,7 @@ export default function SectionHeader({ eyebrow, title, children, action, as: He
       <div className="flex min-w-0 items-center">
         <div className="flex flex-col">
           {eyebrow && <p className="font-body text-eyebrow font-light text-text-eyebrow">{eyebrow}</p>}
-          <Heading className="font-heading text-section font-semibold text-text-strong">
+          <Heading className="font-heading text-hero-title font-semibold text-text-accent sm:text-section dark:text-text-primary">
             {title}
           </Heading>
         </div>

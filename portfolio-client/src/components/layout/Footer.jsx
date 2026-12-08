@@ -27,14 +27,14 @@ export default function Footer() {
             />
           </div>
           <div className="flex flex-col">
-            <p className="font-body text-body font-thin text-text-subtle md:text-body-lg">Socials</p>
+            <p className="font-body text-body font-thin text-text-secondary md:text-card">Socials</p>
             <div className="flex items-center gap-2 pt-1 md:gap-4 md:pt-3">
               {footerSocials.map((s) => (
                 <SocialLink key={s.id} id={s.id} label={s.label} url={s.url} iconOnly iconClassName="size-4 md:size-6" />
               ))}
             </div>
             {profile && (
-              <p className="hidden pt-5 font-heading text-body font-extralight text-text-muted md:block">
+              <p className="hidden pt-5 font-heading text-body font-thin text-text-muted md:block dark:text-text-subtle">
                 {profile.headline.join(' • ')}
               </p>
             )}
@@ -55,7 +55,7 @@ export default function Footer() {
           />
         </div>
         {profile && (
-          <div className="flex flex-wrap justify-between gap-2 px-4 font-body text-body text-text-subtle">
+          <div className="flex flex-wrap justify-between gap-2 px-4 font-body text-body font-medium text-text-subtle dark:text-text-subtle/40">
             <p>{profile.footer.copyright}</p>
             <p>{profile.footer.tagline}</p>
           </div>
