@@ -7,9 +7,9 @@ import { cn } from '../../lib/cn'
 export default function OutlineButton({ children, href, className, type = 'button', ...props }) {
   const classes = cn(
     'inline-flex h-10 w-40 items-center justify-center rounded-md px-4',
-    'border border-border-default bg-bg-muted/30 shadow-[0_1px_2px_0_rgb(0_0_0/0.05)] dark:border-text-subtle/40',
-    'font-sans text-label font-bold text-text-body',
-    'hover:bg-bg-muted/50',
+    'border border-outline-btn-border bg-outline-btn-bg shadow-sm transition-[border-color,background-color] duration-300',
+    'font-sans text-label font-bold text-text-body dark:text-text-body',
+    'hover:border-border-strong hover:bg-bg-muted/70 dark:hover:border-text-subtle/50 dark:hover:bg-bg-muted',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong',
     'disabled:pointer-events-none disabled:opacity-50',
     className,

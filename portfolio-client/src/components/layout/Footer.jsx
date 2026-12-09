@@ -19,15 +19,15 @@ export default function Footer() {
       <div className="px-3">
         {/* Socials block */}
       <div className="pt-10">
-        <div className="flex flex-wrap justify-center gap-8 pb-5 sm:flex-nowrap sm:justify-start">
+        <div className="flex items-center justify-center gap-6 pb-5 sm:justify-start sm:gap-8">
           <div className="flex shrink-0">
             <img
               src={illustration}
               alt=""
-              className="h-20 w-[67px] object-cover mr-2 md:mr-0 md:h-40 md:w-36 dark:invert dark:opacity-80"
+              className="h-20 w-[67px] object-cover md:h-40 md:w-36 dark:[filter:grayscale(1)_invert(1)_sepia(1)_hue-rotate(230deg)_saturate(2.8)_brightness(0.78)_opacity(0.9)]"
             />
           </div>
-          <div className="flex flex-col border-transparent sm:border-l sm:pl-8 sm:[border-image:linear-gradient(to_bottom,transparent,var(--color-border-default),transparent)_1] dark:sm:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark),transparent)_1]">
+          <div className="flex flex-col border-l border-transparent pl-6 sm:pl-8 [border-image:linear-gradient(to_bottom,transparent,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark),transparent)_1]">
             <p className="font-body text-body font-thin text-text-secondary md:text-card">Socials</p>
             <div className="flex items-center gap-2 pt-1 md:gap-4 md:pt-3">
               {footerSocials.map((s) => (
@@ -35,7 +35,7 @@ export default function Footer() {
               ))}
             </div>
             {profile && (
-              <p className="hidden pt-5 font-heading text-body font-thin text-text-muted md:block dark:text-text-subtle">
+              <p className="hidden pt-5 font-heading text-body font-thin text-text-muted md:block dark:text-text-body">
                 {profile.headline.join(' • ')}
               </p>
             )}
@@ -52,7 +52,7 @@ export default function Footer() {
           <div
             role="img"
             aria-label={profile?.firstName ?? 'Prasoon'}
-            className="aspect-[700/115] w-[200px] bg-border-default sm:w-[300px] md:w-[700px] dark:bg-banner-radial-dark"
+            className="aspect-[700/115] w-[200px] bg-border-default sm:w-[300px] md:w-[700px] dark:bg-footer-name-dark"
             style={{
               maskImage: `url(${nameOutline})`,
               WebkitMaskImage: `url(${nameOutline})`,
@@ -66,7 +66,7 @@ export default function Footer() {
           />
         </div>
         {profile && (
-          <div className="flex flex-wrap justify-between gap-2 px-4 font-body text-body font-medium text-text-subtle dark:text-text-subtle/40">
+          <div className="flex flex-wrap justify-between gap-2 px-4 font-body text-body font-medium text-text-subtle dark:text-text-secondary">
             <p>{profile.footer.copyright}</p>
             <p>{profile.footer.tagline}</p>
           </div>

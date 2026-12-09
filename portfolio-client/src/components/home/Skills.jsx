@@ -1,3 +1,4 @@
+import { LazyMotion, domAnimation, m } from 'framer-motion'
 import { useSkills } from '../../hooks/useSkills'
 import Container from '../layout/Container'
 import SectionHeader from '../ui/SectionHeader'
@@ -44,8 +45,8 @@ function SkillRadar({ skills, type }) {
 
   return (
     <div className="relative mx-auto w-full max-w-[474.5px]">
-      <div className="pointer-events-none absolute left-1/2 top-[38%] h-[200px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-skills-glow-top blur-2xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute left-1/2 top-[64%] h-[200px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-skills-glow-bottom blur-2xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute left-1/2 top-[38%] h-[190px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-skills-glow-top blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute left-1/2 top-[63%] h-[190px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-skills-glow-bottom blur-3xl" aria-hidden="true" />
       <svg viewBox={`0 0 ${CHART.width} ${CHART.height}`} className="relative z-10 block h-auto w-full overflow-visible" role="img" aria-label={`${type === 'web' ? 'Web Development' : 'ML / AI'} skills radar chart`}>
         {rings.map((scale) => (
           <polygon key={scale} points={skills.map((_, index) => point(index, skills.length, CHART.gridRadius * scale).join(',')).join(' ')} fill="none" strokeWidth="1" strokeDasharray={scale === 1 ? undefined : '2 3'} className="stroke-text-muted/40 dark:stroke-text-subtle/30" />
@@ -54,7 +55,17 @@ function SkillRadar({ skills, type }) {
           const [x, y] = point(index, skills.length, CHART.gridRadius)
           return <line key={`axis-${skill.name}`} x1={CHART.centerX} y1={CHART.centerY} x2={x} y2={y} strokeWidth="1" strokeDasharray="2 3" className="stroke-text-muted/40 dark:stroke-text-subtle/30" />
         })}
-        <polygon points={polygonPoints} strokeWidth="3" strokeLinejoin="round" className="fill-text-muted/25 stroke-text-muted dark:fill-text-accent/30 dark:stroke-text-subtle" />
+        <m.polygon
+          points={polygonPoints}
+          strokeWidth="3"
+          strokeLinejoin="round"
+          style={{ transformOrigin: `${CHART.centerX}px ${CHART.centerY}px` }}
+          initial={{ scale: 0.78, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="will-change-transform fill-text-muted/25 stroke-text-muted dark:fill-text-accent/30 dark:stroke-text-subtle"
+        />
         {skills.map((skill, index) => {
           const label = labels[index]
           return (
@@ -77,17 +88,19 @@ export default function Skills() {
   return (
     <Container as="section" className="w-full border-x border-transparent px-3 pt-10 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
       <SectionHeader eyebrow="Core" title="Skills" className="pt-0" />
-      <div className="mt-4 grid grid-cols-1 items-start gap-6 pt-8 pb-4 sm:grid-cols-[1fr_1px_1fr] sm:gap-6">
-        <div className="min-w-0 border-b border-border-default pb-6 sm:border-b-0 sm:pb-0">
-          <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">Web Development</h3>
-          <SkillRadar skills={skills.web} type="web" />
+      <LazyMotion features={domAnimation}>
+        <div className="mt-4 grid grid-cols-1 items-center gap-8 pt-8 pb-4 lg:grid-cols-[1fr_1px_1fr] lg:gap-6">
+          <div className="min-w-0">
+            <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">Web Development</h3>
+            <SkillRadar skills={skills.web} type="web" />
+          </div>
+          <div className="hidden h-[224px] bg-border-subtle lg:block" aria-hidden="true" />
+          <div className="min-w-0">
+            <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">ML / AI</h3>
+            <SkillRadar skills={skills.ml} type="ml" />
+          </div>
         </div>
-        <div className="hidden h-[224px] bg-border-subtle sm:block" aria-hidden="true" />
-        <div className="min-w-0">
-          <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">ML / AI</h3>
-          <SkillRadar skills={skills.ml} type="ml" />
-        </div>
-      </div>
+      </LazyMotion>
     </Container>
   )
 }

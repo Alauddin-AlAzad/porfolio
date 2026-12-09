@@ -7,7 +7,7 @@ import { MoonIcon, SunIcon, SoundOffIcon, SoundOnIcon } from '../ui/icons'
 import avatar from '../../assets/images/avatar.svg'
 
 const iconButton =
-  'inline-flex items-center justify-center rounded-lg border-none bg-transparent text-text-muted hover:bg-bg-muted/60 hover:text-text-strong focus-visible:outline-2 focus-visible:outline-border-strong dark:text-text-subtle dark:hover:bg-banner-radial-dark/50'
+  'inline-flex size-8 items-center justify-center rounded-lg border-none bg-transparent text-text-muted transition-[background-color,color,transform] duration-150 hover:bg-bg-muted/60 hover:text-text-strong focus:bg-bg-muted/80 focus:outline-2 focus:outline-offset-0 focus:outline-text-strong active:scale-95 dark:text-text-subtle dark:hover:bg-banner-radial-dark/50 dark:focus:bg-banner-radial-dark/65 dark:focus:outline-text-on-inverse'
 
 export default function Header({ className }) {
   const { theme, toggleTheme } = useTheme()
@@ -32,7 +32,7 @@ export default function Header({ className }) {
         'fixed inset-x-0 top-0 z-30 flex h-[73px] w-full justify-center border-b border-transparent p-4 backdrop-blur-sm',
         '[border-image:linear-gradient(to_right,transparent,var(--color-border-default),var(--color-border-default),transparent)_1]',
         'dark:[border-image:linear-gradient(to_right,transparent,var(--color-banner-radial-dark),var(--color-banner-radial-dark),transparent)_1]',
-        'bg-linear-to-b from-bg-page via-bg-page to-transparent dark:from-bg-page/90 dark:via-bg-page/80 dark:to-transparent',
+        'bg-linear-to-b from-bg-page/90 via-bg-page/80 to-transparent',
         className,
       )}
     >
@@ -43,17 +43,17 @@ export default function Header({ className }) {
           tabIndex={showAvatar ? 0 : -1}
           aria-hidden={!showAvatar}
           className={cn(
-            'block h-10 w-[34px] transition-all duration-300 ease-in-out',
+            'block h-10 w-[34px] transition-[transform,opacity] duration-300 ease-in-out',
             showAvatar ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0',
           )}
         >
           <img src={avatar} alt="Home" className="h-10 w-[34px]" />
         </Link>
 
-        <nav className="flex items-center">
+        <nav className="flex items-center gap-1.5">
           <Link
             to="/blogs"
-            className="mr-2 rounded-md p-2 font-body text-body-lg font-normal text-text-muted hover:bg-bg-muted/60 hover:text-text-strong dark:text-text-subtle dark:hover:bg-banner-radial-dark/50"
+            className="mr-1 rounded-md p-2 font-body text-body-lg font-normal text-text-muted transition-colors hover:bg-bg-muted/60 hover:text-text-strong dark:text-text-subtle dark:hover:bg-banner-radial-dark/50"
           >
             Blogs
           </Link>
@@ -61,7 +61,7 @@ export default function Header({ className }) {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className={cn(iconButton, 'size-8 p-2')}
+            className={cn(iconButton, 'p-2')}
           >
             {theme === 'dark' ? <MoonIcon className="size-4" /> : <SunIcon className="size-4" />}
           </button>
@@ -69,7 +69,7 @@ export default function Header({ className }) {
             type="button"
             onClick={toggleSound}
             aria-label="Toggle sound"
-            className={cn(iconButton, 'h-[34.4px] px-[14.4px] py-[7.2px]')}
+            className={cn(iconButton, 'p-1.5')}
           >
             {soundEnabled ? <SoundOnIcon className="size-5" /> : <SoundOffIcon className="size-5" />}
           </button>

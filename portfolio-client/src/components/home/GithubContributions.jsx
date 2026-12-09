@@ -5,7 +5,7 @@ import { useSocials } from '../../hooks/useSocials'
 import { cn } from '../../lib/cn'
 import SectionHeader from '../ui/SectionHeader'
 
-const CELL = 14
+const CELL = 15
 const GAP = 3
 const STEP = CELL + GAP
 
@@ -18,7 +18,6 @@ const LEVEL_CLASS = [
 ]
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const DAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
 
 function getLevel(count) {
   if (!count || count <= 0) return 0
@@ -130,33 +129,19 @@ export default function GithubContributions() {
     <section className="w-full border-x border-transparent px-3 pt-8 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
       <SectionHeader eyebrow="Contributions" title="Github" className="pt-0" />
 
-      <div ref={boxRef} className="relative mt-5 rounded-xl border border-border-default p-3 sm:p-4">
-        <div className="flex items-start gap-2" onMouseLeave={() => setActive(null)}>
-          <div className="w-7 shrink-0 select-none" aria-hidden="true">
-            <div className="h-4" />
-            <div className="mt-1 flex flex-col gap-[3px]">
-              {DAY_LABELS.map((label, index) => (
-                <span
-                  key={index}
-                  className="flex h-[14px] items-center justify-end font-body text-label leading-none text-text-secondary"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-
+      <div ref={boxRef} className="relative mt-5">
+        <div className="flex items-start" onMouseLeave={() => setActive(null)}>
           <div
             ref={scrollRef}
             onScroll={() => setActive(null)}
             className="min-w-0 flex-1 overflow-x-auto pb-1"
           >
             <div style={{ width: gridWidth }}>
-              <div className="relative h-4">
+              <div className="relative h-5">
                 {monthLabels.map(({ weekIndex, label }) => (
                   <span
                     key={`${label}-${weekIndex}`}
-                    className="absolute top-0 font-body text-label text-text-eyebrow"
+                    className="absolute top-0 font-body text-label text-text-eyebrow dark:text-text-subtle"
                     style={{ left: weekIndex * STEP }}
                   >
                     {label}
@@ -176,7 +161,7 @@ export default function GithubContributions() {
                         onMouseEnter={(e) => showTooltip(e, day)}
                         onClick={(e) => showTooltip(e, day)}
                         className={cn(
-                          'size-[14px] shrink-0 rounded-[3px]',
+                          'size-[15px] shrink-0 rounded-none transition-transform duration-150 hover:scale-110',
                           LEVEL_CLASS[day.level],
                         )}
                       />
@@ -201,14 +186,15 @@ export default function GithubContributions() {
             >
               GitHub
             </a>
+            .
           </p>
 
-          <div className="flex items-center gap-1.5">
-            <span className="font-body text-label text-text-secondary">Less</span>
+          <div className="flex items-center gap-[3px]">
+            <span className="mr-1.5 font-body text-label text-text-secondary">Less</span>
             {LEVEL_CLASS.map((shade) => (
-              <span key={shade} className={cn('size-[14px] rounded-[3px]', shade)} aria-hidden="true" />
+              <span key={shade} className={cn('size-[15px] rounded-none', shade)} aria-hidden="true" />
             ))}
-            <span className="font-body text-label text-text-secondary">More</span>
+            <span className="ml-1.5 font-body text-label text-text-secondary">More</span>
           </div>
         </div>
       </div>

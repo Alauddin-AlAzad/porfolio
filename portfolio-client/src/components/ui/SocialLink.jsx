@@ -22,10 +22,10 @@ export default function SocialLink({ id, label, url, iconOnly = false, className
       )}
     >
       {Icon && (
-        <Icon className={cn('size-6 shrink-0 text-text-subtle group-hover:text-text-strong', iconClassName)} />
+        <Icon className={cn('size-6 shrink-0 text-text-muted transition-colors group-hover:text-text-strong dark:text-text-subtle', iconClassName)} />
       )}
       {!iconOnly && (
-        <span className={cn('font-heading text-body-lg font-medium text-text-subtle group-hover:text-text-strong', labelClassName)}>
+        <span className={cn('font-heading text-body-lg font-medium text-text-muted transition-colors group-hover:text-text-strong dark:text-text-subtle', labelClassName)}>
           {label}
         </span>
       )}

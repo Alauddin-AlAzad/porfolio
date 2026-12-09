@@ -130,7 +130,7 @@ export default function Home() {
     <Container as="div" className="pb-16">
       <section className="w-full">
         <div className="relative flex h-60 items-center justify-center overflow-hidden border-x border-transparent [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark))_1]">
-          <div className="pointer-events-none absolute inset-0 bg-hero-banner opacity-50" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-0 bg-hero-banner opacity-75 dark:opacity-100" aria-hidden="true" />
           <img
             src={avatar}
             alt="Desk avatar illustration"
@@ -142,13 +142,17 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col items-start border-x border-transparent px-3 pt-6 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
-          <h1 className="font-heading text-[1.875rem] leading-9 font-bold text-text-strong sm:text-display">
-            {profile?.name}
-          </h1>
-          <p className="pt-2 font-heading text-body-lg font-normal text-text-muted sm:text-hero-title dark:text-text-subtle">
-            {profile?.headline?.join(' • ')}
-          </p>
-          <div className="mt-5 flex min-h-7 flex-wrap items-center gap-2">
+          <div className="overflow-hidden">
+            <h1 className="move-up-ani font-heading text-[1.875rem] leading-9 font-bold text-text-strong sm:text-display">
+              {profile?.name}
+            </h1>
+          </div>
+          <div className="overflow-hidden">
+            <p className="move-up-ani move-up-ani-delay-1 pt-2 font-heading text-body-lg font-normal text-text-muted sm:text-hero-title dark:text-text-subtle">
+              {profile?.headline?.join(' • ')}
+            </p>
+          </div>
+          <div className="move-up-ani move-up-ani-delay-2 mt-5 flex min-h-7 flex-wrap items-center gap-2">
             {profile?.availableForHire && <Button>Available for Hire</Button>}
             {profile?.availableForHire && (
               <span className="font-heading text-body-lg leading-7 font-thin text-text-subtle">or</span>
@@ -171,7 +175,7 @@ export default function Home() {
           )}
 
           {socials.length > 0 && (
-            <div className="mt-5 mb-2 flex w-full flex-wrap items-center justify-center gap-8 border-y border-transparent py-3 [border-image:linear-gradient(to_right,transparent,var(--color-border-default),var(--color-border-default),transparent)_1] sm:mt-7 sm:flex-nowrap dark:[border-image:linear-gradient(to_right,transparent,var(--color-banner-radial-dark),var(--color-banner-radial-dark),transparent)_1]">
+            <div className="mt-5 mb-2 flex w-full flex-wrap items-center justify-center gap-6 border-y border-transparent py-3 [border-image:linear-gradient(to_right,transparent,var(--color-border-default),var(--color-border-default),transparent)_1] sm:mt-7 sm:flex-nowrap sm:gap-8 dark:[border-image:linear-gradient(to_right,transparent,var(--color-banner-radial-dark),var(--color-banner-radial-dark),transparent)_1]">
               {socials.map((social) => (
                 <SocialLink key={social.id} {...social} labelClassName="hidden sm:inline" />
               ))}

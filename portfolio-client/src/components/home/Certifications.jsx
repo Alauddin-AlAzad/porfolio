@@ -63,8 +63,8 @@ export default function Certifications() {
               key={cert.id}
               {...linkProps}
               className={cn(
-                'group flex items-center border-b border-border-default pr-2 transition-all duration-200',
-                'hover:-translate-y-0.5 hover:bg-bg-muted/35 dark:hover:bg-text-subtle/5',
+                'group flex items-center border-b border-border-default pr-2 transition-[transform,background-color] duration-200 will-change-transform',
+                'hover:-translate-y-0.5 hover:scale-[1.005] hover:bg-cert-hover',
               )}
             >
               <IssuerBadge issuer={cert.issuer} logo={cert.logo} />
@@ -84,7 +84,7 @@ export default function Certifications() {
                 </div>
               </div>
 
-              <ArrowUpRightIcon className="size-6 shrink-0 text-text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRightIcon className="size-4 shrink-0 text-text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 dark:text-text-accent" />
             </TagName>
           )
         })}

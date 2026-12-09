@@ -214,8 +214,11 @@ export default function Streams() {
       <div className="mt-6">
         <div className="relative mb-2 aspect-video w-full overflow-hidden rounded-sm">
           <div
-            className="flex h-full w-full transition-transform duration-150 ease-out"
-            style={{ transform: `translateX(-${slideOffsetPct}%)` }}
+            className={cn(
+              'flex h-full w-full will-change-transform',
+              !playing && 'transition-transform duration-150 ease-out',
+            )}
+            style={{ transform: `translate3d(-${slideOffsetPct}%, 0, 0)` }}
           >
             {videos.map((video, index) => (
               <VideoSlide key={video.id} video={video} index={index} />

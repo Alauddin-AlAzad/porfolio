@@ -418,7 +418,7 @@ export default function FeaturedProjects() {
                       fill="none"
                       strokeLinecap="round"
                       strokeWidth={ring.innerW}
-                      className="stroke-bg-page"
+                      className="stroke-frame-bg"
                     />
                   </g>
                 )
@@ -452,7 +452,7 @@ export default function FeaturedProjects() {
                     fill="none"
                     strokeLinecap="round"
                     strokeWidth={ring.innerW}
-                    className="stroke-bg-page"
+                    className="stroke-frame-bg"
                   />
                 </g>
               )
@@ -465,7 +465,7 @@ export default function FeaturedProjects() {
                 d={ring.perimeterPath}
                 fill="none"
                 strokeWidth={ring.strokeW}
-                className="stroke-text-muted dark:stroke-text-subtle"
+                className="stroke-border-strong dark:stroke-text-subtle"
               />
             </g>
 
@@ -495,8 +495,8 @@ export default function FeaturedProjects() {
                     disabled
                       ? 'fill-text-muted dark:fill-text-subtle/60'
                       : isActive
-                        ? 'fill-bg-inverse'
-                        : 'fill-text-body dark:fill-text-subtle',
+                        ? 'fill-text-primary dark:fill-bg-inverse'
+                        : 'fill-text-strong dark:fill-text-subtle',
                   )}
                 >
                   <textPath href={`#${pathId}`} startOffset="50%">
@@ -513,11 +513,11 @@ export default function FeaturedProjects() {
             <AnimatePresence mode="wait">
               <m.div
                 key={activeProject.id}
-                className="absolute inset-0"
-                initial={{ opacity: 0, filter: 'blur(6px)', scale: 0.973 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
-                exit={{ opacity: 0, filter: 'blur(6px)', scale: 0.973 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 will-change-transform"
+                initial={{ opacity: 0, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               >
                 {activeProject.image && !imageFailed ? (
                   <img
@@ -535,7 +535,7 @@ export default function FeaturedProjects() {
                   </div>
                 )}
 
-                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-bg-inverse via-bg-inverse/80 to-transparent p-3 text-text-on-inverse sm:p-6">
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-b from-black/10 to-black p-3 text-text-on-inverse sm:p-6">
                   <h3 className="font-heading text-body-lg font-bold text-text-on-inverse sm:text-section">
                     {activeProject.title}
                   </h3>
@@ -549,7 +549,7 @@ export default function FeaturedProjects() {
                       {activeProject.tags.map((tag) => (
                         <Tag
                           key={tag}
-                          className="rounded-[2px] border-border-strong bg-bg-muted px-1 py-0 font-semibold text-text-muted dark:border-transparent dark:bg-bg-page/50 dark:text-text-subtle"
+                          className="rounded-[2px] border-border-strong bg-bg-muted px-1 py-0 font-semibold text-text-strong dark:border-transparent dark:bg-bg-page/60 dark:text-text-subtle"
                         >
                           {tag}
                         </Tag>

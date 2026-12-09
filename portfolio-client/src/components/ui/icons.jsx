@@ -69,11 +69,11 @@ export function SunIcon(props) {
   )
 }
 
-/** Not in Figma: shown on the theme toggle while dark mode is on. */
+/** Theme toggle icon from the header (outlined crescent moon). */
 export function MoonIcon(props) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M6.2 1.1a.6.6 0 0 1 .1.66A5.6 5.6 0 0 0 14.24 9.7a.6.6 0 0 1 .78.79A6.8 6.8 0 1 1 5.5 1a.6.6 0 0 1 .7.1Z" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
     </svg>
   )
 }
@@ -123,9 +123,8 @@ export function RecordIcon(props) {
 
 export function CurvedArrowIcon(props) {
   return (
-    <svg viewBox="0 0 72 34" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <path d="M70 4C56 2 40 8 36 16C33 22 40 26 44 21C47 17 42 12 32 16C22 20 14 25 4 27" />
-      <path d="M10 22L3 27L9 32" />
+    <svg viewBox="0 0 512 190.285" fill="currentColor" fillRule="evenodd" clipRule="evenodd" aria-hidden="true" {...props}>
+      <path d="M512 62.269c-32.208 3.503-65.126 11.155-82.935 11.576-5.87.14-13.175-.651-5.825-3.929 17.743-7.915 39.85-13.415 61.461-14.291-4.787-1.077-9.548-2.473-15.993-4.683-42.916-14.717-91.165-23.694-138.308-23.756-39.015-.053-79.822 5.737-115.535 22.126 13.263 12.299 25.007 25.723 35.154 40.787 21.629 32.107 31.567 79.665-13.75 96.773-37.675 14.221-72.262-18.318-76.731-54.787-3.222-26.29 6.915-45.475 19.352-63.408 5.258-7.581 11.717-14.262 19.168-20.104C105.119-16.905 17.276 26.293 0 117.511 4.91 5.165 125.544-21.164 205.932 42.942c70.469-46.003 210.713-30.084 282.411 7.501-9.463-9.291-17.535-22.446-22.866-35.006-.79-1.859-4.569-8.993-4.29-12.878.102-1.443.766-2.442 2.348-2.553.903-.063 1.863.407 2.868 1.35 2.92 2.749 9.199 13.053 15.44 23.057C491.104 39.255 499.115 50.13 512 62.269zm-304.367-6.573c13.918 12.907 26.764 28.048 37.028 43.982 16.542 25.678 22.453 56.275-1.472 72.95-14.806 10.319-30.931 9.682-44.76 1.389-49.808-29.871-25.747-96.994 9.204-118.321z" />
     </svg>
   )
 }
@@ -140,9 +139,9 @@ export function FileDownloadIcon(props) {
 
 export function ArrowUpRightIcon(props) {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.33333" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <path d="M4.66666 4.66666H11.3333V11.3333" />
-      <path d="M4.66666 11.3333L11.3333 4.66666" />
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
     </svg>
   )
 }
