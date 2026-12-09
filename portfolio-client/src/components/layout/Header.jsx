@@ -7,7 +7,7 @@ import { MoonIcon, SunIcon, SoundOffIcon, SoundOnIcon } from '../ui/icons'
 import avatar from '../../assets/images/avatar.svg'
 
 const iconButton =
-  'inline-flex size-8 items-center justify-center rounded-lg border-none bg-transparent text-text-muted transition-[background-color,color,transform] duration-150 hover:bg-bg-muted/60 hover:text-text-strong focus:bg-bg-muted/80 focus:outline-2 focus:outline-offset-0 focus:outline-text-strong active:scale-95 dark:text-text-subtle dark:hover:bg-banner-radial-dark/50 dark:focus:bg-banner-radial-dark/65 dark:focus:outline-text-on-inverse'
+  'inline-flex size-8 items-center justify-center rounded-lg border-none bg-transparent text-text-muted transition-[background-color,color,transform] duration-150 hover:bg-bg-muted/60 hover:text-text-strong focus-visible:bg-bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-text-strong active:scale-95 dark:text-text-subtle dark:hover:bg-banner-radial-dark/50 dark:focus-visible:bg-banner-radial-dark/65 dark:focus-visible:outline-text-on-inverse'
 
 export default function Header({ className }) {
   const { theme, toggleTheme } = useTheme()
