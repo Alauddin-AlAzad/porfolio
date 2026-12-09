@@ -10,9 +10,9 @@ export default function Button({ icon: Icon, children, href, className, type = '
   const IconComponent = resolvedIcon
   const classes = cn(
     'inline-flex h-7 items-center justify-center gap-0 rounded-[7px] border border-button-border bg-bg-muted',
-    'px-[14.4px] pt-2 pb-[7.2px] shadow-[0_1px_1px_0_var(--color-button-shadow)]',
+    'px-3.5 py-1 shadow-[0_1px_2px_0_var(--color-button-shadow)] hover:border-border-strong',
     'font-heading text-tag font-medium text-text-heading sm:text-label',
-    'transition-[transform,box-shadow] duration-100 active:translate-y-px active:shadow-none',
+    'transition-[transform,box-shadow,border-color] duration-100 active:translate-y-px active:shadow-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong',
     'disabled:pointer-events-none disabled:opacity-50',
     className,

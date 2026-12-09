@@ -127,8 +127,8 @@ export default function GithubContributions() {
   }
 
   return (
-    <section>
-      <SectionHeader eyebrow="Contributions" title="Github" />
+    <section className="w-full border-x border-transparent px-3 pt-8 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
+      <SectionHeader eyebrow="Contributions" title="Github" className="pt-0" />
 
       <div ref={boxRef} className="relative mt-5 rounded-xl border border-border-default p-3 sm:p-4">
         <div className="flex items-start gap-2" onMouseLeave={() => setActive(null)}>

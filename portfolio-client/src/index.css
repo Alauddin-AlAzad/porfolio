@@ -54,6 +54,9 @@
   --color-border-faint: #f4f4f5;
   --color-button-border: #a1a1aa;
   --color-button-shadow: #71717a;
+  --color-footer-glow: #f1f1f1;
+  --color-skills-glow-top: #d4d4d880;
+  --color-skills-glow-bottom: #451a0326;
   /* Text sizes, from the Figma text styles (size / line-height). */
   --text-display: 2.25rem;            /* Display/Name   36/40 Manrope 400 */
   --text-display--line-height: 2.5rem;
@@ -160,7 +163,7 @@
   --color-banner-linear-dark: #09040e;
   --color-bg-button-fixed: #e4e4e7;
   --color-text-button-fixed: #09090b;
-  --background-image-hero-banner: repeating-radial-gradient(circle at 0 0, transparent 0, var(--color-banner-radial-dark) 5px), repeating-linear-gradient(var(--color-banner-radial-dark), transparent);
+  --background-image-hero-banner: repeating-radial-gradient(circle at 0 0, transparent 0, var(--color-banner-radial-dark) 5px), repeating-linear-gradient(var(--color-banner-linear-dark), transparent);
   --background-image-hero-lines: linear-gradient(to right, var(--color-banner-radial-dark), transparent, var(--color-banner-radial-dark));
 
   --color-border-default: #e7d2f933;
@@ -169,6 +172,9 @@
   --color-border-faint: #e7d2f91a;
   --color-button-border: #52525b;
   --color-button-shadow: #b06dff;
+  --color-footer-glow: #1b1223;
+  --color-skills-glow-top: #7dd3fc33;
+  --color-skills-glow-bottom: #ab66fd33;
 }
 
 /* Same values as the Light mode in @theme, so a .light subtree stays light inside html.dark. */
@@ -201,6 +207,9 @@
   --color-border-faint: #f4f4f5;
   --color-button-border: #a1a1aa;
   --color-button-shadow: #71717a;
+  --color-footer-glow: #f1f1f1;
+  --color-skills-glow-top: #d4d4d880;
+  --color-skills-glow-bottom: #451a0326;
 }
 
 @layer base {
@@ -215,10 +224,46 @@
   }
 }
 
-/* Gooey water aura behind the "Get to the fun side" button */
+/* Gooey water aura & "Get to the fun side" button */
 .fsb-wrap {
   position: relative;
   display: inline-flex;
+}
+
+.fsb {
+  --face: #e4e4e7;
+  --ink: #09090b;
+  --edge: #312e81;
+  --glow: #4f46e573;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--edge);
+  border-radius: 0.65rem;
+  background: var(--face);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 0 var(--edge), 0 12px 18px -8px var(--glow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fsb:active {
+  transform: translateY(1px);
+}
+
+.dark .fsb {
+  --face: #020617;
+  --ink: #ffffff;
+  --edge: #393bb2;
+  --glow: #ab66fd80;
 }
 
 .fsw {

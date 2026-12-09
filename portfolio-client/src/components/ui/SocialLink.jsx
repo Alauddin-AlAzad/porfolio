@@ -15,17 +15,17 @@ export default function SocialLink({ id, label, url, iconOnly = false, className
       aria-label={iconOnly ? label : undefined}
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
       className={cn(
-        'group inline-flex items-center gap-1 rounded-[4px] transition-colors',
+        'group inline-flex items-center gap-1 rounded-[4px]',
         !url && 'pointer-events-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong',
         className,
       )}
     >
       {Icon && (
-        <Icon className={cn('size-6 shrink-0 text-text-subtle transition-colors group-hover:text-text-strong', iconClassName)} />
+        <Icon className={cn('size-6 shrink-0 text-text-subtle group-hover:text-text-strong', iconClassName)} />
       )}
       {!iconOnly && (
-        <span className={cn('font-heading text-body-lg font-medium text-text-subtle transition-colors group-hover:text-text-strong', labelClassName)}>
+        <span className={cn('font-heading text-body-lg font-medium text-text-subtle group-hover:text-text-strong', labelClassName)}>
           {label}
         </span>
       )}

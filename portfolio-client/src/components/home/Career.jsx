@@ -4,7 +4,7 @@ import { useProfile } from '../../hooks/useProfile'
 import Container from '../layout/Container'
 import SectionHeader from '../ui/SectionHeader'
 import OutlineButton from '../ui/OutlineButton'
-import { FileDownloadIcon, LinkedInIcon, RecordIcon, TwitterIcon, WebsiteIcon } from '../ui/icons'
+import { CurvedArrowIcon, FileDownloadIcon, LinkedInIcon, RecordIcon, TwitterIcon, WebsiteIcon } from '../ui/icons'
 import mountains from '../../assets/images/mountains.svg?url'
 
 const PLOT = { width: 1022, height: 276, containerHeight: 572 }
@@ -88,13 +88,18 @@ export default function Career() {
   }, [])
 
   return (
-    <Container as="section" className="px-3">
-      <header className="flex min-h-[92px] flex-wrap items-center justify-between gap-4 pt-6 sm:flex-nowrap sm:pt-10">
-        <div className="flex min-w-0 items-center gap-6">
+    <Container as="section" className="w-full">
+      <header className="flex min-h-[92px] flex-wrap items-center justify-between gap-4 px-3 pt-10 sm:flex-nowrap">
+        <div className="flex min-w-0 items-center gap-4">
           <SectionHeader eyebrow="So Far" title="Career" className="shrink-0 pt-0" />
-          <a href={profile?.careerVideoUrl || undefined} aria-disabled={!profile?.careerVideoUrl || undefined} className="flex items-center gap-2 text-text-danger dark:text-text-danger/80">
-            <RecordIcon className="h-[30px] w-20 shrink-0" />
-            <span className="hidden font-body text-body font-thin sm:inline">Hear me talk about it</span>
+          <a href={profile?.careerVideoUrl || undefined} aria-disabled={!profile?.careerVideoUrl || undefined} aria-label="Hear me talk about it" className="group flex items-center gap-2 text-text-danger dark:text-text-danger/80">
+            <span className="inline-flex size-9 items-center justify-center rounded-md transition-colors group-hover:bg-text-danger/20">
+              <RecordIcon className="h-7 w-5 shrink-0" />
+            </span>
+            <span className="hidden items-start gap-1 md:flex">
+              <CurvedArrowIcon className="mt-2 h-7 w-14 shrink-0 opacity-75" />
+              <span className="-mt-1 font-body text-body font-thin">Hear me talk about it</span>
+            </span>
           </a>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -107,8 +112,8 @@ export default function Career() {
       </header>
 
 
-      <div ref={plotRef} className="relative isolate mt-4 h-[572px] overflow-visible border-x border-transparent [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1]">
-        <div className="absolute inset-x-0 bottom-0 h-[276px] bg-text-secondary/70 dark:bg-mountain-dark" style={{ maskImage: `url(${mountains})`, WebkitMaskImage: `url(${mountains})`, maskPosition: 'center bottom', WebkitMaskPosition: 'center bottom', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }} aria-hidden="true" />
+      <div ref={plotRef} className="relative isolate mt-1 h-[572px] overflow-visible border-x border-transparent sm:mt-4 [border-image:linear-gradient(to_bottom,transparent,transparent,transparent,var(--color-border-default))_1] dark:[border-image:linear-gradient(to_bottom,transparent,transparent,transparent,var(--color-banner-radial-dark))_1]">
+        <div className="absolute inset-x-0 bottom-0 h-[276px] bg-text-muted dark:bg-text-subtle" style={{ maskImage: `url(${mountains})`, WebkitMaskImage: `url(${mountains})`, maskPosition: 'center bottom', WebkitMaskPosition: 'center bottom', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }} aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-hero-lines" aria-hidden="true" />
 
         <div className="relative z-10 px-2 pt-2 sm:hidden">

@@ -44,16 +44,17 @@ function SkillRadar({ skills, type }) {
 
   return (
     <div className="relative mx-auto w-full max-w-[474.5px]">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[280px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-skills-glow-light blur-2xl dark:bg-radar-glow-dark" aria-hidden="true" />
+      <div className="pointer-events-none absolute left-1/2 top-[38%] h-[200px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-skills-glow-top blur-2xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute left-1/2 top-[64%] h-[200px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-skills-glow-bottom blur-2xl" aria-hidden="true" />
       <svg viewBox={`0 0 ${CHART.width} ${CHART.height}`} className="relative z-10 block h-auto w-full overflow-visible" role="img" aria-label={`${type === 'web' ? 'Web Development' : 'ML / AI'} skills radar chart`}>
         {rings.map((scale) => (
-          <polygon key={scale} points={skills.map((_, index) => point(index, skills.length, CHART.gridRadius * scale).join(',')).join(' ')} fill="none" stroke="var(--color-border-strong)" strokeOpacity="0.28" strokeWidth="1" strokeDasharray={scale === 1 ? undefined : '2 3'} />
+          <polygon key={scale} points={skills.map((_, index) => point(index, skills.length, CHART.gridRadius * scale).join(',')).join(' ')} fill="none" strokeWidth="1" strokeDasharray={scale === 1 ? undefined : '2 3'} className="stroke-text-muted/40 dark:stroke-text-subtle/30" />
         ))}
         {skills.map((skill, index) => {
           const [x, y] = point(index, skills.length, CHART.gridRadius)
-          return <line key={`axis-${skill.name}`} x1={CHART.centerX} y1={CHART.centerY} x2={x} y2={y} stroke="var(--color-border-strong)" strokeOpacity="0.24" strokeWidth="1" strokeDasharray="2 3" />
+          return <line key={`axis-${skill.name}`} x1={CHART.centerX} y1={CHART.centerY} x2={x} y2={y} strokeWidth="1" strokeDasharray="2 3" className="stroke-text-muted/40 dark:stroke-text-subtle/30" />
         })}
-        <polygon points={polygonPoints} fill="var(--color-text-secondary)" fillOpacity="0.25" stroke="var(--color-text-secondary)" strokeWidth="2" strokeLinejoin="round" />
+        <polygon points={polygonPoints} strokeWidth="3" strokeLinejoin="round" className="fill-text-muted/25 stroke-text-muted dark:fill-text-accent/30 dark:stroke-text-subtle" />
         {skills.map((skill, index) => {
           const label = labels[index]
           return (
@@ -74,9 +75,9 @@ export default function Skills() {
   if (!skills?.web?.length || !skills?.ml?.length) return null
 
   return (
-    <Container as="section" className="px-3">
-      <SectionHeader eyebrow="Core" title="Skills" className="pt-10" />
-      <div className="mt-4 grid grid-cols-1 items-start gap-6 border-x border-transparent px-3 pt-8 pb-10 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] sm:grid-cols-[1fr_1px_1fr] sm:gap-6">
+    <Container as="section" className="w-full border-x border-transparent px-3 pt-10 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
+      <SectionHeader eyebrow="Core" title="Skills" className="pt-0" />
+      <div className="mt-4 grid grid-cols-1 items-start gap-6 pt-8 pb-4 sm:grid-cols-[1fr_1px_1fr] sm:gap-6">
         <div className="min-w-0 border-b border-border-default pb-6 sm:border-b-0 sm:pb-0">
           <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">Web Development</h3>
           <SkillRadar skills={skills.web} type="web" />

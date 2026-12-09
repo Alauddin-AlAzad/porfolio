@@ -15,8 +15,9 @@ export default function Footer() {
   const footerSocials = socials.filter((s) => FOOTER_SOCIALS.includes(s.id))
 
   return (
-    <Container as="footer" className="px-4 pt-5 sm:px-6">
-      {/* Socials block */}
+    <Container as="footer" className="mt-5 px-4 md:px-0">
+      <div className="px-3">
+        {/* Socials block */}
       <div className="pt-10">
         <div className="flex flex-wrap justify-center gap-8 pb-5 sm:flex-nowrap sm:justify-start">
           <div className="flex shrink-0">
@@ -26,7 +27,7 @@ export default function Footer() {
               className="h-20 w-[67px] object-cover mr-2 md:mr-0 md:h-40 md:w-36 dark:invert dark:opacity-80"
             />
           </div>
-          <div className="flex flex-col">
+          <div className="flex flex-col border-transparent sm:border-l sm:pl-8 sm:[border-image:linear-gradient(to_bottom,transparent,var(--color-border-default),transparent)_1] dark:sm:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark),transparent)_1]">
             <p className="font-body text-body font-thin text-text-secondary md:text-card">Socials</p>
             <div className="flex items-center gap-2 pt-1 md:gap-4 md:pt-3">
               {footerSocials.map((s) => (
@@ -46,12 +47,22 @@ export default function Footer() {
       </div>
 
       {/* Outlined name + copyright */}
-      <div className="bg-linear-to-b from-transparent from-50% to-bg-muted pb-4">
+      <div className="bg-[linear-gradient(to_bottom,transparent,transparent,var(--color-footer-glow))] pb-4">
         <div className="flex justify-center px-4 py-10">
-          <img
-            src={nameOutline}
-            alt={profile?.firstName ?? ''}
-            className="block h-auto w-full max-w-[700px]"
+          <div
+            role="img"
+            aria-label={profile?.firstName ?? 'Prasoon'}
+            className="aspect-[700/115] w-[200px] bg-border-default sm:w-[300px] md:w-[700px] dark:bg-banner-radial-dark"
+            style={{
+              maskImage: `url(${nameOutline})`,
+              WebkitMaskImage: `url(${nameOutline})`,
+              maskPosition: 'center',
+              WebkitMaskPosition: 'center',
+              maskRepeat: 'no-repeat',
+              WebkitMaskRepeat: 'no-repeat',
+              maskSize: 'contain',
+              WebkitMaskSize: 'contain',
+            }}
           />
         </div>
         {profile && (
@@ -60,6 +71,7 @@ export default function Footer() {
             <p>{profile.footer.tagline}</p>
           </div>
         )}
+      </div>
       </div>
     </Container>
   )

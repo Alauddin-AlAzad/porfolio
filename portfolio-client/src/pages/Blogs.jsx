@@ -19,7 +19,7 @@ export default function Blogs() {
     selectedTag === 'all' ? blogs : blogs.filter((blog) => blog.tags?.includes(selectedTag))
 
   return (
-    <Container as="section" className="px-4 pb-20 pt-8 sm:px-6">
+    <Container as="section" className="px-3 pb-20 pt-8">
       <header className="max-w-3xl">
         <h1 className="font-heading text-display font-bold text-text-strong">Notes</h1>
         <p className="mt-2 font-body text-body text-text-muted">

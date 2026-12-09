@@ -114,9 +114,18 @@ export function WebsiteIcon(props) {
 
 export function RecordIcon(props) {
   return (
-    <svg viewBox="0 0 80 48" fill="none" aria-hidden="true" {...props}>
-      <path d="M2 42C16 9 23 10 39 27C51 40 56 39 78 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="39" cy="27" r="3" fill="currentColor" />
+    <svg viewBox="0 0 44 60" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M12 10L32 4V56L12 50V10Z" />
+      <path d="M3 22C1.5 28 11 33 23 33C33 33 40 29 41.5 24" />
+    </svg>
+  )
+}
+
+export function CurvedArrowIcon(props) {
+  return (
+    <svg viewBox="0 0 72 34" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M70 4C56 2 40 8 36 16C33 22 40 26 44 21C47 17 42 12 32 16C22 20 14 25 4 27" />
+      <path d="M10 22L3 27L9 32" />
     </svg>
   )
 }

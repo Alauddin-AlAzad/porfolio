@@ -47,8 +47,8 @@ export default function Certifications() {
   const remaining = certifications.length - INITIAL_COUNT
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-3">
-      <SectionHeader eyebrow="Paper of" title="Certifications" className="pt-10" />
+    <section className="w-full px-3 pt-10">
+      <SectionHeader eyebrow="Paper of" title="Certifications" className="pt-0" />
 
       <div className="mt-6 border-t border-border-default">
         {visible.map((cert) => {

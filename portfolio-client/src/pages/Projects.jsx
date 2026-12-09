@@ -8,7 +8,7 @@ export default function Projects() {
   const { data: projects = [], isLoading } = useProjects()
 
   return (
-    <Container as="section" className="px-4 pb-16 pt-8 sm:px-6">
+    <Container as="section" className="px-3 pb-16 pt-8">
       <SectionHeader eyebrow="Selected Work" title="Projects" />
       {isLoading ? (
         <p className="mt-6 font-body text-body text-text-muted" role="status">

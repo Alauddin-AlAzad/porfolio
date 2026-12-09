@@ -195,11 +195,11 @@ export default function Streams() {
   const slideOffsetPct = progress * Math.max(0, videos.length - 1) * 100
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-3">
+    <section className="w-full px-3 pt-10">
       <SectionHeader
         eyebrow="The Tech"
         title="Streams"
-        className="pt-10"
+        className="pt-0"
         action={
           <OutlineButton
             href={streams?.channelUrl || undefined}

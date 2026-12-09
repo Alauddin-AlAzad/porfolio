@@ -14,13 +14,61 @@ import SocialLink from '../components/ui/SocialLink'
 import avatar from '../assets/images/avatar.svg'
 
 const AURA_CIRCLES = [
-  { className: 'fsw__swell', cx: 64, cy: 102, r: 22, sx: '-4px', sy: '-4px', dur: '2.6s' },
-  { className: 'fsw__swell', cx: 130, cy: 98, r: 24, sx: '0px', sy: '-5px', dur: '3.1s' },
-  { className: 'fsw__swell', cx: 196, cy: 102, r: 22, sx: '4px', sy: '-4px', dur: '2.8s' },
-  { className: 'fsw__bob', cx: 96, cy: 112, r: 18, sx: '-3px', sy: '3px', dur: '2.4s' },
-  { className: 'fsw__bob', cx: 164, cy: 112, r: 18, sx: '3px', sy: '3px', dur: '2.5s' },
-  { className: 'fsw__bubble fsw__hov', cx: 52, cy: 88, r: 6, bx: '-8px', by: '-14px', dur: '2.2s' },
-  { className: 'fsw__bubble fsw__hov', cx: 208, cy: 88, r: 6, bx: '8px', by: '-14px', dur: '2.4s' },
+  // Top edge swells
+  { className: 'fsw__swell', cx: 40, cy: 88, r: 12, sy: '-7px', dur: '2.5s' },
+  { className: 'fsw__swell', cx: 70, cy: 88, r: 13, sy: '-7px', dur: '2.62s' },
+  { className: 'fsw__swell', cx: 100, cy: 88, r: 14, sy: '-7px', dur: '2.74s' },
+  { className: 'fsw__swell', cx: 130, cy: 88, r: 12, sy: '-7px', dur: '2.86s' },
+  { className: 'fsw__swell', cx: 160, cy: 88, r: 13, sy: '-7px', dur: '2.98s' },
+  { className: 'fsw__swell', cx: 190, cy: 88, r: 14, sy: '-7px', dur: '3.1s' },
+  { className: 'fsw__swell', cx: 220, cy: 88, r: 12, sy: '-7px', dur: '3.22s' },
+  // Bottom edge swells
+  { className: 'fsw__swell', cx: 40, cy: 119, r: 11, sy: '5px', dur: '2.5s' },
+  { className: 'fsw__swell', cx: 70, cy: 119, r: 12, sy: '5px', dur: '2.62s' },
+  { className: 'fsw__swell', cx: 100, cy: 119, r: 10, sy: '5px', dur: '2.74s' },
+  { className: 'fsw__swell', cx: 130, cy: 119, r: 11, sy: '5px', dur: '2.86s' },
+  { className: 'fsw__swell', cx: 160, cy: 119, r: 12, sy: '5px', dur: '2.98s' },
+  { className: 'fsw__swell', cx: 190, cy: 119, r: 10, sy: '5px', dur: '3.1s' },
+  { className: 'fsw__swell', cx: 220, cy: 119, r: 11, sy: '5px', dur: '3.22s' },
+  // Side & corner swells
+  { className: 'fsw__swell', cx: 26, cy: 94, r: 9, sx: '-5px', dur: '2.6s' },
+  { className: 'fsw__swell', cx: 26, cy: 114, r: 9, sx: '-5px', dur: '2.9s' },
+  { className: 'fsw__swell', cx: 234, cy: 94, r: 9, sx: '5px', dur: '2.6s' },
+  { className: 'fsw__swell', cx: 234, cy: 114, r: 9, sx: '5px', dur: '2.9s' },
+  { className: 'fsw__swell', cx: 28, cy: 90, r: 10, sx: '-4px', sy: '-5px', dur: '2.7s' },
+  { className: 'fsw__swell', cx: 232, cy: 90, r: 10, sx: '4px', sy: '-5px', dur: '2.8s' },
+  { className: 'fsw__swell', cx: 28, cy: 117, r: 9, sx: '-3px', sy: '4px', dur: '3.0s' },
+  { className: 'fsw__swell', cx: 232, cy: 117, r: 9, sx: '3px', sy: '4px', dur: '3.1s' },
+  // Top bobs
+  { className: 'fsw__bob', cx: 55, cy: 86, r: 8, sy: '-11px', dur: '2.2s' },
+  { className: 'fsw__bob', cx: 85, cy: 86, r: 9, sy: '-11px', dur: '2.4s' },
+  { className: 'fsw__bob', cx: 115, cy: 86, r: 8, sy: '-11px', dur: '2.6s' },
+  { className: 'fsw__bob', cx: 145, cy: 86, r: 9, sy: '-11px', dur: '2.3s' },
+  { className: 'fsw__bob', cx: 175, cy: 86, r: 8, sy: '-11px', dur: '2.5s' },
+  { className: 'fsw__bob', cx: 205, cy: 86, r: 9, sy: '-11px', dur: '2.7s' },
+  // Bottom bobs
+  { className: 'fsw__bob', cx: 55, cy: 121, r: 8, sy: '8px', dur: '2.3s' },
+  { className: 'fsw__bob', cx: 85, cy: 121, r: 7, sy: '8px', dur: '2.5s' },
+  { className: 'fsw__bob', cx: 115, cy: 121, r: 8, sy: '8px', dur: '2.2s' },
+  { className: 'fsw__bob', cx: 145, cy: 121, r: 7, sy: '8px', dur: '2.6s' },
+  { className: 'fsw__bob', cx: 175, cy: 121, r: 8, sy: '8px', dur: '2.4s' },
+  { className: 'fsw__bob', cx: 205, cy: 121, r: 7, sy: '8px', dur: '2.7s' },
+  // Side bobs
+  { className: 'fsw__bob', cx: 24, cy: 104, r: 7, sx: '-7px', dur: '2.4s' },
+  { className: 'fsw__bob', cx: 236, cy: 104, r: 7, sx: '7px', dur: '2.4s' },
+  // Hover bubbles
+  { className: 'fsw__bubble fsw__hov', cx: 62, cy: 84, r: 5, bx: '-4px', by: '-18px', dur: '2.4s' },
+  { className: 'fsw__bubble fsw__hov', cx: 112, cy: 84, r: 6, bx: '3px', by: '-22px', dur: '2.8s' },
+  { className: 'fsw__bubble fsw__hov', cx: 152, cy: 84, r: 5, bx: '-3px', by: '-16px', dur: '2.5s' },
+  { className: 'fsw__bubble fsw__hov', cx: 200, cy: 84, r: 6, bx: '5px', by: '-20px', dur: '2.9s' },
+  { className: 'fsw__bubble fsw__hov', cx: 66, cy: 124, r: 5, bx: '4px', by: '18px', dur: '2.6s' },
+  { className: 'fsw__bubble fsw__hov', cx: 118, cy: 124, r: 6, bx: '-3px', by: '21px', dur: '3.0s' },
+  { className: 'fsw__bubble fsw__hov', cx: 158, cy: 124, r: 5, bx: '3px', by: '17px', dur: '2.5s' },
+  { className: 'fsw__bubble fsw__hov', cx: 204, cy: 124, r: 6, bx: '-4px', by: '20px', dur: '2.8s' },
+  { className: 'fsw__bubble fsw__hov', cx: 22, cy: 96, r: 5, bx: '-17px', by: '-3px', dur: '2.4s' },
+  { className: 'fsw__bubble fsw__hov', cx: 22, cy: 112, r: 5, bx: '-16px', by: '4px', dur: '2.7s' },
+  { className: 'fsw__bubble fsw__hov', cx: 238, cy: 96, r: 5, bx: '17px', by: '-3px', dur: '2.4s' },
+  { className: 'fsw__bubble fsw__hov', cx: 238, cy: 112, r: 5, bx: '16px', by: '4px', dur: '2.7s' },
 ]
 
 function FunSideAura() {
@@ -31,7 +79,15 @@ function FunSideAura() {
   return (
     <svg className="fsw" width="260" height="150" viewBox="0 0 260 150" aria-hidden="true">
       <defs>
-        <filter id={filterId}>
+        <filter
+          id={filterId}
+          filterUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="260"
+          height="150"
+          colorInterpolationFilters="sRGB"
+        >
           <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="blur" />
           <feColorMatrix
             in="blur"
@@ -39,13 +95,12 @@ function FunSideAura() {
             values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -8"
           />
         </filter>
-        <linearGradient id={gradId} x1="0" y1="14" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradId} x1="0" y1="14" x2="0" y2="92" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="var(--color-water-hi)" />
           <stop offset="100%" stopColor="var(--color-water-lo)" />
         </linearGradient>
       </defs>
       <g filter={`url(#${filterId})`} fill={`url(#${gradId})`}>
-        <rect x="44" y="84" width="172" height="36" rx="14" />
         {AURA_CIRCLES.map((c, index) => (
           <circle
             key={index}
@@ -72,19 +127,21 @@ export default function Home() {
   const { data: socials = [] } = useSocials()
 
   return (
-    <Container as="div" className="space-y-12 px-4 pb-16 sm:px-6">
-      <section className="mx-auto w-full max-w-5xl">
-        <div className="relative flex h-60 items-center justify-center border-x border-transparent bg-hero-banner opacity-50 [border-image:linear-gradient(to_bottom,transparent,var(--color-border-default))_1] dark:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark))_1]">
+    <Container as="div" className="pb-16">
+      <section className="w-full">
+        <div className="relative flex h-60 items-center justify-center overflow-hidden border-x border-transparent [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark))_1]">
+          <div className="pointer-events-none absolute inset-0 bg-hero-banner opacity-50" aria-hidden="true" />
           <img
             src={avatar}
             alt="Desk avatar illustration"
             width="121"
             height="144"
-            className="h-28 w-auto mask-[linear-gradient(to_bottom,black,transparent)] sm:h-36"
+            className="relative z-10 h-28 w-auto mask-[linear-gradient(to_bottom,black,transparent)] sm:h-36"
           />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-hero-lines" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-hero-lines" aria-hidden="true" />
         </div>
-        <div className="flex min-h-[314px] flex-col items-start border-x border-transparent px-3 pt-6 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
+
+        <div className="flex flex-col items-start border-x border-transparent px-3 pt-6 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
           <h1 className="font-heading text-[1.875rem] leading-9 font-bold text-text-strong sm:text-display">
             {profile?.name}
           </h1>
@@ -98,24 +155,23 @@ export default function Home() {
             )}
             <Button href={profile?.email ? `mailto:${profile.email}` : undefined}>Email Me</Button>
           </div>
+
           {profile?.funSidePrompt && (
-            <div className="mt-6 hidden min-h-14 flex-wrap items-center gap-5 sm:flex sm:gap-[57.42px]">
-              <p className="font-heading text-hero-title leading-7 font-thin tracking-[1px] text-text-subtle dark:text-text-secondary/70">
+            <div className="mt-6 hidden min-h-14 flex-wrap items-center gap-5 sm:flex sm:gap-10">
+              <p className="font-heading text-hero-title leading-7 font-thin tracking-wider text-text-subtle dark:text-text-secondary/70">
                 {profile.funSidePrompt}
               </p>
-              <div className="fsb-wrap">
+              <span className="fsb-wrap my-2 sm:mr-2">
                 <FunSideAura />
-                <Link
-                  to="/interesting"
-                  className="relative z-10 inline-flex h-10 w-[200px] items-center justify-center rounded-[10.4px] border-2 border-brand-fun bg-bg-button-fixed px-[16.8px] py-[8.4px] font-heading text-fun-side font-medium leading-6 tracking-[1px] text-text-button-fixed shadow-[0_3px_0_0_var(--color-brand-fun),0_12px_18px_-8px_var(--color-brand-fun-shadow-soft)] transition-transform active:translate-y-px"
-                >
-                  {profile.funSideCta}
+                <Link to="/interesting" className="fsb">
+                  <span>{profile.funSideCta}</span>
                 </Link>
-              </div>
+              </span>
             </div>
           )}
+
           {socials.length > 0 && (
-            <div className="mt-6 flex min-h-[78px] w-full flex-wrap items-center justify-center gap-x-8 gap-y-2 border-y border-border-default py-3 sm:mt-0 sm:h-[78px] sm:flex-nowrap">
+            <div className="mt-5 mb-2 flex w-full flex-wrap items-center justify-center gap-8 border-y border-transparent py-3 [border-image:linear-gradient(to_right,transparent,var(--color-border-default),var(--color-border-default),transparent)_1] sm:mt-7 sm:flex-nowrap dark:[border-image:linear-gradient(to_right,transparent,var(--color-banner-radial-dark),var(--color-banner-radial-dark),transparent)_1]">
               {socials.map((social) => (
                 <SocialLink key={social.id} {...social} labelClassName="hidden sm:inline" />
               ))}

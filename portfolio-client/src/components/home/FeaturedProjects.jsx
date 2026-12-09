@@ -350,11 +350,11 @@ export default function FeaturedProjects() {
   const maskId = `${ringId}-pills-mask`
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-3">
+    <section className="mt-10 w-full border-x border-transparent pb-4 [border-image:linear-gradient(to_bottom,transparent,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,transparent,var(--color-banner-radial-dark),transparent)_1]">
       <SectionHeader
         eyebrow="Featured"
         title="Projects"
-        className="pt-10"
+        className="px-3 pt-0"
         action={
           <Link to="/projects">
             <OutlineButton>Show All Projects</OutlineButton>
@@ -364,7 +364,7 @@ export default function FeaturedProjects() {
 
       <div
         ref={ringRef}
-        className="relative mt-6 p-[22px] sm:p-12"
+        className="relative mx-2 mt-4 p-[22px] sm:p-12"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         onKeyDown={onKeyDown}
