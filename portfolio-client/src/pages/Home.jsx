@@ -157,7 +157,7 @@ export default function Home() {
               <Button
                 href={
                   profile?.hireUrl ||
-                  (profile?.email ? `mailto:${profile.email}?subject=${encodeURIComponent('Work opportunity')}` : undefined)
+                  (profile?.email ? `mailto:${profile.email}?subject=${encodeURIComponent('Work opportunity')}` : '#contact')
                 }
               >
                 Available for Hire
@@ -166,7 +166,7 @@ export default function Home() {
             {profile?.availableForHire && (
               <span className="font-heading text-body-lg leading-7 font-thin text-text-subtle">or</span>
             )}
-            <Button href={profile?.email ? `mailto:${profile.email}` : undefined}>Email Me</Button>
+            <Button href={profile?.email ? `mailto:${profile.email}` : '#contact'}>Email Me</Button>
           </div>
 
           {profile?.funSidePrompt && (
