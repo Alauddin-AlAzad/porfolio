@@ -1,4 +1,5 @@
-const SOUND_KEY = 'sound'
+// The old sound toggle saved 'off' for everyone, so the music choice uses a new key.
+const SOUND_KEY = 'music-enabled'
 const TRACK_KEY = 'music-track'
 
 const read = (key) => {
