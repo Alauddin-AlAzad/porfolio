@@ -85,9 +85,10 @@ export default function Footer() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="font-heading"
-                fontWeight="800"
+                className="font-wordmark"
+                fontWeight="900"
                 fontSize="156"
+                style={{ fontStretch: '125%' }}
               >
                 {footerName}
               </text>
