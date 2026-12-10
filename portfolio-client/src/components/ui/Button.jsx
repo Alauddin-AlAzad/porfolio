@@ -25,7 +25,7 @@ export default function Button({ icon: Icon, children, href, className, type = '
   )
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <a href={href} className={classes} {...(/^https?:/.test(href) ? { target: '_blank', rel: 'noreferrer' } : {})} {...props}>
         {content}
       </a>
     )

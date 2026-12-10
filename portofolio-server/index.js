@@ -330,6 +330,7 @@ async function run() {
       email: z.string().trim().email().nullable().optional().or(z.literal('')),
       resumeUrl: link,
       careerVideoUrl: link,
+      hireUrl: link,
       avatar: link,
       funSidePrompt: text(200).optional(),
       funSideCta: text(80).optional(),

@@ -153,7 +153,16 @@ export default function Home() {
             </p>
           </div>
           <div className="move-up-ani move-up-ani-delay-2 mt-5 flex min-h-7 flex-wrap items-center gap-2">
-            {profile?.availableForHire && <Button>Available for Hire</Button>}
+            {profile?.availableForHire && (
+              <Button
+                href={
+                  profile?.hireUrl ||
+                  (profile?.email ? `mailto:${profile.email}?subject=${encodeURIComponent('Work opportunity')}` : undefined)
+                }
+              >
+                Available for Hire
+              </Button>
+            )}
             {profile?.availableForHire && (
               <span className="font-heading text-body-lg leading-7 font-thin text-text-subtle">or</span>
             )}

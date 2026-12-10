@@ -7,13 +7,13 @@ import SocialLink from '../ui/SocialLink'
 import Container from './Container'
 import ContactDialog from './ContactDialog'
 import illustration from '../../assets/images/footer-illustration.png'
-import nameOutline from '../../assets/images/footer-name.svg'
 
 // Keep footer links in the order used by the Figma social row.
 const FOOTER_SOCIALS = ['linkedin', 'twitter', 'github', 'youtube', 'peerlist']
 
 export default function Footer() {
   const { data: profile } = useProfile()
+  const footerName = profile?.firstName?.trim() || profile?.name?.trim().split(/\s+/)[0] || ''
   const { data: socials = [] } = useSocials()
   const footerSocials = socials.filter((s) => FOOTER_SOCIALS.includes(s.id))
   const [contactOpen, setContactOpen] = useState(false)
@@ -58,21 +58,28 @@ export default function Footer() {
       {/* Outlined name + copyright */}
       <div className="bg-[linear-gradient(to_bottom,transparent,transparent,var(--color-footer-glow))] pb-4">
         <div className="flex justify-center px-4 py-10">
-          <div
-            role="img"
-            aria-label={profile?.firstName ?? 'Prasoon'}
-            className="aspect-[700/115] w-[200px] bg-border-default sm:w-[300px] md:w-[700px] dark:bg-footer-name-dark"
-            style={{
-              maskImage: `url(${nameOutline})`,
-              WebkitMaskImage: `url(${nameOutline})`,
-              maskPosition: 'center',
-              WebkitMaskPosition: 'center',
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
-              maskSize: 'contain',
-              WebkitMaskSize: 'contain',
-            }}
-          />
+          {footerName && (
+            <svg
+              role="img"
+              aria-label={footerName}
+              viewBox="0 0 700 115"
+              className="aspect-[700/115] w-[200px] text-border-default sm:w-[300px] md:w-[700px] dark:text-footer-name-dark"
+            >
+              <text
+                x="350"
+                y="58"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fill="currentColor"
+                className="font-heading"
+                fontWeight="800"
+                fontSize={Math.min(128, Math.floor(1040 / footerName.length))}
+                letterSpacing="-2"
+              >
+                {footerName}
+              </text>
+            </svg>
+          )}
         </div>
         {profile && (
           <div className="flex flex-wrap justify-between gap-2 px-4 font-body text-body font-medium text-text-subtle dark:text-text-secondary">
