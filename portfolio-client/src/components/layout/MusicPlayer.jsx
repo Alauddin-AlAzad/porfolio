@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useProfile } from '../../hooks/useProfile'
 import { playableTracks, useSound } from '../../hooks/useSound'
 import { musicStore } from '../../lib/music'
@@ -6,11 +7,12 @@ import { musicStore } from '../../lib/music'
 const VOLUME = 0.35
 const START_EVENTS = ['pointerdown', 'keydown', 'touchstart']
 
-/** Plays the chosen background track on every page. Browsers block sound until the first click or key press, so it starts then. */
+/** Plays the chosen background track on every page except the admin panel. Browsers block sound until the first click or key press, so it starts then. */
 export default function MusicPlayer() {
   const { data: profile } = useProfile()
   const tracks = playableTracks(profile)
   const { soundEnabled, trackIndex } = useSound()
+  const onAdmin = useLocation().pathname.startsWith('/admin')
   const audioRef = useRef(null)
   const track = tracks.length ? tracks[trackIndex % tracks.length] : null
 
@@ -34,7 +36,7 @@ export default function MusicPlayer() {
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return undefined
-    if (!soundEnabled || !track) {
+    if (!soundEnabled || !track || onAdmin) {
       audio.pause()
       return undefined
     }
@@ -45,7 +47,7 @@ export default function MusicPlayer() {
     const removeListeners = () => START_EVENTS.forEach((e) => window.removeEventListener(e, start))
     audio.play().catch(() => START_EVENTS.forEach((e) => window.addEventListener(e, start, { once: true })))
     return removeListeners
-  }, [soundEnabled, track])
+  }, [soundEnabled, track, onAdmin])
 
   return null
 }
