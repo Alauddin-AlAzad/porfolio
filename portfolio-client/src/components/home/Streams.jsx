@@ -40,12 +40,12 @@ function VideoSlide({ video, index }) {
       src={video.thumbnail}
       alt={video.title}
       onError={() => setImgError(true)}
-      className="size-full object-cover transition-all duration-700 group-hover:scale-[1.03] group-hover:brightness-50"
+      className="size-full object-cover transition-all duration-300 group-hover:scale-[1.03] group-hover:brightness-50"
     />
   ) : (
     <div
       className={cn(
-        'relative flex size-full flex-col justify-center overflow-hidden px-6 py-8 transition-all duration-700 group-hover:scale-[1.02] sm:px-14',
+        'relative flex size-full flex-col justify-center overflow-hidden px-6 py-8 transition-all duration-300 group-hover:scale-[1.02] sm:px-14',
         isTrailer
           ? 'bg-bg-inverse text-text-on-inverse'
           : 'border border-border-default bg-bg-muted text-text-strong',

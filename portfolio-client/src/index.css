@@ -382,15 +382,15 @@
 .move-up-ani {
   opacity: 0;
   transform: translateY(100%);
-  animation: moveUp 0.9s ease-in-out forwards;
+  animation: moveUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .move-up-ani-delay-1 {
-  animation-delay: 0.08s;
+  animation-delay: 0.04s;
 }
 
 .move-up-ani-delay-2 {
-  animation-delay: 0.16s;
+  animation-delay: 0.08s;
 }
 
 .bg-stream-ruler {

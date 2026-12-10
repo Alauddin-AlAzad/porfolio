@@ -1,5 +1,4 @@
 import { useId } from 'react'
-import { Link } from 'react-router-dom'
 import { useProfile } from '../hooks/useProfile'
 import { useSocials } from '../hooks/useSocials'
 import Career from '../components/home/Career'
@@ -9,6 +8,7 @@ import GithubContributions from '../components/home/GithubContributions'
 import Streams from '../components/home/Streams'
 import Certifications from '../components/home/Certifications'
 import Container from '../components/layout/Container'
+import PrefetchLink from '../components/layout/PrefetchLink'
 import Button from '../components/ui/Button'
 import SocialLink from '../components/ui/SocialLink'
 import avatar from '../assets/images/avatar.svg'
@@ -167,9 +167,9 @@ export default function Home() {
               </p>
               <span className="fsb-wrap my-2 sm:mr-2">
                 <FunSideAura />
-                <Link to="/interesting" className="fsb">
+                <PrefetchLink to="/interesting" className="fsb">
                   <span>{profile.funSideCta}</span>
-                </Link>
+                </PrefetchLink>
               </span>
             </div>
           )}

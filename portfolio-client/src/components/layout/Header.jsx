@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import PrefetchLink from './PrefetchLink'
 import { cn } from '../../lib/cn'
 import { useTheme } from '../../hooks/useTheme'
 import { useSound } from '../../hooks/useSound'
@@ -51,12 +52,12 @@ export default function Header({ className }) {
         </Link>
 
         <nav className="flex items-center gap-1.5">
-          <Link
+          <PrefetchLink
             to="/blogs"
             className="mr-1 rounded-md p-2 font-body text-body-lg font-normal text-text-muted transition-colors hover:bg-bg-muted/60 hover:text-text-strong dark:text-text-subtle dark:hover:bg-banner-radial-dark/50"
           >
             Blogs
-          </Link>
+          </PrefetchLink>
           <button
             type="button"
             onClick={toggleTheme}

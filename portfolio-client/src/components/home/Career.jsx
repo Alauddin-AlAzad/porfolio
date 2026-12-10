@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { LazyMotion, domAnimation, m } from 'framer-motion'
+import { LazyMotion, m } from 'framer-motion'
+import { loadMotionFeatures } from '../../lib/loadMotion'
 import { useCareer } from '../../hooks/useCareer'
 import { useProfile } from '../../hooks/useProfile'
 import { cn } from '../../lib/cn'
@@ -217,7 +218,7 @@ export default function Career() {
         </div>
       </header>
 
-      <LazyMotion features={domAnimation}>
+      <LazyMotion features={loadMotionFeatures}>
         <div
           className={cn(
             'relative mt-1 w-full perspective-[1000px] sm:mt-4 sm:h-[420px] md:h-[576px]',
@@ -226,7 +227,7 @@ export default function Career() {
         >
           <m.div
             animate={{ rotateY: flipped ? 180 : 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformStyle: 'preserve-3d' }}
             className="relative h-full w-full"
           >
