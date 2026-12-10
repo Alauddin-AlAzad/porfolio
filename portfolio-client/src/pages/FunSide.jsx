@@ -4,6 +4,7 @@ import { useProfile } from '../hooks/useProfile'
 import { useProjects } from '../hooks/useProjects'
 import { useSocials } from '../hooks/useSocials'
 import { isUsableUrl } from '../lib/isUsableUrl'
+import { resumeDownloadUrl, resumeDownloadsInPlace } from '../lib/resume'
 
 const FunScene = lazy(() => import('../components/fun/FunScene.jsx'))
 
@@ -15,7 +16,16 @@ export default function FunSide() {
   const navigate = useNavigate()
   const [entered, setEntered] = useState(false)
 
-  const open = (url) => window.open(url, '_blank', 'noopener,noreferrer')
+  const open = (url) => {
+    if (url === resumeUrl && resumeDownloadsInPlace(url)) {
+      const link = document.createElement('a')
+      link.href = resumeDownloadUrl(url)
+      link.download = ''
+      link.click()
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer')
+    }
+  }
   const links = socials.map((s) => ({ ...s, url: isUsableUrl(s.url) ? s.url : null }))
   const resumeUrl = isUsableUrl(profile?.resumeUrl) ? profile.resumeUrl : null
 
@@ -84,7 +94,13 @@ export default function FunSide() {
             <Link to="/projects" className="fun-chip">Projects</Link>
             <Link to="/blogs" className="fun-chip">Blogs</Link>
             {resumeUrl && (
-              <a href={resumeUrl} target="_blank" rel="noreferrer" className="fun-chip">Resume</a>
+              <a
+                href={resumeDownloadUrl(resumeUrl)}
+                {...(resumeDownloadsInPlace(resumeUrl) ? { download: '' } : { target: '_blank', rel: 'noreferrer' })}
+                className="fun-chip"
+              >
+                Resume
+              </a>
             )}
             <Link to="/" className="fun-chip">Minimal (2D)</Link>
           </nav>

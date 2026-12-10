@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { LazyMotion, m } from 'framer-motion'
 import { loadMotionFeatures } from '../../lib/loadMotion'
+import { resumeDownloadUrl, resumeDownloadsInPlace } from '../../lib/resume'
 import { useCareer } from '../../hooks/useCareer'
 import { useProfile } from '../../hooks/useProfile'
 import { cn } from '../../lib/cn'
@@ -223,7 +224,8 @@ export default function Career() {
           <div className="flex shrink-0 items-center gap-2">
             <span className="font-body text-body text-text-subtle dark:text-text-secondary/70">Need a copy?</span>
             <OutlineButton
-              href={resumeUrl}
+              href={resumeDownloadUrl(resumeUrl)}
+              {...(resumeDownloadsInPlace(resumeUrl) ? { download: '', target: '_self', rel: undefined } : {})}
               className="h-9 w-24 gap-2 rounded-md border-border-strong bg-bg-muted px-2 font-body text-body font-normal text-text-strong shadow-none hover:bg-bg-muted/80 dark:border-border-strong dark:bg-bg-page dark:text-text-subtle dark:hover:bg-bg-muted"
             >
               <FileDownloadIcon className="size-3" />
