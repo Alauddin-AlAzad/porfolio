@@ -157,6 +157,7 @@ export default function Home() {
               <Button
                 href={
                   profile?.hireUrl ||
+                  socials.find((s) => s.id === 'linkedin' && /^https?:/.test(s.url ?? ''))?.url ||
                   (profile?.email ? `mailto:${profile.email}?subject=${encodeURIComponent('Work opportunity')}` : '#contact')
                 }
               >
