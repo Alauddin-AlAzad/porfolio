@@ -1,9 +1,6 @@
 import data from './fakeData.json'
 
-// Simulated network latency so loading states are visible during development.
-const DELAY_MS = 300
-const respond = (value) =>
-  new Promise((resolve) => setTimeout(() => resolve(structuredClone(value)), DELAY_MS))
+const respond = (value) => Promise.resolve(structuredClone(value))
 
 export const fakeApi = {
   getProfile: () => respond(data.profile),
