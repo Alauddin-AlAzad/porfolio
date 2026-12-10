@@ -47,7 +47,7 @@ export default function Footer() {
             <p className="font-body text-body font-thin text-text-secondary md:text-card">Socials</p>
             <div className="flex items-center gap-2 pt-1 md:gap-4 md:pt-3">
               {footerSocials.map((s) => (
-                <SocialLink key={s.id} id={s.id} label={s.label} url={s.url} iconOnly iconClassName="size-4 md:size-6" />
+                <SocialLink key={s.id} id={s.id} label={s.label} url={s.url} handle={s.handle} iconOnly iconClassName="size-4 md:size-6" />
               ))}
             </div>
             {profile && (

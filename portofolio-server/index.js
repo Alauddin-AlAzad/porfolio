@@ -421,6 +421,7 @@ async function run() {
           .regex(/^[a-z0-9-]+$/),
         label: text(40).min(1),
         url: link,
+        handle: text(60).nullable().optional(),
       }),
     )
     .max(12);
