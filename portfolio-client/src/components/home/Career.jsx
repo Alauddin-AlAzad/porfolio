@@ -117,9 +117,21 @@ function CareerCard({ item }) {
   )
 }
 
+/** Turns a YouTube, Vimeo or Google Drive share link into its embed URL; other links play as a plain video file. */
+function embedUrl(url) {
+  const youtube = url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/)
+  if (youtube) return `https://www.youtube-nocookie.com/embed/${youtube[1]}?rel=0`
+  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`
+  const drive = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)
+  if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`
+  return null
+}
+
 function CareerVideoBack({ videoUrl, onFlipBack }) {
-  const hasRealVideo = Boolean(videoUrl && videoUrl !== '#')
-  const isYoutube = hasRealVideo && /youtube\.com|youtu\.be/i.test(videoUrl)
+  const hasRealVideo = Boolean(videoUrl && /^https?:\/\/|^\//.test(videoUrl))
+  const embed = hasRealVideo ? embedUrl(videoUrl) : null
+  const isYoutube = Boolean(embed)
 
   return (
     <div className="flex aspect-video w-full max-h-full flex-col items-center justify-center overflow-hidden rounded-xl border border-border-default bg-bg-inverse text-text-on-inverse shadow-lg dark:border-banner-radial-dark">
@@ -127,7 +139,7 @@ function CareerVideoBack({ videoUrl, onFlipBack }) {
         <video src={videoUrl} controls className="size-full object-cover" />
       ) : hasRealVideo && isYoutube ? (
         <iframe
-          src={videoUrl.replace('watch?v=', 'embed/')}
+          src={embed}
           title="Career story video"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
