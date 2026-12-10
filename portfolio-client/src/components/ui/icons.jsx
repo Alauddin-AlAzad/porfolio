@@ -145,3 +145,13 @@ export function ArrowUpRightIcon(props) {
     </svg>
   )
 }
+
+export function MusicListIcon(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path d="M2 4h7M2 8h7M2 12h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M12 11.5V3.5l2.5-0.75" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="10.75" cy="11.75" r="1.5" fill="currentColor" />
+    </svg>
+  )
+}

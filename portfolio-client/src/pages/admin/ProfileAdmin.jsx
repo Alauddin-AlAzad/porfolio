@@ -15,6 +15,15 @@ const fields = [
   { name: 'funSidePrompt', label: 'Fun side line' },
   { name: 'funSideCta', label: 'Fun side button' },
   { name: 'funSideDisclaimer', label: 'Fun side disclaimer', wide: true },
+  {
+    name: 'music', label: 'Background music', type: 'repeater', itemLabel: 'Track', wide: true,
+    help: 'The first track plays by default; visitors can pick another from the header. Use an mp3 link or a /music/... path.',
+    newItem: () => ({ title: '', url: '' }),
+    fields: [
+      { name: 'title', label: 'Title' },
+      { name: 'url', label: 'Audio link', wide: true },
+    ],
+  },
   { name: 'footer.copyright', label: 'Footer copyright' },
   { name: 'footer.tagline', label: 'Footer tagline' },
 ]

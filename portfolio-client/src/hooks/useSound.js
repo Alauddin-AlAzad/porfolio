@@ -1,18 +1,18 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
+import { isPlayableUrl, musicStore } from '../lib/music'
 
-const STORAGE_KEY = 'sound'
-
-/** Sound on/off preference (off by default), saved in localStorage. No audio is played yet. */
+/** Background music on/off (on by default) and the chosen track, saved in localStorage. */
 export function useSound() {
-  const [enabled, setEnabled] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return localStorage.getItem(STORAGE_KEY) === 'on'
-  })
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off')
-  }, [enabled])
-
-  const toggleSound = useCallback(() => setEnabled((v) => !v), [])
-  return { soundEnabled: enabled, setSoundEnabled: setEnabled, toggleSound }
+  const state = useSyncExternalStore(musicStore.subscribe, musicStore.get, musicStore.get)
+  const toggleSound = useCallback(() => musicStore.set({ enabled: !musicStore.get().enabled }), [])
+  const selectTrack = useCallback((trackIndex) => musicStore.set({ trackIndex, enabled: true }), [])
+  return {
+    soundEnabled: state.enabled,
+    playing: state.playing,
+    trackIndex: state.trackIndex,
+    toggleSound,
+    selectTrack,
+  }
 }
+
+export const playableTracks = (profile) => (profile?.music ?? []).filter((t) => t?.title && isPlayableUrl(t.url))
