@@ -16,6 +16,7 @@
     "funSideCta": "Get to the fun side",
     "funSideDisclaimer": "Disclaimer: Interact with different object in the scene",
     "music": [
+      { "title": "Main", "url": "/music/main.mp3" },
       { "title": "Dusk", "url": "/music/dusk.mp3" },
       { "title": "Drift", "url": "/music/drift.mp3" }
     ],
