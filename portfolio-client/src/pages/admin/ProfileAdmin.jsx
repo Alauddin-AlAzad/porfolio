@@ -1,0 +1,27 @@
+import { api } from '../../data/api'
+import { adminApi } from '../../data/adminApi'
+import { SingleEditor } from '../../components/admin/Editors'
+
+const fields = [
+  { name: 'name', label: 'Name' },
+  { name: 'firstName', label: 'First name' },
+  { name: 'headline', label: 'Headline', type: 'lines', help: 'One title per line, e.g. "Machine Learning Engineer"' },
+  { name: 'handle', label: 'Handle', placeholder: '@yourname' },
+  { name: 'avatar', label: 'Avatar / logo', type: 'image', folder: 'profile', wide: true },
+  { name: 'availableForHire', label: 'Available for hire', type: 'toggle' },
+  { name: 'email', label: 'Email', type: 'email', nullable: true },
+  { name: 'resumeUrl', label: 'Resume link', nullable: true },
+  { name: 'careerVideoUrl', label: '"Hear me talk about it" video link', nullable: true },
+  { name: 'funSidePrompt', label: 'Fun side line' },
+  { name: 'funSideCta', label: 'Fun side button' },
+  { name: 'funSideDisclaimer', label: 'Fun side disclaimer', wide: true },
+  { name: 'footer.copyright', label: 'Footer copyright' },
+  { name: 'footer.tagline', label: 'Footer tagline' },
+]
+
+export default function ProfileAdmin() {
+  return (
+    <SingleEditor title="Profile" query={{ queryKey: ['profile'], queryFn: api.getProfile }} fields={fields}
+      save={(value) => adminApi.saveSingle('profile', value)} invalidate={['profile']} />
+  )
+}
