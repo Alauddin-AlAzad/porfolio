@@ -476,8 +476,65 @@
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(2deg); }
 }
+.fsb-soon {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 0.8rem;
+  background: repeating-linear-gradient(-45deg, var(--color-fun-disclaimer) 0 10px, var(--color-fun-bg) 10px 20px);
+  background-size: 28.28px 28.28px;
+  animation: tape-roll 1s linear infinite;
+  cursor: help;
+}
+
+.fsb-soon > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 12.5rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: var(--color-fun-bg);
+  color: var(--color-fun-disclaimer);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.fsb-soon.is-shaking {
+  animation:
+    tape-roll 1s linear infinite,
+    sign-shake 0.35s ease-in-out;
+}
+
+.fun-tape {
+  background: repeating-linear-gradient(-45deg, var(--color-fun-disclaimer) 0 18px, var(--color-fun-bg) 18px 36px);
+  background-size: 50.9px 50.9px;
+  animation: tape-roll 1.2s linear infinite;
+}
+
+@keyframes tape-roll {
+  to {
+    background-position: 28.28px 0;
+  }
+}
+
+@keyframes sign-shake {
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fj-badge { animation: none; }
+  .fsb-soon,
+  .fsb-soon.is-shaking,
+  .fun-tape { animation: none; }
 }
 
 /* Fun side 3D scene colours, read at runtime by components/fun/sceneUtils.js. */

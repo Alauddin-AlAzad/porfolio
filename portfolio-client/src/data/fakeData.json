@@ -15,6 +15,9 @@
     "avatar": null,
     "funSidePrompt": "Prefer to go beyond the minimal?",
     "funSideCta": "Get to the fun side",
+    "funSideEnabled": false,
+    "funSideSoonCta": "Under construction",
+    "funSideSoon": "The fun side is still being built. Check back soon!",
     "funSideDisclaimer": "Disclaimer: Interact with different object in the scene",
     "music": [
       { "title": "Main", "url": "/music/main.mp3" },
