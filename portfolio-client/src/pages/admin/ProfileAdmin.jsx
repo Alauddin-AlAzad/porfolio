@@ -8,7 +8,7 @@ const fields = [
   { name: 'headline', label: 'Headline', type: 'lines', help: 'One title per line, e.g. "Machine Learning Engineer"' },
   { name: 'handle', label: 'Handle', placeholder: '@yourname' },
   { name: 'email', label: 'Email', type: 'email', nullable: true, help: 'Used by "Email Me". Empty: the button opens the contact form instead.' },
-  { name: 'resumeUrl', label: 'Resume / CV link', nullable: true, wide: true, help: 'A Google Drive share link (Anyone with the link can view), or put resume.pdf in portfolio-client/public and write /resume.pdf. Empty hides the Resume button.' },
+  { name: 'resumeUrl', label: 'Resume / CV link', nullable: true, wide: true, help: 'Paste the Google Drive share link (set to "Anyone with the link"): the button downloads the file directly. Google Docs and Dropbox links work too, or put resume.pdf in portfolio-client/public and write /resume.pdf. Empty hides the button.' },
   { name: 'availableForHire', label: 'Available for hire', type: 'toggle' },
   { name: 'hireUrl', label: '"Available for Hire" link', nullable: true, help: 'Optional. Empty: the button opens your LinkedIn link from Socials, else an email, else the contact form.' },
   { name: 'avatar', label: 'Avatar / logo', type: 'image', folder: 'profile', wide: true },
