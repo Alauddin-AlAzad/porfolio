@@ -9,6 +9,7 @@ const fields = [
   { name: 'handle', label: 'Handle', placeholder: '@yourname' },
   { name: 'avatar', label: 'Avatar / logo', type: 'image', folder: 'profile', wide: true },
   { name: 'availableForHire', label: 'Available for hire', type: 'toggle' },
+  { name: 'hireUrl', label: '"Available for Hire" link', nullable: true, help: 'Calendly, LinkedIn or any link. Empty: the button opens an email to the address below.' },
   { name: 'email', label: 'Email', type: 'email', nullable: true },
   { name: 'resumeUrl', label: 'Resume link', nullable: true },
   { name: 'careerVideoUrl', label: '"Hear me talk about it" video link', nullable: true },
