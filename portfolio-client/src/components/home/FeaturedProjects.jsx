@@ -204,7 +204,9 @@ function fitLabel(text, maxLen, compact, isCorner = false) {
 
 export default function FeaturedProjects() {
   const { data: projects = [] } = useProjects()
-  const featured = projects.filter((project) => project.featured)
+  const featured = projects
+    .filter((project) => project.featured)
+    .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
   const [activeIndex, setActiveIndex] = useState(0)
   const [imageFailed, setImageFailed] = useState(false)
   const [ringSize, setRingSize] = useState({ width: 0, height: 0 })
