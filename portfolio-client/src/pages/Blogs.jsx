@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useBlogs } from '../hooks/useBlogs'
 import { cn } from '../lib/cn'
 import Container from '../components/layout/Container'
@@ -12,7 +12,9 @@ function formatBlogDate(dateStr) {
 
 export default function Blogs() {
   const { data: blogs = [], isLoading } = useBlogs()
-  const [selectedTag, setSelectedTag] = useState('all')
+  const [params, setParams] = useSearchParams()
+  const selectedTag = params.get('tag') || 'all'
+  const setSelectedTag = (tag) => setParams(tag === 'all' ? {} : { tag }, { replace: true })
 
   const tags = Array.from(new Set(blogs.flatMap((blog) => blog.tags ?? [])))
   const visibleBlogs =
@@ -71,9 +73,9 @@ export default function Blogs() {
           <ul className="divide-y divide-border-default">
             {visibleBlogs.map((blog) => (
               <li key={blog.id} className="py-5 first:pt-0">
-                <article className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <Link to={`/blogs/${blog.slug}`} className="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <div className="min-w-0 flex-1">
-                    <h2 className="font-heading text-card font-semibold text-text-strong">
+                    <h2 className="font-heading text-card font-semibold text-text-strong underline-offset-4 group-hover:underline dark:text-text-primary">
                       {blog.title}
                     </h2>
                     {blog.subtitle && (
@@ -88,7 +90,7 @@ export default function Blogs() {
                       {formatBlogDate(blog.date)}
                     </time>
                   )}
-                </article>
+                </Link>
               </li>
             ))}
           </ul>

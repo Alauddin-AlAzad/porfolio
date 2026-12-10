@@ -14,4 +14,5 @@ export const fakeApi = {
   getCertifications: () => respond(data.certifications),
   getStreams: () => respond(data.streams),
   getContributions: () => respond(data.contributions),
+  sendContact: () => Promise.reject(new Error('The contact form needs the server (set VITE_API_URL).')),
 }

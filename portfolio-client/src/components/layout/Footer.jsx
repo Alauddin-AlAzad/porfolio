@@ -1,8 +1,11 @@
+import { useState } from 'react'
+import { usingFakeApi } from '../../data/api'
 import { useProfile } from '../../hooks/useProfile'
 import { useSocials } from '../../hooks/useSocials'
 import Button from '../ui/Button'
 import SocialLink from '../ui/SocialLink'
 import Container from './Container'
+import ContactDialog from './ContactDialog'
 import illustration from '../../assets/images/footer-illustration.png'
 import nameOutline from '../../assets/images/footer-name.svg'
 
@@ -13,6 +16,7 @@ export default function Footer() {
   const { data: profile } = useProfile()
   const { data: socials = [] } = useSocials()
   const footerSocials = socials.filter((s) => FOOTER_SOCIALS.includes(s.id))
+  const [contactOpen, setContactOpen] = useState(false)
 
   return (
     <Container as="footer" className="mt-5 px-4 md:px-0">
@@ -40,7 +44,12 @@ export default function Footer() {
               </p>
             )}
             <div className="pt-3 md:pt-5">
-              <Button href={profile?.email ? `mailto:${profile.email}` : undefined}>Let&apos;s Talk</Button>
+              {usingFakeApi && profile?.email ? (
+                <Button href={`mailto:${profile.email}`}>Let&apos;s Talk</Button>
+              ) : (
+                <Button onClick={() => setContactOpen(true)}>Let&apos;s Talk</Button>
+              )}
+              <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
             </div>
           </div>
         </div>
