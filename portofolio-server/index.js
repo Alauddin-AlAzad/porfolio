@@ -334,6 +334,10 @@ async function run() {
       funSidePrompt: text(200).optional(),
       funSideCta: text(80).optional(),
       funSideDisclaimer: text(200).optional(),
+      music: z
+        .array(z.object({ title: text(80).min(1), url: z.string().trim().max(1000).regex(/^(https?:\/\/|\/)/, 'Use a full link or a /music/... path') }))
+        .max(20)
+        .optional(),
       footer: z
         .looseObject({
           copyright: text(200).optional(),

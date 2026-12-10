@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PrefetchLink from './PrefetchLink'
+import MusicMenu from './MusicMenu'
 import { cn } from '../../lib/cn'
 import { useTheme } from '../../hooks/useTheme'
 import { useSound } from '../../hooks/useSound'
@@ -66,10 +67,12 @@ export default function Header({ className }) {
           >
             {theme === 'dark' ? <MoonIcon className="size-4" /> : <SunIcon className="size-4" />}
           </button>
+          <MusicMenu buttonClassName={iconButton} />
           <button
             type="button"
             onClick={toggleSound}
-            aria-label="Toggle sound"
+            aria-label={soundEnabled ? 'Turn music off' : 'Turn music on'}
+            aria-pressed={soundEnabled}
             className={cn(iconButton, 'p-1.5')}
           >
             {soundEnabled ? <SoundOnIcon className="size-5" /> : <SoundOffIcon className="size-5" />}
