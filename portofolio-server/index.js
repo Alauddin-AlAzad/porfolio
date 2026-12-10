@@ -3,10 +3,14 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 import 'dotenv/config';
 import { readFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import cookieParser from 'cookie-parser';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { MongoClient, ServerApiVersion } from 'mongodb';
 
@@ -22,13 +26,22 @@ const allowedOrigins = (process.env.CLIENT_URLS || '')
 app.disable('x-powered-by');
 app.set('query parser', 'simple');
 app.use(helmet());
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
+
+// Writes must come from an allowed site, so another site can't use the admin cookie.
+app.use((req, res, next) => {
+  if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next();
+  const origin = req.get('origin');
+  if (origin && !allowedOrigins.includes(origin))
+    return res.status(403).send({ success: false, message: 'Origin not allowed' });
+  next();
+});
 
 const { DB_USER, DB_PASS, DB_HOST } = process.env;
 const uri =
-  process.env.MONGODB_URI ||
-  `mongodb+srv://${encodeURIComponent(DB_USER)}:${encodeURIComponent(DB_PASS)}@${DB_HOST}/`;
+  process.env.MONGODB_URI || `mongodb+srv://${encodeURIComponent(DB_USER)}:${encodeURIComponent(DB_PASS)}@${DB_HOST}/`;
 
 const client = new MongoClient(uri, {
   serverApi: {
@@ -42,6 +55,12 @@ const ok = (res, data, message = 'OK') => res.send({ success: true, message, dat
 const notFound = (res, message) => res.status(404).send({ success: false, message, data: null });
 const fail = (res, error) => res.status(500).send({ success: false, message: error.message });
 const hidden = { projection: { _id: 0 } };
+const invalid = (res, error) =>
+  res.status(400).send({
+    success: false,
+    message: 'Please check the form',
+    errors: z.flattenError(error).fieldErrors,
+  });
 
 async function run() {
   await client.connect();
@@ -59,6 +78,7 @@ async function run() {
   const streamsCollection = db.collection('streams');
   const contributionsCollection = db.collection('contributions');
   const messagesCollection = db.collection('messages');
+  const adminsCollection = db.collection('admins');
 
   await Promise.all([
     projectsCollection.createIndex({ slug: 1 }, { unique: true }),
@@ -71,9 +91,11 @@ async function run() {
     return;
   }
 
-  // Lists are small and change only from the admin, so browsers and CDNs may cache them briefly.
+  await ensureAdmin(adminsCollection);
+
+  // Browsers revalidate every GET (cheap 304s via ETag), so admin edits show up at once.
   app.use((req, res, next) => {
-    if (req.method === 'GET') res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    if (req.method === 'GET') res.set('Cache-Control', 'no-cache');
     next();
   });
 
@@ -203,16 +225,368 @@ async function run() {
     email: z.string().trim().email().max(200),
     message: z.string().trim().min(1).max(5000),
   });
-  const contactLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false });
+  const contactLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
 
   app.post('/contact', contactLimit, async (req, res) => {
     try {
       const parsed = contactSchema.safeParse(req.body);
-      if (!parsed.success) {
-        return res.status(400).send({ success: false, message: 'Please check the form', errors: z.flattenError(parsed.error).fieldErrors });
-      }
-      await messagesCollection.insertOne({ ...parsed.data, createdAt: new Date() });
+      if (!parsed.success) return invalid(res, parsed.error);
+      await messagesCollection.insertOne({
+        id: randomUUID(),
+        ...parsed.data,
+        read: false,
+        createdAt: new Date().toISOString(),
+      });
       ok(res, null, 'Message sent');
+    } catch (error) {
+      fail(res, error);
+    }
+  });
+
+  // admin auth
+  const cookieName = 'pf_admin';
+  const production = process.env.NODE_ENV === 'production';
+  const cookieOptions = {
+    httpOnly: true,
+    secure: production,
+    sameSite: production ? 'none' : 'lax',
+    path: '/admin',
+    maxAge: 12 * 60 * 60 * 1000,
+  };
+  const loginSchema = z.object({
+    email: z.string().trim().toLowerCase().email(),
+    password: z.string().min(1).max(200),
+  });
+  const loginLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+  let dummyHash = null;
+
+  const requireAdmin = async (req, res, next) => {
+    try {
+      if (!process.env.JWT_SECRET) return res.status(503).send({ success: false, message: 'Set JWT_SECRET in .env' });
+      const payload = jwt.verify(req.cookies?.[cookieName] ?? '', process.env.JWT_SECRET, {
+        audience: 'portfolio-admin',
+      });
+      const admin = await adminsCollection.findOne({ email: payload.sub });
+      if (!admin) throw new Error('No admin');
+      req.admin = { email: admin.email, name: admin.name };
+      next();
+    } catch {
+      res.status(401).send({ success: false, message: 'Please sign in' });
+    }
+  };
+
+  app.post('/admin/login', loginLimit, async (req, res) => {
+    try {
+      if (!process.env.JWT_SECRET) return res.status(503).send({ success: false, message: 'Set JWT_SECRET in .env' });
+      const parsed = loginSchema.safeParse(req.body);
+      if (!parsed.success) return invalid(res, parsed.error);
+      const admin = await adminsCollection.findOne({
+        email: parsed.data.email,
+      });
+      dummyHash ??= await bcrypt.hash('not-a-password', 10);
+      const matches = await bcrypt.compare(parsed.data.password, admin?.passwordHash ?? dummyHash);
+      if (!admin || !matches) return res.status(401).send({ success: false, message: 'Wrong email or password' });
+      const token = jwt.sign({ sub: admin.email }, process.env.JWT_SECRET, {
+        audience: 'portfolio-admin',
+        expiresIn: '12h',
+      });
+      res.cookie(cookieName, token, cookieOptions);
+      ok(res, { email: admin.email, name: admin.name }, 'Signed in');
+    } catch (error) {
+      fail(res, error);
+    }
+  });
+
+  app.post('/admin/logout', (req, res) => {
+    res.clearCookie(cookieName, { ...cookieOptions, maxAge: undefined });
+    ok(res, null, 'Signed out');
+  });
+
+  app.get('/admin/me', requireAdmin, (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    ok(res, req.admin);
+  });
+
+  // admin: profile, skills, streams, socials
+  const text = (max = 300) => z.string().trim().max(max);
+  const link = z.string().trim().max(1000).nullable().optional();
+  const singles = {
+    profile: z.looseObject({
+      name: text(100).min(1),
+      firstName: text(60).optional(),
+      handle: text(60).optional(),
+      headline: z.array(text(80)).max(10),
+      availableForHire: z.boolean(),
+      email: z.string().trim().email().nullable().optional().or(z.literal('')),
+      resumeUrl: link,
+      careerVideoUrl: link,
+      avatar: link,
+      funSidePrompt: text(200).optional(),
+      funSideCta: text(80).optional(),
+      funSideDisclaimer: text(200).optional(),
+      footer: z
+        .looseObject({
+          copyright: text(200).optional(),
+          tagline: text(200).optional(),
+        })
+        .optional(),
+    }),
+    skills: z.object({
+      web: z
+        .array(
+          z.object({
+            name: text(60).min(1),
+            value: z.number().min(0).max(100),
+          }),
+        )
+        .max(30),
+      ml: z
+        .array(
+          z.object({
+            name: text(60).min(1),
+            value: z.number().min(0).max(100),
+          }),
+        )
+        .max(30),
+    }),
+    streams: z.object({
+      channelUrl: link,
+      videos: z
+        .array(
+          z.looseObject({
+            id: z.number().int(),
+            title: text(200).min(1),
+            label: text(100).nullable().optional(),
+            duration: text(20).optional(),
+            track: z.enum(['V1', 'V2', 'V3']),
+            thumbnail: link,
+            url: link,
+          }),
+        )
+        .max(20),
+    }),
+  };
+  const singleCollections = {
+    profile: profileCollection,
+    skills: skillsCollection,
+    streams: streamsCollection,
+  };
+
+  for (const name of Object.keys(singles)) {
+    app.put(`/admin/${name}`, requireAdmin, async (req, res) => {
+      try {
+        const parsed = singles[name].safeParse(req.body);
+        if (!parsed.success) return invalid(res, parsed.error);
+        await singleCollections[name].replaceOne({ _id: name }, { _id: name, ...parsed.data }, { upsert: true });
+        ok(res, parsed.data, 'Saved');
+      } catch (error) {
+        fail(res, error);
+      }
+    });
+  }
+
+  const socialsSchema = z
+    .array(
+      z.object({
+        id: z
+          .string()
+          .trim()
+          .regex(/^[a-z0-9-]+$/),
+        label: text(40).min(1),
+        url: link,
+      }),
+    )
+    .max(12);
+  app.put('/admin/socials', requireAdmin, async (req, res) => {
+    try {
+      const parsed = socialsSchema.safeParse(req.body);
+      if (!parsed.success) return invalid(res, parsed.error);
+      await socialsCollection.deleteMany({});
+      if (parsed.data.length) {
+        await socialsCollection.insertMany(parsed.data.map((social, index) => ({ ...social, order: index + 1 })));
+      }
+      ok(res, parsed.data, 'Saved');
+    } catch (error) {
+      fail(res, error);
+    }
+  });
+
+  // admin: career, projects, blogs, certifications
+  const slug = z
+    .string()
+    .trim()
+    .min(1)
+    .max(80)
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and dashes');
+  const date = z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD');
+  const lists = {
+    career: {
+      collection: careerCollection,
+      schema: z.looseObject({
+        type: z.enum(['education', 'work']),
+        organization: text(120).min(1),
+        role: text(160).optional(),
+        start: text(30).optional(),
+        end: text(30).optional(),
+        location: text(120).optional(),
+        logo: link,
+        links: z.object({ website: link, twitter: link, linkedin: link }).partial().optional(),
+      }),
+    },
+    projects: {
+      collection: projectsCollection,
+      schema: z.looseObject({
+        slug,
+        title: text(120).min(1),
+        description: text(500).optional(),
+        status: z.enum(['live', 'archived']),
+        tags: z.array(text(40)).max(20),
+        image: link,
+        links: z.object({ live: link, source: link }).partial().optional(),
+        featured: z.boolean().optional(),
+        featuredOrder: z.number().int().min(1).max(20).nullable().optional(),
+        framePosition: text(30).nullable().optional(),
+        comingSoon: z.boolean().optional(),
+      }),
+    },
+    blogs: {
+      collection: blogsCollection,
+      schema: z.looseObject({
+        slug,
+        title: text(160).min(1),
+        subtitle: text(300).optional(),
+        date,
+        tags: z.array(text(40)).max(20),
+        url: link,
+        body: z.string().max(60000).optional(),
+      }),
+    },
+    certifications: {
+      collection: certificationsCollection,
+      schema: z.looseObject({
+        title: text(200).min(1),
+        issuer: text(120).min(1),
+        date,
+        logo: link,
+        url: link,
+      }),
+    },
+  };
+  const duplicate = (res, error) =>
+    error?.code === 11000
+      ? res.status(409).send({ success: false, message: 'That slug is already used' })
+      : fail(res, error);
+
+  for (const [list, { collection, schema }] of Object.entries(lists)) {
+    app.post(`/admin/${list}`, requireAdmin, async (req, res) => {
+      try {
+        const parsed = schema.safeParse(req.body);
+        if (!parsed.success) return invalid(res, parsed.error);
+        const [last] = await collection.find({}, hidden).sort({ id: -1 }).limit(1).toArray();
+        const id = (last?.id ?? 0) + 1;
+        const doc = { ...parsed.data, id };
+        if (list === 'projects') doc.number = `no. ${String(id).padStart(3, '0')}`;
+        await collection.insertOne(doc);
+        ok(res, doc, 'Created');
+      } catch (error) {
+        duplicate(res, error);
+      }
+    });
+
+    app.put(`/admin/${list}/:id`, requireAdmin, async (req, res) => {
+      try {
+        const id = Number(req.params.id);
+        const parsed = schema.safeParse(req.body);
+        if (!parsed.success) return invalid(res, parsed.error);
+        const existing = await collection.findOne({ id }, hidden);
+        if (!existing) return notFound(res, 'Not found');
+        const doc = { ...parsed.data, id };
+        if (list === 'projects') doc.number = existing.number;
+        await collection.replaceOne({ id }, doc);
+        ok(res, doc, 'Saved');
+      } catch (error) {
+        duplicate(res, error);
+      }
+    });
+
+    app.delete(`/admin/${list}/:id`, requireAdmin, async (req, res) => {
+      try {
+        const { deletedCount } = await collection.deleteOne({
+          id: Number(req.params.id),
+        });
+        if (!deletedCount) return notFound(res, 'Not found');
+        ok(res, null, 'Deleted');
+      } catch (error) {
+        fail(res, error);
+      }
+    });
+  }
+
+  // admin: messages
+  app.get('/admin/messages', requireAdmin, async (req, res) => {
+    try {
+      res.set('Cache-Control', 'no-store');
+      ok(res, await messagesCollection.find({}, hidden).sort({ createdAt: -1 }).toArray());
+    } catch (error) {
+      fail(res, error);
+    }
+  });
+
+  app.delete('/admin/messages/:id', requireAdmin, async (req, res) => {
+    try {
+      const { deletedCount } = await messagesCollection.deleteOne({
+        id: String(req.params.id),
+      });
+      if (!deletedCount) return notFound(res, 'Not found');
+      ok(res, null, 'Deleted');
+    } catch (error) {
+      fail(res, error);
+    }
+  });
+
+  // admin: image uploads go from the browser straight to Cloudinary with a signature from here
+  const uploadSchema = z.object({
+    folder: z.enum(['profile', 'career', 'projects', 'certifications', 'streams']),
+  });
+  app.post('/admin/uploads/signature', requireAdmin, (req, res) => {
+    try {
+      const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } = process.env;
+      if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
+        return res.status(503).send({
+          success: false,
+          message: 'Image upload is off: set the CLOUDINARY_* keys in .env',
+        });
+      }
+      const parsed = uploadSchema.safeParse(req.body);
+      if (!parsed.success) return invalid(res, parsed.error);
+      const folder = `${process.env.CLOUDINARY_FOLDER || 'portfolio'}/${parsed.data.folder}`;
+      const timestamp = Math.floor(Date.now() / 1000);
+      const allowedFormats = 'jpg,jpeg,png,webp,svg,gif';
+      const toSign = `allowed_formats=${allowedFormats}&folder=${folder}&timestamp=${timestamp}`;
+      const signature = createHash('sha1')
+        .update(toSign + CLOUDINARY_API_SECRET)
+        .digest('hex');
+      ok(res, {
+        uploadUrl: `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        apiKey: CLOUDINARY_API_KEY,
+        timestamp,
+        signature,
+        folder,
+        allowed_formats: allowedFormats,
+      });
     } catch (error) {
       fail(res, error);
     }
@@ -223,6 +597,20 @@ async function run() {
   app.listen(port, () => {
     console.log(`Portfolio server listening on port ${port}`);
   });
+}
+
+async function ensureAdmin(adminsCollection) {
+  await adminsCollection.createIndex({ email: 1 }, { unique: true });
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) return;
+  if (await adminsCollection.findOne({ email })) return;
+  await adminsCollection.insertOne({
+    email,
+    name: process.env.ADMIN_NAME || 'Admin',
+    passwordHash: await bcrypt.hash(password, 12),
+  });
+  console.log(`Admin account created for ${email}`);
 }
 
 async function fetchGithubContributions(username, token) {
@@ -238,7 +626,10 @@ async function fetchGithubContributions(username, token) {
   }`;
   const response = await fetch('https://api.github.com/graphql', {
     method: 'POST',
-    headers: { Authorization: `bearer ${token}`, 'Content-Type': 'application/json' },
+    headers: {
+      Authorization: `bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
     body: JSON.stringify({ query, variables: { login: username } }),
   });
   if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
@@ -249,7 +640,10 @@ async function fetchGithubContributions(username, token) {
     source: 'github',
     total: calendar.totalContributions,
     weeks: calendar.weeks.map((week) =>
-      week.contributionDays.map((day) => ({ date: day.date, count: day.contributionCount })),
+      week.contributionDays.map((day) => ({
+        date: day.date,
+        count: day.contributionCount,
+      })),
     ),
   };
 }
@@ -266,7 +660,10 @@ async function seed(db) {
     contributions: { _id: 'contributions', ...data.contributions },
   };
   const lists = {
-    socials: data.socials.map((social, index) => ({ ...social, order: index + 1 })),
+    socials: data.socials.map((social, index) => ({
+      ...social,
+      order: index + 1,
+    })),
     career: data.career,
     projects: data.projects,
     blogs: data.blogs,

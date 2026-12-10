@@ -10,6 +10,21 @@ const Blogs = lazy(loadBlogs)
 const Projects = lazy(loadProjects)
 const FunSide = lazy(loadFunSide)
 
+// Admin pages load only when someone opens /admin.
+const AdminLayout = lazy(() => import('../components/admin/AdminLayout.jsx'))
+const AdminLogin = lazy(() => import('../pages/admin/Login.jsx'))
+const admin = {
+  profile: lazy(() => import('../pages/admin/ProfileAdmin.jsx')),
+  socials: lazy(() => import('../pages/admin/SocialsAdmin.jsx')),
+  skills: lazy(() => import('../pages/admin/SkillsAdmin.jsx')),
+  career: lazy(() => import('../pages/admin/CareerAdmin.jsx')),
+  projects: lazy(() => import('../pages/admin/ProjectsAdmin.jsx')),
+  blogs: lazy(() => import('../pages/admin/BlogsAdmin.jsx')),
+  certifications: lazy(() => import('../pages/admin/CertificationsAdmin.jsx')),
+  streams: lazy(() => import('../pages/admin/StreamsAdmin.jsx')),
+  messages: lazy(() => import('../pages/admin/MessagesAdmin.jsx')),
+}
+
 export default function AppRoutes() {
   return (
     <>
@@ -23,6 +38,12 @@ export default function AppRoutes() {
         </Route>
         {/* The projects index has its own "Field Journal" nav and footer, so it sits outside Layout. */}
         <Route path="projects" element={<Suspense fallback={null}><Projects /></Suspense>} />
+        <Route path="admin/login" element={<Suspense fallback={null}><AdminLogin /></Suspense>} />
+        <Route path="admin" element={<Suspense fallback={null}><AdminLayout /></Suspense>}>
+          {Object.entries(admin).map(([name, Page]) => (
+            <Route key={name} index={name === 'profile'} path={name === 'profile' ? undefined : name} element={<Suspense fallback={null}><Page /></Suspense>} />
+          ))}
+        </Route>
       </Routes>
     </>
   )
