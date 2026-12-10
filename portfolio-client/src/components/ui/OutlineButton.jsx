@@ -16,7 +16,7 @@ export default function OutlineButton({ children, href, className, type = 'butto
   )
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <a href={href} className={classes} {...(/^https?:/.test(href) ? { target: '_blank', rel: 'noreferrer' } : {})} {...props}>
         {children}
       </a>
     )

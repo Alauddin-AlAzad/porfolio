@@ -175,6 +175,7 @@ function CareerVideoBack({ videoUrl, onFlipBack }) {
 export default function Career() {
   const { data: career = [] } = useCareer()
   const { data: profile } = useProfile()
+  const resumeUrl = /^(https?:\/\/|\/)/.test(profile?.resumeUrl ?? '') ? profile.resumeUrl : null
   const [selectedId, setSelectedId] = useState(null)
   const [flipped, setFlipped] = useState(false)
   const [plotSize, setPlotSize] = useState({ width: PLOT.width, height: 572 })
@@ -218,16 +219,18 @@ export default function Career() {
             </span>
           </button>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="font-body text-body text-text-subtle dark:text-text-secondary/70">Need a copy?</span>
-          <OutlineButton
-            href={profile?.resumeUrl || undefined}
-            className="h-9 w-24 gap-2 rounded-md border-border-strong bg-bg-muted px-2 font-body text-body font-normal text-text-strong shadow-none hover:bg-bg-muted/80 dark:border-border-strong dark:bg-bg-page dark:text-text-subtle dark:hover:bg-bg-muted"
-          >
-            <FileDownloadIcon className="size-3" />
-            Resume
-          </OutlineButton>
-        </div>
+        {resumeUrl && (
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="font-body text-body text-text-subtle dark:text-text-secondary/70">Need a copy?</span>
+            <OutlineButton
+              href={resumeUrl}
+              className="h-9 w-24 gap-2 rounded-md border-border-strong bg-bg-muted px-2 font-body text-body font-normal text-text-strong shadow-none hover:bg-bg-muted/80 dark:border-border-strong dark:bg-bg-page dark:text-text-subtle dark:hover:bg-bg-muted"
+            >
+              <FileDownloadIcon className="size-3" />
+              Resume
+            </OutlineButton>
+          </div>
+        )}
       </header>
 
       <LazyMotion features={loadMotionFeatures}>

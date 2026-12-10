@@ -40,12 +40,12 @@
   --color-text-danger: #cd0000;
   --color-text-link: #646cff;
 
-  /* GitHub contributions (Light: monochrome slate; Dark: purple) */
-  --color-contrib-0: #f4f4f5;
-  --color-contrib-1: #d4d4d8;
-  --color-contrib-2: #a1a1aa;
-  --color-contrib-3: #71717a;
-  --color-contrib-4: #52525b;
+  /* GitHub contributions: GitHub's own green scale (light and dark) */
+  --color-contrib-0: #eff2f5;
+  --color-contrib-1: #aceebb;
+  --color-contrib-2: #4ac26b;
+  --color-contrib-3: #2da44e;
+  --color-contrib-4: #116329;
 
   /* Border */
   --color-border-default: #e4e4e7;
@@ -161,11 +161,11 @@
   --color-text-on-inverse: #ffffff;
   --color-text-danger: #ff9e1f;
   --color-text-link: #818cf8;
-  --color-contrib-0: #1a1625;
-  --color-contrib-1: #351d5e;
-  --color-contrib-2: #4c1d95;
-  --color-contrib-3: #7c3aed;
-  --color-contrib-4: #a78bfa;
+  --color-contrib-0: #151b23;
+  --color-contrib-1: #033a16;
+  --color-contrib-2: #196c2e;
+  --color-contrib-3: #2ea043;
+  --color-contrib-4: #56d364;
   --color-water-hi: #bae6fd;
   --color-water-lo: #6d8cff;
   --color-stream-ruler: #423251;
@@ -226,11 +226,11 @@
   --color-text-on-inverse: #ffffff;
   --color-text-danger: #cd0000;
   --color-text-link: #646cff;
-  --color-contrib-0: #f4f4f5;
-  --color-contrib-1: #d4d4d8;
-  --color-contrib-2: #a1a1aa;
-  --color-contrib-3: #71717a;
-  --color-contrib-4: #52525b;
+  --color-contrib-0: #eff2f5;
+  --color-contrib-1: #aceebb;
+  --color-contrib-2: #4ac26b;
+  --color-contrib-3: #2da44e;
+  --color-contrib-4: #116329;
   --color-frame-bg: #f4f4f5;
   --color-outline-btn-bg: #cdcdcd4a;
   --color-outline-btn-border: #94a3b899;

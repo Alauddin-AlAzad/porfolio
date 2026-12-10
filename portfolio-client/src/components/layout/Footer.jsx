@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usingFakeApi } from '../../data/api'
 import { useProfile } from '../../hooks/useProfile'
 import { useSocials } from '../../hooks/useSocials'
@@ -17,6 +17,18 @@ export default function Footer() {
   const { data: socials = [] } = useSocials()
   const footerSocials = socials.filter((s) => FOOTER_SOCIALS.includes(s.id))
   const [contactOpen, setContactOpen] = useState(false)
+
+  // Other buttons ("Email Me", "Available for Hire") link to #contact to open the form.
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash !== '#contact') return
+      setContactOpen(true)
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [])
 
   return (
     <Container as="footer" className="mt-5 px-4 md:px-0">
@@ -62,19 +74,20 @@ export default function Footer() {
             <svg
               role="img"
               aria-label={footerName}
-              viewBox="0 0 700 115"
+              viewBox="-2 -2 704 119"
               className="aspect-[700/115] w-[200px] text-border-default sm:w-[300px] md:w-[700px] dark:text-footer-name-dark"
             >
               <text
-                x="350"
-                y="58"
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill="currentColor"
+                x="0"
+                y="113"
+                textLength="700"
+                lengthAdjust="spacingAndGlyphs"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
                 className="font-heading"
                 fontWeight="800"
-                fontSize={Math.min(128, Math.floor(1040 / footerName.length))}
-                letterSpacing="-2"
+                fontSize="156"
               >
                 {footerName}
               </text>

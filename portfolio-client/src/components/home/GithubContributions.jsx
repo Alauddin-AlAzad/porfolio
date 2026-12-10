@@ -5,9 +5,8 @@ import { useSocials } from '../../hooks/useSocials'
 import { cn } from '../../lib/cn'
 import SectionHeader from '../ui/SectionHeader'
 
-const CELL = 15
+// Cell size lives in CSS (--cell) so it can shrink when the year list sits beside the grid.
 const GAP = 3
-const STEP = CELL + GAP
 
 const LEVEL_CLASS = [
   'bg-contrib-0',
@@ -25,6 +24,12 @@ function getLevel(count) {
   if (count <= 6) return 2
   if (count <= 9) return 3
   return 4
+}
+
+// GitHub sends plain dates (YYYY-MM-DD); read them as local days so they don't shift across time zones.
+function parseDay(value) {
+  const [y, m, d] = value.split('-').map(Number)
+  return new Date(y, m - 1, d)
 }
 
 function formatDate(date) {
@@ -46,8 +51,8 @@ function buildCalendar(weeks) {
       const count = typeof entry === 'number' ? entry : (entry?.count ?? 0)
       const fallbackDate = new Date(start)
       fallbackDate.setDate(start.getDate() + weekIndex * 7 + dayIndex)
-      const date = entry?.date ? new Date(entry.date) : fallbackDate
-      return { count, level: getLevel(count), date }
+      const date = entry?.date ? parseDay(entry.date) : fallbackDate
+      return { count, level: typeof entry?.level === 'number' ? entry.level : getLevel(count), date }
     }),
   )
 
@@ -86,8 +91,36 @@ function Tooltip({ active, boxWidth }) {
   )
 }
 
+function YearList({ years, year, onSelect, className }) {
+  const items = [{ value: null, label: 'Last year' }, ...years.map((y) => ({ value: y, label: String(y) }))]
+  return (
+    <div role="group" aria-label="Contribution year" className={cn('flex shrink-0 gap-1 overflow-x-auto lg:flex-col lg:overflow-visible', className)}>
+      {items.map((item) => {
+        const selected = item.value === year
+        return (
+          <button
+            key={item.label}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onSelect(item.value)}
+            className={cn(
+              'shrink-0 rounded-md px-3 py-1.5 text-left font-body text-label transition-colors duration-150',
+              selected
+                ? 'bg-bg-muted font-medium text-text-strong dark:bg-banner-radial-dark/60 dark:text-text-on-inverse'
+                : 'text-text-muted hover:bg-bg-muted/60 hover:text-text-strong dark:text-text-subtle dark:hover:bg-banner-radial-dark/50',
+            )}
+          >
+            {item.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 export default function GithubContributions() {
-  const { data: contributions } = useContributions()
+  const [year, setYear] = useState(null)
+  const { data: contributions, isFetching } = useContributions(year)
   const { data: profile } = useProfile()
   const { data: socials = [] } = useSocials()
   const [active, setActive] = useState(null)
@@ -98,13 +131,13 @@ export default function GithubContributions() {
   const { columns, monthLabels } = buildCalendar(weeks)
   const computedTotal = columns.flat().reduce((sum, day) => sum + day.count, 0)
   const total = contributions?.total ?? computedTotal
-  const gridWidth = Math.max(0, columns.length * STEP - GAP)
+  const years = contributions?.years ?? []
 
   // Start scrolled to the latest week on narrow viewports.
   useEffect(() => {
     const el = scrollRef.current
     if (el) el.scrollLeft = el.scrollWidth
-  }, [columns.length])
+  }, [columns.length, year])
 
   if (columns.length === 0) return null
 
@@ -129,20 +162,26 @@ export default function GithubContributions() {
     <section className="w-full border-x border-transparent px-3 pt-8 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
       <SectionHeader eyebrow="Contributions" title="Github" className="pt-0" />
 
-      <div ref={boxRef} className="relative mt-5">
-        <div className="flex items-start" onMouseLeave={() => setActive(null)}>
+      <div
+        ref={boxRef}
+        className={cn(
+          'relative mt-5 [--cell:15px] [--step:calc(var(--cell)+3px)]',
+          years.length > 1 && 'lg:[--cell:13.5px]',
+        )}
+      >
+        <div className={cn('flex items-start gap-4 transition-opacity duration-150', isFetching && 'opacity-60')} onMouseLeave={() => setActive(null)}>
           <div
             ref={scrollRef}
             onScroll={() => setActive(null)}
             className="min-w-0 flex-1 overflow-x-auto pb-1"
           >
-            <div style={{ width: gridWidth }}>
+            <div style={{ width: `calc(var(--step) * ${columns.length} - ${GAP}px)` }}>
               <div className="relative h-5">
                 {monthLabels.map(({ weekIndex, label }) => (
                   <span
                     key={`${label}-${weekIndex}`}
                     className="absolute top-0 font-body text-label text-text-eyebrow dark:text-text-subtle"
-                    style={{ left: weekIndex * STEP }}
+                    style={{ left: `calc(var(--step) * ${weekIndex})` }}
                   >
                     {label}
                   </span>
@@ -161,7 +200,7 @@ export default function GithubContributions() {
                         onMouseEnter={(e) => showTooltip(e, day)}
                         onClick={(e) => showTooltip(e, day)}
                         className={cn(
-                          'size-[15px] shrink-0 rounded-none transition-transform duration-150 hover:scale-110',
+                          'size-(--cell) shrink-0 rounded-none transition-transform duration-150 hover:scale-110',
                           LEVEL_CLASS[day.level],
                         )}
                       />
@@ -171,13 +210,16 @@ export default function GithubContributions() {
               </div>
             </div>
           </div>
+          {years.length > 1 && <YearList years={years} year={year} onSelect={setYear} className="hidden lg:flex" />}
         </div>
+
+        {years.length > 1 && <YearList years={years} year={year} onSelect={setYear} className="mt-3 lg:hidden" />}
 
         <Tooltip active={active} boxWidth={active?.boxWidth} />
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <p className="font-body text-body text-text-body">
-            {total} contributions in the last year on{' '}
+            {total} contributions {year ? `in ${year}` : 'in the last year'} on{' '}
             <a
               href={githubHref}
               target="_blank"
