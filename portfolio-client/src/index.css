@@ -121,6 +121,12 @@
   --color-text-button-fixed: #09090b;
   --background-image-hero-banner: repeating-radial-gradient(circle at 0 0, transparent 0, var(--color-banner-radial-light) 5px), repeating-linear-gradient(var(--color-banner-radial-light), transparent);
   --background-image-hero-lines: linear-gradient(to right, var(--color-border-default), transparent, var(--color-border-default));
+  /* Fun side (/interesting): always dark, from Figma frame "Fun Side / Enter". */
+  --color-fun-bg: #020111;
+  --color-fun-text: #ffffff;
+  --color-fun-disclaimer: #fcd34d;
+  --color-fun-grid-line: #ffffff12;
+
   /* Field Journal (/projects page), Light. Taken from projects.prasoon-mahawar.dev. */
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --color-fj-bg: #dfe6ec;
@@ -416,8 +422,8 @@
 
 .bg-fun-grid {
   background-image:
-    linear-gradient(to right, var(--color-border-faint) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border-faint) 1px, transparent 1px);
+    linear-gradient(to right, var(--color-fun-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-fun-grid-line) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 

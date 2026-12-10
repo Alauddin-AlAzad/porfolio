@@ -35,11 +35,11 @@ export default function AppRoutes() {
           <Route index element={<Home />} />
           <Route path="blogs" element={<Suspense fallback={null}><Blogs /></Suspense>} />
           <Route path="blogs/:slug" element={<Suspense fallback={null}><BlogPost /></Suspense>} />
-          <Route path="interesting" element={<Suspense fallback={null}><FunSide /></Suspense>} />
           <Route path="*" element={<NotFound />} />
         </Route>
-        {/* The projects index has its own "Field Journal" nav and footer, so it sits outside Layout. */}
+        {/* Projects (Field Journal) and the fun side have their own full-page look, so they sit outside Layout. */}
         <Route path="projects" element={<Suspense fallback={null}><Projects /></Suspense>} />
+        <Route path="interesting" element={<Suspense fallback={null}><FunSide /></Suspense>} />
         <Route path="admin/login" element={<Suspense fallback={null}><AdminLogin /></Suspense>} />
         <Route path="admin" element={<Suspense fallback={null}><AdminLayout /></Suspense>}>
           {Object.entries(admin).map(([name, Page]) => (
