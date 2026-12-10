@@ -24,6 +24,7 @@ const realApi = {
   getCertifications: () => body(apiClient.get('/certifications')),
   getStreams: () => body(apiClient.get('/streams')),
   getContributions: () => body(apiClient.get('/github/contributions')),
+  sendContact: (message) => body(apiClient.post('/contact', message)),
 }
 
 export const api = usingFakeApi ? fakeApi : realApi

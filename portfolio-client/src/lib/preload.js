@@ -4,6 +4,7 @@ import { api } from '../data/api'
 export const loadBlogs = () => import('../pages/Blogs.jsx')
 export const loadProjects = () => import('../pages/Projects.jsx')
 export const loadFunSide = () => import('../pages/FunSide.jsx')
+export const loadBlogPost = () => import('../pages/BlogPost.jsx')
 
 const routes = {
   '/blogs': { load: loadBlogs, query: { queryKey: ['blogs'], queryFn: api.getBlogs } },
