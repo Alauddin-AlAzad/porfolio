@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { useProfile } from '../hooks/useProfile'
 import { useSocials } from '../hooks/useSocials'
 import Career from '../components/home/Career'
@@ -10,6 +10,7 @@ import Certifications from '../components/home/Certifications'
 import Container from '../components/layout/Container'
 import PrefetchLink from '../components/layout/PrefetchLink'
 import Button from '../components/ui/Button'
+import { cn } from '../lib/cn'
 import SocialLink from '../components/ui/SocialLink'
 import avatar from '../assets/images/avatar.svg'
 
@@ -70,6 +71,36 @@ const AURA_CIRCLES = [
   { className: 'fsw__bubble fsw__hov', cx: 238, cy: 96, r: 5, bx: '17px', by: '-3px', dur: '2.4s' },
   { className: 'fsw__bubble fsw__hov', cx: 238, cy: 112, r: 5, bx: '16px', by: '4px', dur: '2.7s' },
 ]
+
+/** Shown instead of the fun side button while it is switched off in the admin panel. */
+function FunSideSoon({ label, message }) {
+  const [shaking, setShaking] = useState(false)
+  const [open, setOpen] = useState(false)
+  return (
+    <span className="relative my-2 inline-flex flex-col items-start sm:mr-2">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => {
+          setShaking(true)
+          setOpen((v) => !v)
+        }}
+        onAnimationEnd={(e) => e.animationName === 'sign-shake' && setShaking(false)}
+        className={cn('fsb-soon focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fun-disclaimer', shaking && 'is-shaking')}
+      >
+        <span>
+          <span aria-hidden="true">⚠</span>
+          {label || 'Under construction'}
+        </span>
+      </button>
+      {open && message && (
+        <span role="status" className="absolute top-full left-0 mt-2 w-max max-w-64 rounded-md bg-bg-inverse px-2.5 py-1.5 font-body text-label text-text-on-inverse shadow-md">
+          {message}
+        </span>
+      )}
+    </span>
+  )
+}
 
 function FunSideAura() {
   const id = useId()
@@ -175,12 +206,16 @@ export default function Home() {
               <p className="font-heading text-hero-title leading-7 font-thin tracking-wider text-text-subtle dark:text-text-secondary/70">
                 {profile.funSidePrompt}
               </p>
-              <span className="fsb-wrap my-2 sm:mr-2">
-                <FunSideAura />
-                <PrefetchLink to="/interesting" className="fsb">
-                  <span>{profile.funSideCta}</span>
-                </PrefetchLink>
-              </span>
+              {profile.funSideEnabled === false ? (
+                <FunSideSoon label={profile.funSideSoonCta} message={profile.funSideSoon} />
+              ) : (
+                <span className="fsb-wrap my-2 sm:mr-2">
+                  <FunSideAura />
+                  <PrefetchLink to="/interesting" className="fsb">
+                    <span>{profile.funSideCta}</span>
+                  </PrefetchLink>
+                </span>
+              )}
             </div>
           )}
 

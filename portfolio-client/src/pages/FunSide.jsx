@@ -40,6 +40,27 @@ export default function FunSide() {
     </div>
   )
 
+  if (profile?.funSideEnabled === false) {
+    return (
+      <section className="bg-fun-grid relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-fun-bg px-4 py-16 text-center">
+        <div className="fun-tape absolute inset-x-[-10%] top-[18%] h-9 -rotate-6 opacity-90" aria-hidden="true" />
+        <div className="fun-tape absolute inset-x-[-10%] bottom-[18%] h-9 rotate-3 opacity-90" aria-hidden="true" />
+        <div className="relative z-10 flex max-w-xl flex-col items-center gap-4">
+          <span className="font-heading text-[2.25rem] font-medium tracking-wide text-fun-text sm:text-5xl">
+            {profile.funSideSoonCta || 'Under construction'}
+          </span>
+          {profile.funSideSoon && <p className="font-body text-body-lg text-fun-disclaimer sm:text-section">{profile.funSideSoon}</p>}
+          <Link
+            to="/"
+            className="mt-2 inline-flex h-10 items-center justify-center rounded-md border border-fun-text/30 px-5 font-heading text-body font-medium text-fun-text transition-colors duration-150 hover:bg-fun-text/10"
+          >
+            Back to the portfolio
+          </Link>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className="bg-fun-grid relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-fun-bg px-4 py-16 text-center">
       <div
