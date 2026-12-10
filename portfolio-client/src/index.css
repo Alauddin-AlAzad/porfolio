@@ -477,3 +477,45 @@
 @media (prefers-reduced-motion: reduce) {
   .fj-badge { animation: none; }
 }
+
+/* Fun side 3D scene colours, read at runtime by components/fun/sceneUtils.js. */
+:root {
+  --fun3d-sky-top: #3b2a6b;
+  --fun3d-sky-mid: #d9677a;
+  --fun3d-sky-bottom: #f6a26b;
+  --fun3d-ground: #d98a4e;
+  --fun3d-grass: #6fae4a;
+  --fun3d-grass-dark: #4c8a35;
+  --fun3d-path: #c9bfb4;
+  --fun3d-water: #3d7fd1;
+  --fun3d-water-edge: #a7c7e7;
+  --fun3d-leaf: #3f9a4b;
+  --fun3d-leaf-dark: #2c7a3c;
+  --fun3d-trunk: #6b4429;
+  --fun3d-wood: #8a4a2c;
+  --fun3d-metal: #2b2b33;
+  --fun3d-lamp: #ffe29a;
+  --fun3d-screen: #160f3a;
+  --fun3d-neon: #ff4fd8;
+  --fun3d-neon-alt: #9cff6b;
+  --fun3d-paper: #f4efe6;
+  --fun3d-ink: #1f1a17;
+  --fun3d-lily: #2f8f45;
+  --fun3d-lotus: #f29ac0;
+  --fun3d-balloon-1: #2b4fa8;
+  --fun3d-balloon-2: #1d1d24;
+  --fun3d-balloon-3: #e5484d;
+  --fun3d-balloon-4: #f2b134;
+  --fun3d-balloon-5: #2fa37a;
+  --fun3d-basket: #9a6a3a;
+  --fun3d-sign: #7a2f2a;
+  --fun3d-sign-text: #f7e9d7;
+  --fun3d-name: #f1efe9;
+  --fun3d-name-shadow: #4a4458;
+}
+
+@layer components {
+  .fun-chip {
+    @apply rounded-md border border-fun-text/25 px-2.5 py-1 font-body text-label text-fun-text transition-colors duration-150 hover:bg-fun-text/10 focus-visible:outline-2 focus-visible:outline-fun-text;
+  }
+}
