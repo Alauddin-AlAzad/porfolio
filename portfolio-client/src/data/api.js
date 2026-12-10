@@ -4,18 +4,26 @@ import { fakeApi } from './fakeApi'
 // With VITE_API_URL set, data comes from portfolio-server; otherwise from fakeData.json.
 export const usingFakeApi = !API_URL
 
+// The server answers { success, message, data }; callers only need data, and a 404 means "not found".
+const body = (request) => request.then((res) => res.data)
+const orNull = (request) =>
+  body(request).catch((error) => {
+    if (error.response?.status === 404) return null
+    throw error
+  })
+
 const realApi = {
-  getProfile: () => apiClient.get('/profile'),
-  getSocials: () => apiClient.get('/socials'),
-  getCareer: () => apiClient.get('/career'),
-  getSkills: () => apiClient.get('/skills'),
-  getProjects: () => apiClient.get('/projects'),
-  getProjectBySlug: (slug) => apiClient.get(`/projects/${encodeURIComponent(slug)}`),
-  getBlogs: () => apiClient.get('/blogs'),
-  getBlogBySlug: (slug) => apiClient.get(`/blogs/${encodeURIComponent(slug)}`),
-  getCertifications: () => apiClient.get('/certifications'),
-  getStreams: () => apiClient.get('/streams'),
-  getContributions: () => apiClient.get('/github/contributions'),
+  getProfile: () => body(apiClient.get('/profile')),
+  getSocials: () => body(apiClient.get('/socials')),
+  getCareer: () => body(apiClient.get('/career')),
+  getSkills: () => body(apiClient.get('/skills')),
+  getProjects: () => body(apiClient.get('/projects')),
+  getProjectBySlug: (slug) => orNull(apiClient.get(`/projects/${encodeURIComponent(slug)}`)),
+  getBlogs: () => body(apiClient.get('/blogs')),
+  getBlogBySlug: (slug) => orNull(apiClient.get(`/blogs/${encodeURIComponent(slug)}`)),
+  getCertifications: () => body(apiClient.get('/certifications')),
+  getStreams: () => body(apiClient.get('/streams')),
+  getContributions: () => body(apiClient.get('/github/contributions')),
 }
 
 export const api = usingFakeApi ? fakeApi : realApi

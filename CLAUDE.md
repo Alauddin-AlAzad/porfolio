@@ -14,7 +14,7 @@ MERN project.
 - **Text styles:** use the `text-*` sizes in `index.css`, named after the Figma text styles: `text-display` (36/40), `text-section` (24/32), `text-card` (18/28), `text-body-lg` (16/24), `text-body` (14/20), `text-label` (12/16), `text-tag` (11/17), `text-caption` (11).
 - **Language:** code, strings and comments in English. Keep comments minimal.
 - **Responsive:** mobile first. Check every page at 400px and 1440px. Content column is `max-w-5xl` (1024px) centred, like the Figma frames.
-- **Data:** `src/data/api.js` calls the server through `src/lib/apiClient.js` when `VITE_API_URL` is set; without it the same functions come from `src/data/fakeApi.js`, which reads `src/data/fakeData.json`. Components read data only through the react-query hooks in `src/hooks/` (`useProfile`, `useCareer`, `useProjects`, `useBlogs`, `useCertifications`, `useStreams`, `useGithubContributions`). No hardcoded content inside components.
+- **Data:** `src/data/api.js` calls the server through `src/lib/apiClient.js` when `VITE_API_URL` is set (it unwraps `{ success, message, data }` and turns a 404 into `null`); without it the same functions come from `src/data/fakeApi.js`, which reads `src/data/fakeData.json`. Components read data only through the react-query hooks in `src/hooks/` (`useProfile`, `useCareer`, `useProjects`, `useBlogs`, `useCertifications`, `useStreams`, `useGithubContributions`). No hardcoded content inside components.
 - **Scope:** do not change files that are not part of the current task.
 
 ## Structure (`portfolio-client/src`)
@@ -24,18 +24,20 @@ MERN project.
 - `components/home/`: one file per section, in page order: `Hero`, `Career` (mountain SVG with clickable peak labels; the selected peak shows a card with logo, org, role, dates, place and an orange line from the peak to the card; the flip side plays the "Hear me talk about it" video), `Skills` (two radar charts drawn in plain SVG: Web Development, ML / AI), `FeaturedProjects` (carousel with framed preview), `GithubContributions` (week grid with Less→More legend), `Streams` (featured video + timeline tracks V1–V3, A1), `Certifications` (`CertificationRow` list + "+ N More").
 - `pages/`: one file per route, lazy-loaded in `App.jsx` (Home is eager): `/`, `/blogs`, `/blogs/:slug`, `/projects`, `/interesting` (the "fun side" Enter screen; the 3D scene is out of scope for now).
 - `hooks/`: react-query hooks over `data/api.js`, plus `useTheme`.
+- `lib/preload.js`: route chunks and their first query; `PrefetchLink` loads both on hover/focus. `lib/loadMotion.js` loads the framer-motion features on demand (`<LazyMotion features={loadMotionFeatures}>`). Vendor libraries are split into their own chunks in `vite.config.js`.
+- **Speed:** keep UI animations short (about 150–350 ms); new pages open at the top (`ScrollToTop`).
 - `data/fakeData.json`: `profile`, `socials`, `career[]` (`org`, `role`, `start`, `end`, `place`, `logo`, `peak`), `skills` (`web[]`, `ml[]` with `name`, `value` 0–100), `projects[]`, `blogs[]`, `certifications[]`, `streams[]`, `contributions` (weeks × days counts).
 - `assets/`: images exported from Figma (avatar, footer illustration, logos, mountain SVG).
 
 ## Backend rules (`portofolio-server`)
 
 - **One file:** all server code lives in `index.js`: the `dns.setServers` line, Express setup, the `MongoClient` with `ServerApiVersion.v1`, and `run().catch(console.dir)`.
-- **Connection:** already set up in `index.js` and working. The URI is built from `DB_USER`, `DB_PASS` and `DB_HOST` in `.env` with `encodeURIComponent`. Do not change it.
+- **Connection:** already set up in `index.js` and working. The URI is built from `DB_USER`, `DB_PASS` and `DB_HOST` in `.env` with `encodeURIComponent`; `MONGODB_URI`, if set, overrides it (for a local database). Do not change it.
 - **Driver:** the native `mongodb` driver only (no Mongoose). Database: `portfolioDB`.
 - **Inside `run()`:** define the collections and every route after `client.connect()`.
-- **Collections:** `profile` (one document), `career`, `projects`, `blogs`, `certifications`, `streams`, `messages`. Unique indexes on `projects.slug` and `blogs.slug`.
-- **Public routes:** `GET /profile`, `/career`, `/projects`, `/projects/:slug`, `/blogs` (`?tag=`), `/blogs/:slug`, `/certifications`, `/streams`, `/github/contributions` (fetches GitHub GraphQL with `GITHUB_TOKEN` on the server and caches it for 6 h), `POST /contact` (zod-validated, rate-limited, saved to `messages`).
+- **Collections:** one-document collections `profile`, `skills`, `streams`, `contributions` (each with a fixed `_id` of the same name); lists `socials` (sorted by `order`), `career`, `projects` (sorted by `id`), `blogs`, `certifications` (newest first); `messages`. Responses hide `_id`. Unique indexes on `projects.slug` and `blogs.slug`.
+- **Public routes:** `GET /profile`, `/socials`, `/skills`, `/career`, `/projects`, `/projects/:slug`, `/blogs` (`?tag=`), `/blogs/:slug`, `/certifications`, `/streams`, `/github/contributions` (live from GitHub GraphQL when `GITHUB_TOKEN` and `GITHUB_USERNAME` are set, else the seeded `contributions` document; cached for 6 h), `POST /contact` (zod-validated, rate-limited, saved to `messages`). A missing slug answers 404. GET responses carry a short `Cache-Control`.
 - **Security:** helmet, CORS allow-list (`CLIENT_URLS`), rate limits on `POST /contact`, zod validation on every input, 100kb JSON limit. `GITHUB_TOKEN` never leaves the server.
 - **Responses:** `{ success, message, data }`. Wrap every route in `try/catch` and respond with `res.status(500).send({ success: false, message: error.message })`.
-- **Seeding:** `npm run seed` refills `portfolioDB` from `portfolio-client/src/data/fakeData.json`. Env keys are listed in `.env.example`.
+- **Seeding:** `npm run seed` (`node index.js --seed`) fills empty collections in `portfolioDB` from `portfolio-client/src/data/fakeData.json`; add `-- --force` to replace existing data. Env keys are listed in `.env.example`.
 - **Comments:** one short comment line above each group of routes. No other comments.

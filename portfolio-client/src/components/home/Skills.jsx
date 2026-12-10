@@ -1,4 +1,5 @@
-import { LazyMotion, domAnimation, m } from 'framer-motion'
+import { LazyMotion, m } from 'framer-motion'
+import { loadMotionFeatures } from '../../lib/loadMotion'
 import { useSkills } from '../../hooks/useSkills'
 import Container from '../layout/Container'
 import SectionHeader from '../ui/SectionHeader'
@@ -63,7 +64,7 @@ function SkillRadar({ skills, type }) {
           initial={{ scale: 0.78, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="will-change-transform fill-text-muted/25 stroke-text-muted dark:fill-text-accent/30 dark:stroke-text-subtle"
         />
         {skills.map((skill, index) => {
@@ -88,7 +89,7 @@ export default function Skills() {
   return (
     <Container as="section" className="w-full border-x border-transparent px-3 pt-10 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
       <SectionHeader eyebrow="Core" title="Skills" className="pt-0" />
-      <LazyMotion features={domAnimation}>
+      <LazyMotion features={loadMotionFeatures}>
         <div className="mt-4 grid grid-cols-1 items-center gap-8 pt-8 pb-4 lg:grid-cols-[1fr_1px_1fr] lg:gap-6">
           <div className="min-w-0">
             <h3 className="mb-3 text-center font-heading text-body-lg font-bold text-text-muted sm:text-card dark:text-text-on-inverse">Web Development</h3>

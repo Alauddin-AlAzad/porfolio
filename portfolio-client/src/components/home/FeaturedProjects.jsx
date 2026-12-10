@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, LazyMotion, domAnimation, m } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { AnimatePresence, LazyMotion, m } from 'framer-motion'
+import { loadMotionFeatures } from '../../lib/loadMotion'
 import { useProjects } from '../../hooks/useProjects'
+import PrefetchLink from '../layout/PrefetchLink'
 import { cn } from '../../lib/cn'
 import OutlineButton from '../ui/OutlineButton'
 import SectionHeader from '../ui/SectionHeader'
@@ -285,8 +286,8 @@ export default function FeaturedProjects() {
 
     window.cancelAnimationFrame(animRef.current)
     const forward = delta >= 0
-    const startDuration = forward ? 320 : 230
-    const endDuration = forward ? 230 : 320
+    const startDuration = forward ? 200 : 150
+    const endDuration = forward ? 150 : 200
     const t0 = performance.now()
 
     const tick = (now) => {
@@ -358,9 +359,9 @@ export default function FeaturedProjects() {
         title="Projects"
         className="px-3 pt-0"
         action={
-          <Link to="/projects">
+          <PrefetchLink to="/projects">
             <OutlineButton>Show All Projects</OutlineButton>
-          </Link>
+          </PrefetchLink>
         }
       />
 
@@ -511,7 +512,7 @@ export default function FeaturedProjects() {
         )}
 
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-border-default bg-bg-inverse shadow-lg md:aspect-video dark:border-text-subtle/70">
-          <LazyMotion features={domAnimation}>
+          <LazyMotion features={loadMotionFeatures}>
             <AnimatePresence mode="wait">
               <m.div
                 key={activeProject.id}
