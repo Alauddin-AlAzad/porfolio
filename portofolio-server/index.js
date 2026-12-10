@@ -211,8 +211,11 @@ async function run() {
           return null;
         });
       }
-      if (!data) data = await contributionsCollection.findOne({ _id: 'contributions' }, hidden);
       if (data) contributionsCache = { at: Date.now(), data };
+      else {
+        const seeded = await contributionsCollection.findOne({ _id: 'contributions' }, hidden);
+        data = seeded && { ...seeded, source: 'seed' };
+      }
       ok(res, data);
     } catch (error) {
       fail(res, error);
@@ -601,6 +604,11 @@ async function run() {
 
   app.listen(port, () => {
     console.log(`Portfolio server listening on port ${port}`);
+    console.log(
+      process.env.GITHUB_TOKEN && process.env.GITHUB_USERNAME
+        ? `GitHub contributions: live for ${process.env.GITHUB_USERNAME}`
+        : 'GitHub contributions: GITHUB_TOKEN or GITHUB_USERNAME missing in .env, serving the seeded sample',
+    );
   });
 }
 
