@@ -23,7 +23,8 @@ const realApi = {
   getBlogBySlug: (slug) => orNull(apiClient.get(`/blogs/${encodeURIComponent(slug)}`)),
   getCertifications: () => body(apiClient.get('/certifications')),
   getStreams: () => body(apiClient.get('/streams')),
-  getContributions: () => body(apiClient.get('/github/contributions')),
+  getContributions: (year) =>
+    body(apiClient.get('/github/contributions', { params: year ? { year } : undefined })),
   sendContact: (message) => body(apiClient.post('/contact', message)),
 }
 

@@ -18,6 +18,8 @@ const LEVEL_CLASS = [
 ]
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const DAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
+const THIS_YEAR = new Date().getFullYear()
 
 function getLevel(count) {
   if (!count || count <= 0) return 0
@@ -41,26 +43,30 @@ function buildCalendar(weeks) {
   const start = new Date(endOfWeek)
   start.setDate(endOfWeek.getDate() - (weeks.length * 7 - 1))
 
-  const columns = weeks.map((days, weekIndex) =>
-    days.map((entry, dayIndex) => {
+  const columns = weeks.map((days, weekIndex) => {
+    const slots = Array(7).fill(null)
+    days.forEach((entry, dayIndex) => {
       const count = typeof entry === 'number' ? entry : (entry?.count ?? 0)
       const fallbackDate = new Date(start)
       fallbackDate.setDate(start.getDate() + weekIndex * 7 + dayIndex)
       const date = entry?.date ? new Date(`${entry.date}T00:00:00`) : fallbackDate
-      return { count, level: getLevel(count), date }
-    }),
-  )
+      const level = Number.isInteger(entry?.level) ? entry.level : getLevel(count)
+      slots[entry?.date ? date.getDay() : dayIndex] = { count, level, date }
+    })
+    return slots
+  })
 
   const monthLabels = []
   columns.forEach((column, weekIndex) => {
-    const firstOfMonth = column.find((day) => day.date.getDate() === 1)
+    const firstOfMonth = column.find((day) => day && day.date.getDate() === 1)
     if (firstOfMonth && weekIndex < columns.length - 1) {
       monthLabels.push({ weekIndex, label: MONTHS[firstOfMonth.date.getMonth()] })
     }
   })
 
   if (columns.length > 0 && (!monthLabels[0] || monthLabels[0].weekIndex >= 2)) {
-    monthLabels.unshift({ weekIndex: 0, label: MONTHS[columns[0][0].date.getMonth()] })
+    const firstDay = columns[0].find(Boolean)
+    if (firstDay) monthLabels.unshift({ weekIndex: 0, label: MONTHS[firstDay.date.getMonth()] })
   }
 
   return { columns, monthLabels }
@@ -86,8 +92,27 @@ function Tooltip({ active, boxWidth }) {
   )
 }
 
+function YearButton({ year, active, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        'shrink-0 rounded-md px-3 py-1.5 text-left font-body text-label transition-colors',
+        active
+          ? 'bg-[#0969da] text-white dark:bg-[#1f6feb]'
+          : 'text-text-secondary hover:bg-bg-inverse/5 hover:text-text-primary dark:hover:bg-white/5',
+      )}
+    >
+      {year}
+    </button>
+  )
+}
+
 export default function GithubContributions() {
-  const { data: contributions } = useContributions()
+  const [year, setYear] = useState(null)
+  const { data: contributions, isFetching } = useContributions(year)
   const { data: profile } = useProfile()
   const { data: socials = [] } = useSocials()
   const [active, setActive] = useState(null)
@@ -96,15 +121,20 @@ export default function GithubContributions() {
 
   const weeks = contributions?.weeks ?? []
   const { columns, monthLabels } = buildCalendar(weeks)
-  const computedTotal = columns.flat().reduce((sum, day) => sum + day.count, 0)
+  const computedTotal = columns.flat().reduce((sum, day) => sum + (day?.count ?? 0), 0)
   const total = contributions?.total ?? computedTotal
   const gridWidth = Math.max(0, columns.length * STEP - GAP)
+  const years = [...(contributions?.years ?? [])].sort((a, b) => b - a)
+  // The answer says which year it covers; a year GitHub couldn't return comes back as the last 12 months.
+  const shownYear = Array.isArray(contributions?.years) && Number.isInteger(contributions?.year) ? contributions.year : null
+  const selectedYear = shownYear ?? THIS_YEAR
+  const period = shownYear ? `in ${shownYear}` : 'in the last year'
 
   // Start scrolled to the latest week on narrow viewports.
   useEffect(() => {
     const el = scrollRef.current
     if (el) el.scrollLeft = el.scrollWidth
-  }, [columns.length])
+  }, [columns.length, year])
 
   if (columns.length === 0) return null
 
@@ -129,12 +159,34 @@ export default function GithubContributions() {
     <section className="w-full border-x border-transparent px-3 pt-8 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
       <SectionHeader eyebrow="Contributions" title="Github" className="pt-0" />
 
+      {years.length > 1 && (
+        <nav aria-label="Contribution year" className="mt-4 flex gap-1 overflow-x-auto sm:hidden">
+          {years.map((y) => (
+            <YearButton key={y} year={y} active={y === selectedYear} onClick={() => setYear(y === THIS_YEAR ? null : y)} />
+          ))}
+        </nav>
+      )}
+
       <div ref={boxRef} className="relative mt-5">
-        <div className="flex items-start" onMouseLeave={() => setActive(null)}>
+        <div className="flex items-start gap-2" onMouseLeave={() => setActive(null)}>
+          <div className="w-7 shrink-0 select-none" aria-hidden="true">
+            <div className="h-5" />
+            <div className="mt-1 flex flex-col gap-[3px]">
+              {DAY_LABELS.map((label, index) => (
+                <span
+                  key={index}
+                  className="flex h-[15px] items-center justify-end font-body text-label leading-none text-text-secondary"
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div
             ref={scrollRef}
             onScroll={() => setActive(null)}
-            className="min-w-0 flex-1 overflow-x-auto pb-1"
+            className={cn('min-w-0 flex-1 overflow-x-auto pb-1 transition-opacity', isFetching && 'opacity-60')}
           >
             <div style={{ width: gridWidth }}>
               <div className="relative h-5">
@@ -152,32 +204,44 @@ export default function GithubContributions() {
               <div className="mt-1 flex gap-[3px]">
                 {columns.map((column, weekIndex) => (
                   <div key={weekIndex} className="flex flex-col gap-[3px]">
-                    {column.map((day, dayIndex) => (
-                      <button
-                        key={dayIndex}
-                        type="button"
-                        tabIndex={-1}
-                        aria-label={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${formatDate(day.date)}`}
-                        onMouseEnter={(e) => showTooltip(e, day)}
-                        onClick={(e) => showTooltip(e, day)}
-                        className={cn(
-                          'size-[15px] shrink-0 rounded-none transition-transform duration-150 hover:scale-110',
-                          LEVEL_CLASS[day.level],
-                        )}
-                      />
-                    ))}
+                    {column.map((day, dayIndex) =>
+                      day ? (
+                        <button
+                          key={dayIndex}
+                          type="button"
+                          tabIndex={-1}
+                          aria-label={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${formatDate(day.date)}`}
+                          onMouseEnter={(e) => showTooltip(e, day)}
+                          onClick={(e) => showTooltip(e, day)}
+                          className={cn(
+                            'size-[15px] shrink-0 rounded-[3px] outline outline-1 -outline-offset-1 outline-black/5 transition-transform duration-150 hover:scale-110 dark:outline-white/5',
+                            LEVEL_CLASS[day.level],
+                          )}
+                        />
+                      ) : (
+                        <span key={dayIndex} className="size-[15px] shrink-0" aria-hidden="true" />
+                      ),
+                    )}
                   </div>
                 ))}
               </div>
             </div>
           </div>
+
+          {years.length > 1 && (
+            <nav aria-label="Contribution year" className="hidden shrink-0 flex-col gap-1 pl-2 sm:flex">
+              {years.map((y) => (
+                <YearButton key={y} year={y} active={y === selectedYear} onClick={() => setYear(y === THIS_YEAR ? null : y)} />
+              ))}
+            </nav>
+          )}
         </div>
 
         <Tooltip active={active} boxWidth={active?.boxWidth} />
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <p className="font-body text-body text-text-body">
-            {total} contributions in the last year on{' '}
+            {total} contributions {period} on{' '}
             <a
               href={githubHref}
               target="_blank"
@@ -192,7 +256,11 @@ export default function GithubContributions() {
           <div className="flex items-center gap-[3px]">
             <span className="mr-1.5 font-body text-label text-text-secondary">Less</span>
             {LEVEL_CLASS.map((shade) => (
-              <span key={shade} className={cn('size-[15px] rounded-none', shade)} aria-hidden="true" />
+              <span
+                key={shade}
+                className={cn('size-[15px] rounded-[3px] outline outline-1 -outline-offset-1 outline-black/5 dark:outline-white/5', shade)}
+                aria-hidden="true"
+              />
             ))}
             <span className="ml-1.5 font-body text-label text-text-secondary">More</span>
           </div>

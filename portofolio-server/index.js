@@ -222,23 +222,32 @@ async function run() {
     }
   });
 
-  // github contributions: live from GitHub when GITHUB_TOKEN and GITHUB_USERNAME are set, else the seeded copy
-  let contributionsCache = { at: 0, data: null };
+  // github contributions: live from GitHub when GITHUB_TOKEN and GITHUB_USERNAME are set, else the seeded copy.
+  // ?year=YYYY returns that calendar year; without it, the last 12 months (like GitHub's profile).
+  const contributionsCache = new Map();
   app.get('/github/contributions', async (req, res) => {
     try {
+      const thisYear = new Date().getUTCFullYear();
+      const rawYear = typeof req.query.year === 'string' ? req.query.year : '';
+      const year = /^\d{4}$/.test(rawYear) ? Number(rawYear) : null;
+      if (rawYear && (!year || year < 2008 || year > thisYear)) {
+        return res.status(400).send({ success: false, message: 'Invalid year', data: null });
+      }
+      const key = year ? String(year) : 'last';
       const sixHours = 6 * 60 * 60 * 1000;
-      if (contributionsCache.data && Date.now() - contributionsCache.at < sixHours) {
-        return ok(res, contributionsCache.data);
+      const cached = contributionsCache.get(key);
+      if (cached && Date.now() - cached.at < sixHours) {
+        return ok(res, cached.data);
       }
       let data = null;
       if (process.env.GITHUB_TOKEN && process.env.GITHUB_USERNAME) {
-        data = await fetchGithubContributions(process.env.GITHUB_USERNAME, process.env.GITHUB_TOKEN).catch((error) => {
+        data = await fetchGithubContributions(process.env.GITHUB_USERNAME, process.env.GITHUB_TOKEN, year).catch((error) => {
           console.error('GitHub contributions:', error.message);
           return null;
         });
       }
-      if (!data) data = await contributionsCollection.findOne({ _id: 'contributions' }, hidden);
-      if (data) contributionsCache = { at: Date.now(), data };
+      if (!data && !year) data = await contributionsCollection.findOne({ _id: 'contributions' }, hidden);
+      if (data) contributionsCache.set(key, { at: Date.now(), data });
       ok(res, data);
     } catch (error) {
       fail(res, error);
@@ -658,36 +667,48 @@ async function ensureAdmin(adminsCollection) {
   console.log(`Admin account created for ${email}`);
 }
 
-async function fetchGithubContributions(username, token) {
-  const query = `query($login: String!) {
+const GITHUB_LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+
+async function fetchGithubContributions(username, token, year = null) {
+  const query = `query($login: String!, $from: DateTime, $to: DateTime) {
     user(login: $login) {
-      contributionsCollection {
+      contributionsCollection(from: $from, to: $to) {
+        contributionYears
         contributionCalendar {
           totalContributions
-          weeks { contributionDays { date contributionCount } }
+          weeks { contributionDays { date contributionCount contributionLevel } }
         }
       }
     }
   }`;
+  const variables = { login: username };
+  if (year) {
+    variables.from = `${year}-01-01T00:00:00Z`;
+    variables.to = `${year}-12-31T23:59:59Z`;
+  }
   const response = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
       Authorization: `bearer ${token}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ query, variables: { login: username } }),
+    body: JSON.stringify({ query, variables }),
   });
   if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
   const body = await response.json();
-  const calendar = body.data?.user?.contributionsCollection?.contributionCalendar;
+  const collection = body.data?.user?.contributionsCollection;
+  const calendar = collection?.contributionCalendar;
   if (!calendar) throw new Error(body.errors?.[0]?.message || 'No contribution calendar');
   return {
     source: 'github',
+    year,
+    years: collection.contributionYears ?? [],
     total: calendar.totalContributions,
     weeks: calendar.weeks.map((week) =>
       week.contributionDays.map((day) => ({
         date: day.date,
         count: day.contributionCount,
+        level: GITHUB_LEVELS[day.contributionLevel] ?? undefined,
       })),
     ),
   };
