@@ -40,6 +40,11 @@ import { BOARD_TABS, drawBoardScreen } from './billboardScreen'
 
 const HOME = { target: new Vector3(0, 2, -2), radius: 27, polar: 1.08, azimuth: 0 }
 const LIMITS = { azimuth: 0.7, polarMin: 0.8, polarMax: 1.25, radiusMin: 18, radiusMax: 38 }
+// Flying to and from the billboard: a smooth glide that eases out, about 1.8 s like the reference
+const FLIGHT_SECONDS = 1.8
+const easeOutCubic = (x) => 1 - (1 - x) ** 3
+// Up close the billboard frame fills about this share of the view, with the ground and lamps around it
+const FOCUS_SHARE = 0.56
 
 function readTokens() {
   const css = getComputedStyle(document.documentElement)
@@ -380,7 +385,9 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
   exitSign.position.set(-5.85, main.userData.screen.center.y + 1.2, 0)
   exitSign.traverse((o) => (o.userData.boardAction = 'exit'))
   main.add(exitSign)
-  main.userData.screen = { ...main.userData.screen, center: main.userData.screen.center.clone().setX(-0.35), width: 12.2 }
+  // Framed like the reference: the board in the middle of the view, EXIT sign and lamps in sight.
+  // On narrow screens the frame and EXIT sign still fit side to side.
+  main.userData.screen = { ...main.userData.screen, center: main.userData.screen.center.clone().setX(-0.3), share: FOCUS_SHARE, minWidth: 13.2 }
   main.position.set(0, 0, -10)
   scene.add(main)
   register(main, 'billboard', frameTop + 1.6, { screen: main.userData.screen })
@@ -567,6 +574,7 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
   const camPos = new Vector3()
   const camTarget = HOME.target.clone()
   let focus = null
+  let flight = null
 
   function homePose() {
     const narrow = Math.max(1, 1.25 / camera.aspect)
@@ -588,7 +596,10 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     const normal = new Vector3(0, 0, 1).transformDirection(group.matrixWorld)
     const vfov = MathUtils.degToRad(camera.fov)
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect)
-    const dist = Math.max(screen.height / 2 / Math.tan(vfov / 2), screen.width / 2 / Math.tan(hfov / 2)) * 1.08
+    const share = screen.share ?? 0.93
+    const viewH = screen.height / share
+    const viewW = Math.max(screen.width / share, screen.minWidth ?? 0)
+    const dist = Math.max(viewH / 2 / Math.tan(vfov / 2), viewW / 2 / Math.tan(hfov / 2))
     return { pos: center.clone().addScaledVector(normal, dist), target: center }
   }
 
@@ -702,12 +713,22 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     const dt = Math.min((now - last) / 1000, 0.1)
     last = now
     const time = now / 1000
-    const motion = reducedMotion ? 0 : 1
+    // Reduced-motion settings soften the idle movement but keep it, so the park doesn't look frozen
+    const motion = reducedMotion ? 0.5 : 1
 
     const pose = (focus && focusPose(focus)) || homePose()
-    const ease = reducedMotion ? 1 : 1 - Math.exp(-dt * 3.5)
-    camPos.lerp(pose.pos, ease)
-    camTarget.lerp(pose.target, ease)
+    if (flight) {
+      const progress = Math.min((now - flight.start) / (FLIGHT_SECONDS * 1000), 1)
+      const k = easeOutCubic(progress)
+      camPos.lerpVectors(flight.fromPos, pose.pos, k)
+      camTarget.lerpVectors(flight.fromTarget, pose.target, k)
+      if (progress >= 1) flight = null
+    } else {
+      // Dragging and zooming at home follow the pointer with a short smoothing
+      const ease = 1 - Math.exp(-dt * 6)
+      camPos.lerp(pose.pos, ease)
+      camTarget.lerp(pose.target, ease)
+    }
     camera.position.copy(camPos)
     camera.lookAt(camTarget)
 
@@ -749,7 +770,9 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
   return {
     setNight,
     setFocus(action) {
-      focus = action && focusTargets[action] ? action : null
+      const next = action && focusTargets[action] ? action : null
+      if (next !== focus) flight = { start: performance.now(), fromPos: camPos.clone(), fromTarget: camTarget.clone() }
+      focus = next
       const open = focus === 'billboard'
       if (open !== boardState.open) {
         Object.assign(boardState, { open, tab: BOARD_TABS[0], hover: null })
