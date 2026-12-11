@@ -159,7 +159,15 @@
   --color-scene-kiosk: #1f2433;
   --color-scene-kiosk-ink: #4a1d1d;
   --color-scene-paper: #f5efe6;
-  --color-scene-flag: #1f6f5c;
+  --color-scene-flag-green: #006a4e;
+  --color-scene-flag-red: #f42a41;
+  --color-scene-pole: #c9ced6;
+  --color-scene-stand-wall: #a8916c;
+  --color-scene-stand-counter: #3e5c86;
+  --color-scene-stand-sign: #d9d4cf;
+  --color-scene-stand-light: #f4f1e8;
+  --color-scene-stand-fridge: #23262f;
+  --color-scene-stand-glass: #9fd3e6;
   --color-scene-balloon-1: #1e3a8a;
   --color-scene-balloon-2: #27272a;
   --color-scene-balloon-3: #b91c1c;

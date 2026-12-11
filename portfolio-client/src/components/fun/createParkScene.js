@@ -34,6 +34,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { BOARD_TABS, drawBoardScreen } from './billboardScreen'
+import { drawBangladeshFlag, drawCertificateCard, drawExitSign, drawPoster, drawRoofSign, drawStandHint, drawWallDocument } from './resumeStandArt'
 
 // A low-poly park built only from three.js primitives and canvas textures (no external models).
 // Colours come from the --color-scene-* tokens in index.css.
@@ -45,6 +46,10 @@ const FLIGHT_SECONDS = 1.8
 const easeOutCubic = (x) => 1 - (1 - x) ** 3
 // Up close the billboard frame fills about this share of the view, with the ground and lamps around it
 const FOCUS_SHARE = 0.56
+// The résumé stand flight in the reference is slower, about 3 s, starting and ending slowly
+const STAND_FLIGHT_SECONDS = 3
+const easeInOutCubic = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2)
+const FLAG = { poleHeight: 10.8, length: 3.4 }
 
 function readTokens() {
   const css = getComputedStyle(document.documentElement)
@@ -392,34 +397,117 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
   scene.add(main)
   register(main, 'billboard', frameTop + 1.6, { screen: main.userData.screen })
 
-  // Resume stand kiosk
+  // Résumé stand: a booth with a roof sign, a key hint, shelves of certificate cards,
+  // framed documents on the back wall, a drinks fridge, a lit poster beside it and an EXIT sign
+  const stand = content.stand
   const kiosk = new Group()
   const kioskBody = mat(t('kiosk'))
-  kiosk.add(mesh(new BoxGeometry(5, 0.3, 3), kioskBody, { y: 0.15 }))
-  kiosk.add(mesh(new BoxGeometry(5, 1.2, 0.3), kioskBody, { y: 0.9, z: 1.3 }))
-  ;[[-2.35, -1.35], [2.35, -1.35], [-2.35, 1.35], [2.35, 1.35]].forEach(([x, z]) => kiosk.add(mesh(new BoxGeometry(0.3, 3.4, 0.3), kioskBody, { x, y: 1.7, z })))
-  kiosk.add(mesh(new BoxGeometry(5, 2.9, 0.2), mat(t('paper')), { y: 1.75, z: -1.35 }))
-  kiosk.add(mesh(new BoxGeometry(5.8, 0.25, 3.8), kioskBody, { y: 3.5 }))
-  const kioskSign = canvasTexture(1024, 160, (ctx, w, h) => {
-    ctx.fillStyle = t('paper')
-    ctx.fillRect(0, 0, w, h)
-    ctx.fillStyle = t('kiosk-ink')
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    fitText(ctx, content.kioskTitle, w * 0.9, 90, 800, 'Manrope, sans-serif')
-    ctx.fillText(content.kioskTitle, w / 2, h / 2)
-  })
-  kiosk.add(mesh(new PlaneGeometry(5.4, 0.85), new MeshStandardMaterial({ map: kioskSign }), { y: 4.1, z: 1.31, shadow: false }))
-  kiosk.add(mesh(new BoxGeometry(5.6, 1, 0.1), kioskBody, { y: 4.1, z: 1.24 }))
-  const docColors = [t('paper'), t('neon-green'), t('sky-middle')]
-  for (let i = 0; i < 6; i += 1) {
-    const doc = mesh(new BoxGeometry(0.6, 0.8, 0.03), mat(docColors[i % 3]), { x: -1.8 + i * 0.72, y: 0.95, z: 1.47, shadow: false })
-    kiosk.add(doc)
+  const shelf = mat(t('stand-counter'))
+  kiosk.add(mesh(new BoxGeometry(7, 0.25, 3.6), kioskBody, { y: 0.125, z: 0.1 }))
+  kiosk.add(mesh(new BoxGeometry(7, 3.9, 0.2), kioskBody, { y: 2.1, z: -1.6 }))
+  ;[-3.4, 3.4].forEach((x) => kiosk.add(mesh(new BoxGeometry(0.25, 3.9, 3.6), kioskBody, { x, y: 2.1, z: 0.1 })))
+  kiosk.add(mesh(new PlaneGeometry(6.5, 3.6), mat(t('stand-wall')), { y: 2.05, z: -1.49, shadow: false }))
+  // Roof with a thick front band carrying the sign, and a smaller band on the left side
+  kiosk.add(mesh(new BoxGeometry(7.8, 0.28, 4.6), kioskBody, { y: 4.25, z: 0.2 }))
+  kiosk.add(mesh(new BoxGeometry(7.8, 0.95, 0.14), kioskBody, { y: 3.85, z: 2.43 }))
+  const roofSign = canvasTexture(2048, 220, (ctx, w, h) => drawRoofSign(ctx, w, h, { t, fonts, title: stand.title }))
+  kiosk.add(mesh(new PlaneGeometry(7.4, 0.78), new MeshStandardMaterial({ map: roofSign, roughness: 0.7 }), { y: 3.85, z: 2.51, shadow: false }))
+  kiosk.add(mesh(new BoxGeometry(0.14, 0.95, 4.6), kioskBody, { x: -3.83, y: 3.85, z: 0.2 }))
+  const sideSign = canvasTexture(1024, 220, (ctx, w, h) => drawRoofSign(ctx, w, h, { t, fonts, title: stand.sideTitle }))
+  kiosk.add(mesh(new PlaneGeometry(3.6, 0.78), new MeshStandardMaterial({ map: sideSign, roughness: 0.7 }), { x: -3.91, y: 3.85, z: 0.4, ry: -Math.PI / 2, shadow: false }))
+  // Light tubes under the roof
+  const tube = mat(t('stand-light'), { emissive: new Color(t('stand-light')), emissiveIntensity: 0.6 })
+  ;[-1.7, 1.7].forEach((x) => kiosk.add(mesh(new BoxGeometry(2.9, 0.08, 0.16), tube, { x, y: 3.28, z: 1.95, shadow: false })))
+  // Key hint hanging under the roof; taps on an entry work like the key
+  const hintCanvas = document.createElement('canvas')
+  hintCanvas.width = 1800
+  hintCanvas.height = 300
+  const hintTexture = new CanvasTexture(hintCanvas)
+  hintTexture.colorSpace = SRGBColorSpace
+  hintTexture.anisotropy = 4
+  const hintState = { hover: null, regions: [] }
+  const redrawHint = () => {
+    hintState.regions = drawStandHint(hintCanvas.getContext('2d'), hintCanvas.width, hintCanvas.height, { t, fonts, hint: stand.hint, keys: stand.keys, hover: hintState.hover })
+    hintTexture.needsUpdate = true
   }
+  redrawHint()
+  const hintMesh = mesh(new PlaneGeometry(4.8, 0.8), new MeshStandardMaterial({ map: hintTexture, transparent: true, roughness: 0.8 }), { x: -0.75, y: 2.85, z: 1.6, shadow: false })
+  kiosk.add(hintMesh)
+  // Counter with two stepped shelves of certificate cards in front
+  kiosk.add(mesh(new BoxGeometry(5.1, 0.12, 1.5), shelf, { x: -0.75, y: 1.9, z: 0.95 }))
+  kiosk.add(mesh(new BoxGeometry(5.1, 1.8, 1.0), kioskBody, { x: -0.75, y: 1.0, z: 0.75 }))
+  const cardAccents = [t('lamp-glow'), t('card'), t('water'), t('kiosk'), t('sign')]
+  const cards = []
+  ;[{ y: 1.25, z: 1.5, count: 5 }, { y: 0.45, z: 1.75, count: 4 }].forEach((row, r) => {
+    kiosk.add(mesh(new BoxGeometry(5.1, 0.08, r === 0 ? 0.55 : 0.8), shelf, { x: -0.75, y: row.y - 0.06, z: row.z - (r === 0 ? 0.1 : 0.25) }))
+    for (let i = 0; i < row.count; i += 1) {
+      const index = cards.length
+      const cert = stand.certificates[index % Math.max(stand.certificates.length, 1)]
+      const texture = canvasTexture(320, 240, (ctx, w, h) =>
+        drawCertificateCard(ctx, w, h, { t, fonts, title: cert?.title ?? '', issuer: cert?.issuer ?? '', accent: cardAccents[index % cardAccents.length] }),
+      )
+      const spacing = 4.6 / row.count
+      const card = mesh(new BoxGeometry(0.72, 0.54, 0.04), [kioskBody, kioskBody, kioskBody, kioskBody, new MeshStandardMaterial({ map: texture, roughness: 0.6 }), kioskBody], {
+        x: -0.75 - 2.3 + spacing * (i + 0.5),
+        y: row.y + 0.27,
+        z: row.z,
+        shadow: false,
+      })
+      card.rotation.x = -0.12
+      card.userData.standAction = 'stand:c'
+      kiosk.add(card)
+      cards.push(card)
+    }
+  })
+  // A stack of printed résumés on the counter
+  const paper = mat(t('paper'))
+  for (let i = 0; i < 6; i += 1) kiosk.add(mesh(new BoxGeometry(0.85, 0.035, 0.6), paper, { x: -2.6 + (i % 2) * 0.03, y: 1.98 + i * 0.04, z: 0.95, ry: (i % 3) * 0.03, shadow: false }))
+  // Framed documents on the back wall, one per education entry
+  stand.education.slice(0, 2).forEach((item, i) => {
+    const texture = canvasTexture(300, 400, (ctx, w, h) => drawWallDocument(ctx, w, h, { t, fonts, title: item.organization, subtitle: item.role }))
+    const frame = mesh(new BoxGeometry(0.75, 1.0, 0.05), [kioskBody, kioskBody, kioskBody, kioskBody, new MeshStandardMaterial({ map: texture, roughness: 0.6 }), kioskBody], { x: -1.6 + i * 1.5, y: 2.85, z: -1.45, shadow: false })
+    frame.userData.standAction = 'stand:e'
+    kiosk.add(frame)
+  })
+  // Drinks fridge on the right, glass front with rows of bottles
+  kiosk.add(mesh(new BoxGeometry(1.4, 3.3, 1.3), mat(t('stand-fridge')), { x: 2.55, y: 1.9, z: 0.55 }))
+  kiosk.add(mesh(new PlaneGeometry(1.15, 3.0), new MeshStandardMaterial({ color: new Color(t('stand-glass')), emissive: new Color(t('stand-glass')), emissiveIntensity: 0.25, transparent: true, opacity: 0.35, roughness: 0.1 }), { x: 2.55, y: 1.95, z: 1.215, shadow: false }))
+  const bottleColors = [t('water-light'), t('neon-green'), t('balloon-1'), t('paper')]
+  const bottleGeometry = new CylinderGeometry(0.07, 0.08, 0.38, 6)
+  for (let r = 0; r < 5; r += 1) {
+    kiosk.add(mesh(new BoxGeometry(1.15, 0.04, 1.0), mat(t('metal')), { x: 2.55, y: 0.65 + r * 0.6, z: 0.6, shadow: false }))
+    const bottle = mat(bottleColors[r % bottleColors.length])
+    for (let i = 0; i < 4; i += 1) kiosk.add(mesh(bottleGeometry, bottle, { x: 2.13 + i * 0.28, y: 0.86 + r * 0.6, z: 0.95, shadow: false }))
+  }
+  // EXIT sign on the left of the opening
+  const exitStand = canvasTexture(160, 520, (ctx, w, h) => drawExitSign(ctx, w, h, { t, fonts, label: stand.exitLabel }))
+  const standExit = mesh(new BoxGeometry(0.5, 1.6, 0.1), [kioskBody, kioskBody, kioskBody, kioskBody, new MeshStandardMaterial({ map: exitStand, emissive: new Color('white'), emissiveMap: exitStand, emissiveIntensity: 0.25 }), kioskBody], {
+    x: -3.0,
+    y: 2.55,
+    z: 1.75,
+    shadow: false,
+  })
+  standExit.userData.standAction = 'exit'
+  kiosk.add(standExit)
+  // Lit poster on a stand beside the booth
+  const poster = new Group()
+  const posterTexture = canvasTexture(400, 640, (ctx, w, h) => drawPoster(ctx, w, h, { t, fonts, ...stand.poster }))
+  poster.add(mesh(new BoxGeometry(1.5, 2.3, 0.3), mat(t('paper')), { y: 1.35 }))
+  const posterMaterial = new MeshStandardMaterial({ map: posterTexture, emissive: new Color('white'), emissiveMap: posterTexture, emissiveIntensity: 0.35, roughness: 0.6 })
+  poster.add(mesh(new PlaneGeometry(1.3, 2.08), posterMaterial, { y: 1.35, z: 0.16, shadow: false }))
+  poster.add(mesh(new BoxGeometry(1.2, 0.2, 0.6), kioskBody, { y: 0.1 }))
+  poster.position.set(-4.3, 0, 2.2)
+  poster.rotation.y = -0.25
+  kiosk.add(poster)
   kiosk.position.set(-11, 0, -4)
   kiosk.rotation.y = 0.45
   scene.add(kiosk)
-  register(kiosk, 'resume', 5.2, { screen: { center: new Vector3(0, 2.1, 1.4), width: 6.2, height: 4.6 } })
+  // Up close the roof sign spans most of the view, with the lamps on either side, like the reference.
+  // The reference takes about 3 s to get there, with a slow start and a slow finish.
+  register(kiosk, 'resume', 5.4, {
+    screen: { center: new Vector3(-0.2, 2.25, 2.3), width: 7.8, height: 4.7, share: 0.8, flight: { seconds: STAND_FLIGHT_SECONDS, ease: easeInOutCubic } },
+  })
+  kiosk.userData.screenMaterial = posterMaterial
 
   // Video boards for the latest streams
   content.videos.slice(0, 2).forEach((video, i) => {
@@ -450,22 +538,17 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     register(board, `video:${i}`, null)
   })
 
-  // Flag on a pole
-  const pole = mesh(new CylinderGeometry(0.08, 0.1, 10, 8), mat(t('metal'), { metalness: 0.6, roughness: 0.4 }), { x: 6.5, y: 5, z: -13 })
-  scene.add(pole)
-  const flagTexture = canvasTexture(512, 320, (ctx, w, h) => {
-    ctx.fillStyle = t('flag')
-    ctx.fillRect(0, 0, w, h)
-    ctx.fillStyle = t('paper')
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'middle'
-    fitText(ctx, content.flagText, w * 0.8, 140, 800, 'Manrope, sans-serif')
-    ctx.fillText(content.flagText, w / 2, h / 2)
-  })
-  const flagGeometry = new PlaneGeometry(3.2, 2, 16, 8)
+  // Bangladesh flag on a tall pole, waving from the hoist
+  const poleMetal = mat(t('pole'), { metalness: 0.7, roughness: 0.35, flatShading: false })
+  scene.add(mesh(new CylinderGeometry(0.55, 0.7, 0.4, 10), mat(t('stone')), { x: 6.5, y: 0.2, z: -13 }))
+  scene.add(mesh(new CylinderGeometry(0.06, 0.11, FLAG.poleHeight, 10), poleMetal, { x: 6.5, y: FLAG.poleHeight / 2, z: -13 }))
+  scene.add(mesh(new IcosahedronGeometry(0.17, 1), poleMetal, { x: 6.5, y: FLAG.poleHeight + 0.1, z: -13 }))
+  const flagTexture = canvasTexture(1000, 600, (ctx, w, h) => drawBangladeshFlag(ctx, w, h, { t }))
+  const flagGeometry = new PlaneGeometry(FLAG.length, FLAG.length * 0.6, 28, 14)
+  flagGeometry.translate(FLAG.length / 2, 0, 0)
   const flagBase = flagGeometry.attributes.position.array.slice()
-  const flag = new Mesh(flagGeometry, new MeshStandardMaterial({ map: flagTexture, side: DoubleSide, roughness: 0.8 }))
-  flag.position.set(8.1, 8.9, -13)
+  const flag = new Mesh(flagGeometry, new MeshStandardMaterial({ map: flagTexture, side: DoubleSide, roughness: 0.75 }))
+  flag.position.set(6.56, FLAG.poleHeight - 0.25 - FLAG.length * 0.3, -13)
   flag.castShadow = true
   scene.add(flag)
 
@@ -643,6 +726,22 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     const region = boardState.regions.find((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
     return region?.action ?? 'none'
   }
+  // Up close, taps on the résumé stand land on a key in the hint, a card, a framed document or EXIT
+  function standAction(picked) {
+    if (focus !== 'resume' || picked?.node !== kiosk) return null
+    const { object, uv } = picked.hit
+    if (object.userData.standAction) return object.userData.standAction
+    if (object !== hintMesh || !uv) return 'none'
+    const x = uv.x * hintCanvas.width
+    const y = (1 - uv.y) * hintCanvas.height
+    return hintState.regions.find((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)?.action ?? 'none'
+  }
+  function setStandHover(action) {
+    const next = action?.startsWith('stand:') && hintState.regions.some((r) => r.action === action) ? action.slice(6) : null
+    if (next === hintState.hover) return
+    hintState.hover = next
+    redrawHint()
+  }
   function setBoardHover(action) {
     const next = action && action !== 'none' && action !== 'exit' ? action : null
     if (next === boardState.hover) return
@@ -661,6 +760,12 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     }
     if (event.pointerType !== 'mouse') return
     const picked = pick(event)
+    const onStand = standAction(picked)
+    setStandHover(onStand)
+    if (onStand) {
+      renderer.domElement.style.cursor = onStand === 'none' ? 'default' : 'pointer'
+      return
+    }
     const onBoard = boardAction(picked)
     if (onBoard) {
       setBoardHover(onBoard)
@@ -681,6 +786,11 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     down = null
     if (moved > 6) return
     const picked = pick(event)
+    const onStand = standAction(picked)
+    if (onStand) {
+      if (onStand !== 'none') onSelect?.(onStand)
+      return
+    }
     const onBoard = boardAction(picked)
     if (onBoard) {
       if (onBoard.startsWith('tab:')) {
@@ -718,8 +828,8 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
 
     const pose = (focus && focusPose(focus)) || homePose()
     if (flight) {
-      const progress = Math.min((now - flight.start) / (FLIGHT_SECONDS * 1000), 1)
-      const k = easeOutCubic(progress)
+      const progress = Math.min((now - flight.start) / (flight.seconds * 1000), 1)
+      const k = flight.ease(progress)
       camPos.lerpVectors(flight.fromPos, pose.pos, k)
       camTarget.lerpVectors(flight.fromTarget, pose.target, k)
       if (progress >= 1) flight = null
@@ -749,8 +859,11 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
       for (let i = 0; i < flagPositions.count; i += 1) {
         const x = flagBase[i * 3]
         const y = flagBase[i * 3 + 1]
-        const amount = (x + 1.6) / 3.2
-        flagPositions.setZ(i, Math.sin(x * 2.2 - time * 4 + y) * 0.22 * amount)
+        // Pinned at the hoist, the ripple grows toward the free end and the cloth sags a little
+        const along = x / FLAG.length
+        const ripple = Math.sin(x * 2.1 - time * 4.2 + y * 0.5) * 0.24 + Math.sin(x * 4.3 - time * 6.1) * 0.06
+        flagPositions.setZ(i, ripple * along)
+        flagPositions.setY(i, y - along * along * 0.12 * (1 + Math.sin(time * 1.3) * 0.3))
       }
       flagPositions.needsUpdate = true
       if (fireflies.visible) {
@@ -771,8 +884,16 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     setNight,
     setFocus(action) {
       const next = action && focusTargets[action] ? action : null
-      if (next !== focus) flight = { start: performance.now(), fromPos: camPos.clone(), fromTarget: camTarget.clone() }
+      if (next !== focus) {
+        // Going in or coming back out uses the timing of the object involved
+        const timing = focusTargets[next ?? focus]?.screen.flight ?? { seconds: FLIGHT_SECONDS, ease: easeOutCubic }
+        flight = { start: performance.now(), fromPos: camPos.clone(), fromTarget: camTarget.clone(), ...timing }
+      }
       focus = next
+      if (focus !== 'resume' && hintState.hover) {
+        hintState.hover = null
+        redrawHint()
+      }
       const open = focus === 'billboard'
       if (open !== boardState.open) {
         Object.assign(boardState, { open, tab: BOARD_TABS[0], hover: null })

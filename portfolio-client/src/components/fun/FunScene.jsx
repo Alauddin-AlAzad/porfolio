@@ -12,102 +12,59 @@ import { cn } from '../../lib/cn'
 import { createParkScene } from './createParkScene'
 import { BOARD_TABS } from './billboardScreen'
 
+// Keys at the résumé stand, shown on the hint under its roof
+const STAND_KEYS = [
+  ['R', 'Résumé'],
+  ['E', 'Education'],
+  ['C', 'Certifications'],
+]
+
 const isLink = (url) => typeof url === 'string' && url !== '#' && url.length > 1
 
 function openLink(url) {
   window.open(url, '_blank', 'noopener,noreferrer')
 }
 
-function Panel({ title, onExit, children, aside }) {
+// Opened with E or C at the résumé stand, like the document viewer in the reference
+function StandLightbox({ view, education, certifications, onClose }) {
+  const items =
+    view === 'education'
+      ? education.map((item) => ({ key: item.id, title: item.organization, detail: [item.role, [item.start, item.end].filter(Boolean).join(' – ')].filter(Boolean).join(' · ') }))
+      : certifications.map((cert) => ({ key: cert.id, title: cert.title, detail: [cert.issuer && `@ ${cert.issuer}`, cert.date].filter(Boolean).join(' · '), url: cert.url }))
   return (
-    <div className="pointer-events-auto relative flex max-h-[80vh] w-[min(56rem,92vw)] gap-4 overflow-hidden rounded-xl border-4 border-scene-billboard-frame bg-scene-screen p-5 text-scene-paper shadow-2xl sm:p-8">
-      <div className="min-w-0 flex-1 overflow-y-auto">
-        <h2 className="font-heading text-section font-extrabold tracking-wide uppercase">{title}</h2>
-        <div className="mt-4">{children}</div>
-      </div>
-      {aside}
-      <button
-        type="button"
-        onClick={onExit}
-        className="absolute top-3 right-3 rounded-md border border-scene-neon-pink px-3 py-1 font-heading text-label font-bold tracking-widest text-scene-neon-pink uppercase transition-colors hover:bg-scene-neon-pink hover:text-scene-screen"
+    <div className="absolute inset-0 flex items-center justify-center bg-scene-screen/60 p-4 backdrop-blur-sm" onClick={onClose} role="presentation">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={view === 'education' ? 'Education' : 'Certifications'}
+        onClick={(event) => event.stopPropagation()}
+        className="max-h-[80vh] w-[min(34rem,92vw)] overflow-y-auto rounded-lg border-8 border-scene-paper bg-scene-paper p-6 text-scene-kiosk-ink shadow-2xl"
       >
-        Exit
-      </button>
-    </div>
-  )
-}
-
-function ResumePanel({ onExit, resumeUrl, showCaption }) {
-  const [view, setView] = useState(null)
-  const { data: career = [] } = useCareer()
-  const { data: certifications = [] } = useCertifications()
-  const education = career.filter((item) => item.type === 'education')
-
-  const actions = useMemo(
-    () => ({
-      r: () => (isLink(resumeUrl) ? openLink(resumeUrl) : showCaption('Add your résumé link in the admin panel')),
-      e: () => setView('education'),
-      c: () => setView('certifications'),
-    }),
-    [resumeUrl, showCaption],
-  )
-
-  useEffect(() => {
-    const onKey = (event) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return
-      actions[event.key.toLowerCase()]?.()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [actions])
-
-  const keys = [
-    ['R', 'Résumé', actions.r],
-    ['E', 'Education', actions.e],
-    ['C', 'Certifications', actions.c],
-  ]
-
-  return (
-    <Panel title="Résumé stand" onExit={onExit}>
-      <p className="text-body opacity-80">Press a key on your keyboard, or tap one below.</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {keys.map(([key, label, run]) => (
-          <button key={key} type="button" onClick={run} className="rounded-md bg-scene-card px-3 py-2 font-heading text-body font-semibold hover:bg-scene-neon-pink hover:text-scene-screen">
-            <kbd className="mr-2 font-mono">{key}</kbd>→ {label}
-          </button>
-        ))}
-      </div>
-      {view === 'education' && (
-        <ul className="mt-5 space-y-3">
-          {education.map((item) => (
-            <li key={item.id}>
-              <p className="font-heading text-body-lg font-bold">{item.organization}</p>
-              <p className="text-label opacity-80">
-                {item.role} · {item.start} – {item.end}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
-      {view === 'certifications' && (
-        <ul className="mt-5 space-y-3">
-          {certifications.map((cert) => (
-            <li key={cert.id}>
-              {isLink(cert.url) ? (
-                <a href={cert.url} target="_blank" rel="noreferrer" className="font-heading text-body-lg font-bold underline">
-                  {cert.title}
+        <h2 className="font-heading text-section font-extrabold tracking-wide uppercase">{view === 'education' ? 'Education' : 'Certifications'}</h2>
+        <ul className="mt-4 space-y-3">
+          {items.map((item) => (
+            <li key={item.key} className="border-b border-scene-kiosk-ink/20 pb-3 last:border-0">
+              {isLink(item.url) ? (
+                <a href={item.url} target="_blank" rel="noreferrer" className="font-heading text-body-lg font-bold underline">
+                  {item.title}
                 </a>
               ) : (
-                <p className="font-heading text-body-lg font-bold">{cert.title}</p>
+                <p className="font-heading text-body-lg font-bold">{item.title}</p>
               )}
-              <p className="text-label opacity-80">
-                @ {cert.issuer} · {cert.date}
-              </p>
+              {item.detail && <p className="text-label opacity-80">{item.detail}</p>}
             </li>
           ))}
         </ul>
-      )}
-    </Panel>
+      </div>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close"
+        className="absolute top-4 right-16 flex size-10 items-center justify-center rounded-full font-heading text-section text-scene-paper hover:bg-scene-screen/60"
+      >
+        ×
+      </button>
+    </div>
   )
 }
 
@@ -121,6 +78,7 @@ export default function FunScene() {
   const [hovered, setHovered] = useState(null)
   const [caption, setCaption] = useState(null)
   const [failed, setFailed] = useState(false)
+  const [standView, setStandView] = useState(null)
   const [fontsReady, setFontsReady] = useState(false)
 
   const { data: profile } = useProfile()
@@ -129,19 +87,21 @@ export default function FunScene() {
   const projectsQuery = useProjects()
   const skillsQuery = useSkills()
   const careerQuery = useCareer()
+  const certificationsQuery = useCertifications()
   const socials = socialsQuery.data
   const streams = streamsQuery.data
   const projects = projectsQuery.data
   const skills = skillsQuery.data
   const career = careerQuery.data
-  const waiting = !profile || [socialsQuery, streamsQuery, projectsQuery, skillsQuery, careerQuery].some((q) => q.isPending)
+  const certifications = certificationsQuery.data
+  const waiting = !profile || [socialsQuery, streamsQuery, projectsQuery, skillsQuery, careerQuery, certificationsQuery].some((q) => q.isPending)
+  const education = useMemo(() => (career ?? []).filter((item) => item.type === 'education'), [career])
 
   const content = useMemo(() => {
     if (waiting) return null
     return {
       name: (profile.name || '').toUpperCase(),
       headline: profile.headline ?? [],
-      flagText: profile.firstName || profile.name || '',
       socials: (socials ?? []).map(({ id, label, url }) => ({ id, label, url })),
       videos: (streams?.videos ?? []).map(({ title, duration, url }) => ({ title, duration, url })),
       board: {
@@ -154,10 +114,28 @@ export default function FunScene() {
       },
       billboardTitle: 'CLICK ME',
       billboardSubtitle: 'FOR MORE DETAILS',
-      kioskTitle: 'RESUMÉ STAND',
+      stand: {
+        title: 'RESUMÉ STAND',
+        sideTitle: 'RESUMÉ',
+        hint: 'Press keyboard button for',
+        keys: STAND_KEYS,
+        exitLabel: 'EXIT',
+        certificates: (certifications ?? []).map((cert) => ({ title: cert.title, issuer: cert.issuer })),
+        education: education.map((item) => ({ organization: item.organization, role: item.role })),
+        poster: {
+          name: (profile.firstName || profile.name || '').toUpperCase(),
+          initials: (profile.name || '')
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((word) => word[0].toUpperCase())
+            .join(''),
+          lines: profile.headline ?? [],
+        },
+      },
       minimalLabel: 'Minimal (2D)',
     }
-  }, [waiting, profile, socials, streams, projects, skills, career])
+  }, [waiting, profile, socials, streams, projects, skills, career, certifications, education])
 
   const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
 
@@ -172,6 +150,9 @@ export default function FunScene() {
   useEffect(() => {
     selectRef.current = (action) => {
       if (action === 'billboard' || action === 'resume') return setFocus(action)
+      if (action === 'stand:r') return isLink(profile?.resumeUrl) ? openLink(profile.resumeUrl) : showCaption('Add your résumé link in the admin panel')
+      if (action === 'stand:e') return setStandView('education')
+      if (action === 'stand:c') return setStandView('certifications')
       if (action === 'minimal') return navigate('/')
       if (action === 'exit') return setFocus(null)
       if (action === 'projects-more') return navigate('/projects')
@@ -232,11 +213,22 @@ export default function FunScene() {
     sceneRef.current?.setFocus(focus)
   }, [focus, content, fontsReady])
 
+  // Escape closes the open document first, then leaves the focused object.
+  // At the résumé stand the letter keys work like the hint under its roof.
   useEffect(() => {
-    const onKey = (event) => event.key === 'Escape' && setFocus(null)
+    const onKey = (event) => {
+      if (event.key === 'Escape') return standView ? setStandView(null) : setFocus(null)
+      if (focus !== 'resume' || event.metaKey || event.ctrlKey || event.altKey) return
+      const key = STAND_KEYS.find(([letter]) => letter.toLowerCase() === event.key.toLowerCase())
+      if (key) selectRef.current(`stand:${key[0].toLowerCase()}`)
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [focus, standView])
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    if (focus !== 'resume') setStandView(null)
+  }, [focus])
 
   const explore = content
     ? [
@@ -270,10 +262,24 @@ export default function FunScene() {
         {night ? <SunIcon /> : <MoonIcon />}
       </button>
 
-      {focus && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
-          {focus === 'resume' && <ResumePanel onExit={() => setFocus(null)} resumeUrl={profile?.resumeUrl} showCaption={showCaption} />}
-        </div>
+      {focus === 'resume' && content && (
+        <>
+          <nav aria-label="Résumé stand" className="sr-only">
+            {content.stand.keys.map(([key, label]) => (
+              <button key={key} type="button" onClick={() => selectRef.current(`stand:${key.toLowerCase()}`)}>
+                {key} → {label}
+              </button>
+            ))}
+          </nav>
+          <button
+            type="button"
+            onClick={() => setFocus(null)}
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-scene-screen/70 px-4 py-1.5 font-heading text-label font-bold tracking-widest text-scene-paper uppercase backdrop-blur hover:bg-scene-screen"
+          >
+            Exit
+          </button>
+          {standView && <StandLightbox view={standView} education={education} certifications={certifications ?? []} onClose={() => setStandView(null)} />}
+        </>
       )}
 
       {focus === 'billboard' && content && (
