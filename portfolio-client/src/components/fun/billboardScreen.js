@@ -191,6 +191,10 @@ function drawExperience(ctx, w, h, t, fonts, board) {
   ctx.globalAlpha = 1
   for (const item of board.experience.slice(0, 5)) {
     if (y > h * 0.9) break
+    ctx.fillStyle = t('paper')
+    ctx.beginPath()
+    ctx.arc(left - size * 0.6, y - size * 0.35, size * 0.16, 0, Math.PI * 2)
+    ctx.fill()
     ctx.font = `700 ${size}px ${fonts.heading}`
     ctx.fillStyle = t('water-light')
     const org = wrapLines(ctx, item.organization, maxWidth * 0.62, 1)[0] ?? ''
