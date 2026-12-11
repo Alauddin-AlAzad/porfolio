@@ -1,18 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
+import { isSoundEnabled, setSoundEnabled, subscribeSound } from '../lib/sound'
 
-const STORAGE_KEY = 'sound'
-
-/** Sound on/off preference (off by default), saved in localStorage. No audio is played yet. */
+/** Sound on/off (off by default), shared by every toggle and saved in localStorage. Turning it on plays the site's music. */
 export function useSound() {
-  const [enabled, setEnabled] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return localStorage.getItem(STORAGE_KEY) === 'on'
-  })
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off')
-  }, [enabled])
-
-  const toggleSound = useCallback(() => setEnabled((v) => !v), [])
-  return { soundEnabled: enabled, setSoundEnabled: setEnabled, toggleSound }
+  const enabled = useSyncExternalStore(subscribeSound, isSoundEnabled, () => false)
+  const toggleSound = useCallback(() => setSoundEnabled(!isSoundEnabled()), [])
+  return { soundEnabled: enabled, setSoundEnabled, toggleSound }
 }

@@ -10,12 +10,12 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Apply the saved theme before first paint to avoid a light/dark flash. -->
+    <!-- Apply the saved theme before first paint to avoid a light/dark flash. Dark unless the visitor picked light. -->
     <script>
       (function () {
         try {
           var t = localStorage.getItem('portfolio-theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          if (t !== 'light') {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
