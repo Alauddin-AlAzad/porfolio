@@ -1,4 +1,7 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
+import { toast } from 'sonner'
+import { usingFakeApi } from '../data/api'
+import ContactDialog from '../components/layout/ContactDialog'
 import { useProfile } from '../hooks/useProfile'
 import { useSocials } from '../hooks/useSocials'
 import Career from '../components/home/Career'
@@ -125,6 +128,17 @@ function FunSideAura() {
 export default function Home() {
   const { data: profile } = useProfile()
   const { data: socials = [] } = useSocials()
+  const [contactOpen, setContactOpen] = useState(false)
+  const email = profile?.email || ''
+  const mailto = email ? `mailto:${email}` : undefined
+  // Hire opens the contact form (mail app without the server); Email Me opens the mail app and copies the address.
+  const openContact = () => setContactOpen(true)
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(email).then(
+      () => toast(`Email copied: ${email}`),
+      () => {},
+    )
+  }
 
   return (
     <Container as="div" className="pb-16">
@@ -153,12 +167,22 @@ export default function Home() {
             </p>
           </div>
           <div className="move-up-ani move-up-ani-delay-2 mt-5 flex min-h-7 flex-wrap items-center gap-2">
-            {profile?.availableForHire && <Button>Available for Hire</Button>}
+            {profile?.availableForHire &&
+              (usingFakeApi ? (
+                <Button href={mailto} disabled={!mailto}>Available for Hire</Button>
+              ) : (
+                <Button onClick={openContact}>Available for Hire</Button>
+              ))}
             {profile?.availableForHire && (
               <span className="font-heading text-body-lg leading-7 font-thin text-text-subtle">or</span>
             )}
-            <Button href={profile?.email ? `mailto:${profile.email}` : undefined}>Email Me</Button>
+            {mailto ? (
+              <Button href={mailto} onClick={copyEmail}>Email Me</Button>
+            ) : (
+              <Button onClick={openContact} disabled={usingFakeApi}>Email Me</Button>
+            )}
           </div>
+          <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
 
           {profile?.funSidePrompt && (
             <div className="mt-6 hidden min-h-14 flex-wrap items-center gap-5 sm:flex sm:gap-10">
