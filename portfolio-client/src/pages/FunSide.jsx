@@ -1,7 +1,10 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { lazy, Suspense, useState } from 'react'
 import { useProfile } from '../hooks/useProfile'
 import Container from '../components/layout/Container'
+
+// three.js only downloads once the visitor presses Enter (or hovers it).
+const loadFunScene = () => import('../components/fun/FunScene.jsx')
+const FunScene = lazy(loadFunScene)
 
 export default function FunSide() {
   const { data: profile } = useProfile()
@@ -17,33 +20,26 @@ export default function FunSide() {
         aria-hidden="true"
       />
       <div className="relative z-10 flex flex-col items-center">
-        {!entered ? (
-          <button
-            type="button"
-            onClick={() => setEntered(true)}
-            className="font-heading text-display tracking-wide text-text-strong transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-border-strong"
-          >
-            Enter
-          </button>
-        ) : (
-          <div className="space-y-4">
-            <p className="font-heading text-section text-text-strong">
-              Interactive 3D scene coming soon
-            </p>
-            <Link
-              to="/"
-              className="inline-flex h-10 items-center justify-center rounded-md border border-border-default bg-bg-page px-5 font-heading text-body font-medium text-text-strong transition-colors hover:bg-bg-muted"
-            >
-              Back to Minimal Portfolio
-            </Link>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => setEntered(true)}
+          onPointerEnter={loadFunScene}
+          onFocus={loadFunScene}
+          className="font-heading text-display tracking-wide text-text-strong transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-border-strong"
+        >
+          {entered ? 'Loading…' : 'Enter'}
+        </button>
         {profile?.funSideDisclaimer && (
           <p className="mt-4 max-w-xl font-body text-body text-text-danger">
             {profile.funSideDisclaimer}
           </p>
         )}
       </div>
+      {entered && (
+        <Suspense fallback={null}>
+          <FunScene />
+        </Suspense>
+      )}
     </Container>
   )
 }
