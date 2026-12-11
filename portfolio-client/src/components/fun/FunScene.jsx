@@ -232,18 +232,20 @@ export default function FunScene() {
   }, [])
   useEffect(() => () => clearTimeout(captionTimer.current), [])
 
-  selectRef.current = (action) => {
-    if (action === 'billboard' || action === 'resume') return setFocus(action)
-    if (action === 'minimal') return navigate('/')
-    if (action.startsWith('social:')) {
-      const social = content?.socials.find((s) => `social:${s.id}` === action)
-      return isLink(social?.url) ? openLink(social.url) : showCaption(`Add your ${social?.label ?? ''} link in the admin panel`)
+  useEffect(() => {
+    selectRef.current = (action) => {
+      if (action === 'billboard' || action === 'resume') return setFocus(action)
+      if (action === 'minimal') return navigate('/')
+      if (action.startsWith('social:')) {
+        const social = content?.socials.find((s) => `social:${s.id}` === action)
+        return isLink(social?.url) ? openLink(social.url) : showCaption(`Add your ${social?.label ?? ''} link in the admin panel`)
+      }
+      if (action.startsWith('video:')) {
+        const video = content?.videos[Number(action.slice(6))]
+        return isLink(video?.url) ? openLink(video.url) : showCaption('Add this video link in the admin panel')
+      }
     }
-    if (action.startsWith('video:')) {
-      const video = content?.videos[Number(action.slice(6))]
-      return isLink(video?.url) ? openLink(video.url) : showCaption('Add this video link in the admin panel')
-    }
-  }
+  })
 
   useEffect(() => {
     let alive = true
@@ -268,6 +270,8 @@ export default function FunScene() {
         onHover: setHovered,
       })
     } catch {
+      // WebGL is an outside system: a failed renderer can only be found out here
+      // oxlint-disable-next-line react/set-state-in-effect
       setFailed(true)
       return
     }

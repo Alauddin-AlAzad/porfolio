@@ -30,7 +30,6 @@ import {
   Raycaster,
   Scene,
   Shape,
-  SphereGeometry,
   SRGBColorSpace,
   Vector2,
   Vector3,
@@ -439,7 +438,7 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
   const name = voxelText(content.name, t('name'), 15)
   name.position.set(-3, 0, 2)
   scene.add(name)
-  const headlineTexture = canvasTexture(1024, 256, (ctx, w, h) => {
+  const headlineTexture = canvasTexture(1024, 256, (ctx) => {
     ctx.fillStyle = t('paper')
     ctx.font = 'italic 500 56px Inter, sans-serif'
     content.headline.slice(0, 3).forEach((line, i) => ctx.fillText(line, 10, 70 + i * 72))
