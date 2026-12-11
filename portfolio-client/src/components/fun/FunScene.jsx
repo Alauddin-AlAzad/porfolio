@@ -10,6 +10,7 @@ import { useCertifications } from '../../hooks/useCertifications'
 import { MoonIcon, SunIcon } from '../ui/icons'
 import { cn } from '../../lib/cn'
 import { createParkScene } from './createParkScene'
+import { BOARD_TABS } from './billboardScreen'
 
 const isLink = (url) => typeof url === 'string' && url !== '#' && url.length > 1
 
@@ -33,84 +34,6 @@ function Panel({ title, onExit, children, aside }) {
         Exit
       </button>
     </div>
-  )
-}
-
-const BILLBOARD_TABS = ['Projects', 'Skills', 'Experience']
-
-function BillboardPanel({ onExit }) {
-  const [tab, setTab] = useState('Projects')
-  const { data: projects = [] } = useProjects()
-  const { data: skills } = useSkills()
-  const { data: career = [] } = useCareer()
-  const skillNames = [...(skills?.web ?? []), ...(skills?.ml ?? [])].map((s) => s.name)
-
-  const tabs = (
-    <nav className="mt-10 flex flex-col gap-4 [writing-mode:vertical-rl]" aria-label="Billboard sections">
-      {BILLBOARD_TABS.map((name) => (
-        <button
-          key={name}
-          type="button"
-          onClick={() => setTab(name)}
-          aria-pressed={tab === name}
-          className={cn('font-heading text-body-lg font-bold transition-colors', tab === name ? 'text-scene-neon-pink' : 'text-scene-paper hover:text-scene-neon-green')}
-        >
-          {name}
-        </button>
-      ))}
-    </nav>
-  )
-
-  return (
-    <Panel title={tab === 'Experience' ? 'Work exp' : tab} onExit={onExit} aside={tabs}>
-      {tab === 'Projects' && (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {projects.slice(0, 5).map((project) => {
-            const url = project.links?.live || project.links?.source
-            return (
-              <li key={project.id} className="flex min-h-24 flex-col justify-center rounded-lg bg-scene-card p-3 text-center">
-                <p className="font-heading text-body font-bold">{project.title}</p>
-                {project.description && <p className="mt-1 text-label opacity-80">{project.description}</p>}
-                {isLink(url) && (
-                  <a href={url} target="_blank" rel="noreferrer" className="mt-2 text-label text-scene-neon-green underline">
-                    Open
-                  </a>
-                )}
-              </li>
-            )
-          })}
-          <li className="flex min-h-24 items-center justify-center rounded-lg bg-scene-card p-3">
-            <Link to="/projects" className="font-heading text-body font-bold">
-              …more
-            </Link>
-          </li>
-        </ul>
-      )}
-      {tab === 'Skills' && (
-        <ul className="flex flex-wrap gap-2">
-          {skillNames.map((name) => (
-            <li key={name} className="rounded-md bg-scene-card px-3 py-2 font-heading text-body font-semibold">
-              {name}
-            </li>
-          ))}
-        </ul>
-      )}
-      {tab === 'Experience' && (
-        <ol className="space-y-4 border-l-2 border-scene-paper/60 pl-4">
-          {career.map((item) => (
-            <li key={item.id}>
-              <p className="font-heading text-body-lg font-bold text-scene-water-light">
-                {item.organization}
-                <span className="ml-2 text-label font-semibold text-scene-neon-pink">
-                  ( {item.start} – {item.end} )
-                </span>
-              </p>
-              <p className="text-label">{item.role}</p>
-            </li>
-          ))}
-        </ol>
-      )}
-    </Panel>
   )
 }
 
@@ -203,9 +126,15 @@ export default function FunScene() {
   const { data: profile } = useProfile()
   const socialsQuery = useSocials()
   const streamsQuery = useStreams()
+  const projectsQuery = useProjects()
+  const skillsQuery = useSkills()
+  const careerQuery = useCareer()
   const socials = socialsQuery.data
   const streams = streamsQuery.data
-  const waiting = !profile || socialsQuery.isPending || streamsQuery.isPending
+  const projects = projectsQuery.data
+  const skills = skillsQuery.data
+  const career = careerQuery.data
+  const waiting = !profile || [socialsQuery, streamsQuery, projectsQuery, skillsQuery, careerQuery].some((q) => q.isPending)
 
   const content = useMemo(() => {
     if (waiting) return null
@@ -215,12 +144,20 @@ export default function FunScene() {
       flagText: profile.firstName || profile.name || '',
       socials: (socials ?? []).map(({ id, label, url }) => ({ id, label, url })),
       videos: (streams?.videos ?? []).map(({ title, duration, url }) => ({ title, duration, url })),
+      board: {
+        projects: (projects ?? []).slice(0, 5).map((project) => ({ title: project.title, url: project.links?.live || project.links?.source })),
+        skills: [...(skills?.web ?? []), ...(skills?.ml ?? [])].map((skill) => skill.name),
+        experience: (career ?? [])
+          .filter((item) => item.type !== 'education')
+          .map((item) => ({ organization: item.organization, role: item.role, dates: [item.start, item.end].filter(Boolean).join(' – ') })),
+        moreLabel: '…more',
+      },
       billboardTitle: 'CLICK ME',
       billboardSubtitle: 'FOR MORE DETAILS',
       kioskTitle: 'RESUMÉ STAND',
       minimalLabel: 'Minimal (2D)',
     }
-  }, [waiting, profile, socials, streams])
+  }, [waiting, profile, socials, streams, projects, skills, career])
 
   const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
 
@@ -236,6 +173,12 @@ export default function FunScene() {
     selectRef.current = (action) => {
       if (action === 'billboard' || action === 'resume') return setFocus(action)
       if (action === 'minimal') return navigate('/')
+      if (action === 'exit') return setFocus(null)
+      if (action === 'projects-more') return navigate('/projects')
+      if (action.startsWith('project:')) {
+        const project = content?.board.projects[Number(action.slice(8))]
+        return isLink(project?.url) ? openLink(project.url) : navigate('/projects')
+      }
       if (action.startsWith('social:')) {
         const social = content?.socials.find((s) => `social:${s.id}` === action)
         return isLink(social?.url) ? openLink(social.url) : showCaption(`Add your ${social?.label ?? ''} link in the admin panel`)
@@ -329,9 +272,33 @@ export default function FunScene() {
 
       {focus && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
-          {focus === 'billboard' && <BillboardPanel onExit={() => setFocus(null)} />}
           {focus === 'resume' && <ResumePanel onExit={() => setFocus(null)} resumeUrl={profile?.resumeUrl} showCaption={showCaption} />}
         </div>
+      )}
+
+      {focus === 'billboard' && content && (
+        <>
+          <nav aria-label="Billboard menu" className="sr-only">
+            {BOARD_TABS.map((tab) => (
+              <button key={tab} type="button" onClick={() => sceneRef.current?.setBoardTab(tab)}>
+                {tab}
+              </button>
+            ))}
+            {content.board.projects.map((project, i) => (
+              <button key={project.title} type="button" onClick={() => selectRef.current(`project:${i}`)}>
+                {project.title}
+              </button>
+            ))}
+            <Link to="/projects">{content.board.moreLabel}</Link>
+          </nav>
+          <button
+            type="button"
+            onClick={() => setFocus(null)}
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-scene-screen/70 px-4 py-1.5 font-heading text-label font-bold tracking-widest text-scene-paper uppercase backdrop-blur hover:bg-scene-screen"
+          >
+            Exit
+          </button>
+        </>
       )}
 
       {caption && (

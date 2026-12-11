@@ -14,13 +14,11 @@ import {
   Group,
   HemisphereLight,
   IcosahedronGeometry,
-  InstancedMesh,
   LatheGeometry,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  Object3D,
   PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
@@ -35,6 +33,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
+import { BOARD_TABS, drawBoardScreen } from './billboardScreen'
 
 // A low-poly park built only from three.js primitives and canvas textures (no external models).
 // Colours come from the --color-scene-* tokens in index.css.
@@ -45,6 +44,14 @@ const LIMITS = { azimuth: 0.7, polarMin: 0.8, polarMax: 1.25, radiusMin: 18, rad
 function readTokens() {
   const css = getComputedStyle(document.documentElement)
   return (name) => css.getPropertyValue(`--color-scene-${name}`).trim() || 'gray'
+}
+
+function readFonts() {
+  const css = getComputedStyle(document.documentElement)
+  return {
+    heading: css.getPropertyValue('--font-heading').trim() || 'sans-serif',
+    body: css.getPropertyValue('--font-body').trim() || 'sans-serif',
+  }
 }
 
 function canvasTexture(width, height, draw) {
@@ -148,37 +155,34 @@ function marker(t) {
   return m
 }
 
-function voxelText(text, color, maxWidth) {
-  const canvas = document.createElement('canvas')
-  const ctx = canvas.getContext('2d')
-  const height = 22
-  ctx.font = '800 18px Manrope, sans-serif'
-  const width = Math.max(1, Math.ceil(ctx.measureText(text).width) + 4)
-  canvas.width = width
-  canvas.height = height
-  ctx.font = '800 18px Manrope, sans-serif'
-  ctx.textBaseline = 'middle'
-  ctx.fillStyle = 'black'
-  ctx.fillText(text, 2, height / 2 + 1)
-  const { data } = ctx.getImageData(0, 0, width, height)
-  const cells = []
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      if (data[(y * width + x) * 4 + 3] > 120) cells.push([x, y])
-    }
-  }
-  const size = Math.min(0.13, maxWidth / width)
-  const voxels = new InstancedMesh(new BoxGeometry(size, size, size * 3), mat(color, { roughness: 0.6 }), Math.max(1, cells.length))
-  const dummy = new Object3D()
-  cells.forEach(([x, y], i) => {
-    dummy.position.set((x - width / 2) * size, (height - y) * size, 0)
-    dummy.updateMatrix()
-    voxels.setMatrixAt(i, dummy.matrix)
+// Upright name with depth: the same text cut out of a canvas, stacked in thin slices.
+function extrudedText(t, text, fonts, width, depth) {
+  const size = 200
+  const probe = document.createElement('canvas').getContext('2d')
+  probe.font = `800 ${size}px ${fonts.heading}`
+  const textWidth = Math.max(1, Math.ceil(probe.measureText(text).width))
+  const texture = canvasTexture(textWidth + 40, Math.round(size * 1.25), (ctx, w, h) => {
+    ctx.font = `800 ${size}px ${fonts.heading}`
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = 'white'
+    ctx.fillText(text, 20, h / 2 + size * 0.06)
   })
-  voxels.count = cells.length
-  voxels.castShadow = true
-  voxels.receiveShadow = true
-  return voxels
+  const { width: cw, height: chh } = texture.image
+  const height = (width * chh) / cw
+  const geometry = new PlaneGeometry(width, height)
+  geometry.translate(0, height / 2 - height * 0.12, 0)
+  const g = new Group()
+  const slices = 16
+  const side = new MeshStandardMaterial({ map: texture, color: new Color(t('name-side')), alphaTest: 0.5, roughness: 0.8, side: DoubleSide })
+  for (let i = 0; i < slices; i += 1) {
+    const slice = new Mesh(geometry, side)
+    slice.position.z = -depth + (i / slices) * depth
+    g.add(slice)
+  }
+  const face = new Mesh(geometry, new MeshStandardMaterial({ map: texture, color: new Color(t('name')), alphaTest: 0.5, roughness: 0.55 }))
+  face.castShadow = true
+  g.add(face)
+  return g
 }
 
 function billboard(t, { width, height, texture, emissive = 0.35 }) {
@@ -189,7 +193,9 @@ function billboard(t, { width, height, texture, emissive = 0.35 }) {
   ;[-width / 3, 0, width / 3].forEach((x) => g.add(mesh(new BoxGeometry(0.4, legY, 0.4), wood, { x, y: legY / 2 - 0.2 })))
   g.add(mesh(new BoxGeometry(width + 0.6, height + 0.6, 0.4), frame, { y: legY + height / 2 - 0.4 }))
   const screenMaterial = new MeshStandardMaterial({ map: texture, emissive: new Color('white'), emissiveMap: texture, emissiveIntensity: emissive, roughness: 0.6 })
-  g.add(mesh(new PlaneGeometry(width, height), screenMaterial, { y: legY + height / 2 - 0.4, z: 0.21, shadow: false }))
+  const screenMesh = mesh(new PlaneGeometry(width, height), screenMaterial, { y: legY + height / 2 - 0.4, z: 0.21, shadow: false })
+  g.add(screenMesh)
+  g.userData.screenMesh = screenMesh
   g.userData.screen = { center: new Vector3(0, legY + height / 2 - 0.4, 0.21), width: width + 0.6, height: height + 0.6 }
   g.userData.screenMaterial = screenMaterial
   return g
@@ -237,6 +243,7 @@ function pondShape() {
 
 export function createParkScene(container, { content, night, reducedMotion, onSelect, onHover }) {
   const t = readTokens()
+  const fonts = readFonts()
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
@@ -326,25 +333,57 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     if (focus) focusTargets[action] = { group, ...focus }
   }
 
-  // Main billboard: opens projects, skills and experience
-  const mainTexture = canvasTexture(1024, 560, (ctx, w, h) => {
+  // Main billboard: shows CLICK ME, then the Projects / Skills / Experience menu up close
+  const boardCanvas = document.createElement('canvas')
+  boardCanvas.width = 2048
+  boardCanvas.height = 1126
+  const boardContext = boardCanvas.getContext('2d')
+  const mainTexture = new CanvasTexture(boardCanvas)
+  mainTexture.colorSpace = SRGBColorSpace
+  mainTexture.anisotropy = 8
+  const boardState = { open: false, tab: BOARD_TABS[0], hover: null, regions: [] }
+  function redrawBoard() {
+    boardState.regions = drawBoardScreen(boardContext, boardCanvas.width, boardCanvas.height, { t, fonts, content, ...boardState })
+    mainTexture.needsUpdate = true
+  }
+  redrawBoard()
+  const main = billboard(t, { width: 10, height: 5.5, texture: mainTexture })
+  const frameTop = main.userData.screen.center.y + main.userData.screen.height / 2
+  const lampMetal = mat(t('metal'), { metalness: 0.5, roughness: 0.5 })
+  const lampFace = mat(t('lamp-glow'), { emissive: new Color(t('lamp-glow')), emissiveIntensity: 0.6 })
+  ;[-3.6, -1.2, 1.2, 3.6].forEach((x) => {
+    main.add(mesh(new BoxGeometry(0.12, 0.7, 0.12), lampMetal, { x, y: frameTop + 0.3, z: 0 }))
+    main.add(mesh(new BoxGeometry(0.12, 0.12, 0.7), lampMetal, { x, y: frameTop + 0.6, z: 0.3 }))
+    const head = mesh(new BoxGeometry(0.8, 0.32, 0.5), lampMetal, { x, y: frameTop + 0.62, z: 0.75 })
+    head.rotation.x = 0.55
+    main.add(head)
+    const face = mesh(new PlaneGeometry(0.7, 0.24), lampFace, { x, y: frameTop + 0.5, z: 0.97, shadow: false })
+    face.rotation.x = 0.55 + Math.PI / 2
+    main.add(face)
+  })
+  // Neon EXIT sign on the left of the frame, used to leave the menu
+  const exitTexture = canvasTexture(128, 400, (ctx, w, h) => {
     ctx.fillStyle = t('screen')
     ctx.fillRect(0, 0, w, h)
     ctx.textAlign = 'center'
-    ctx.shadowColor = t('neon-pink')
-    ctx.shadowBlur = 30
-    ctx.fillStyle = t('neon-pink')
-    ctx.font = '800 150px Manrope, sans-serif'
-    ctx.fillText(content.billboardTitle, w / 2, h * 0.52)
-    ctx.shadowColor = t('neon-green')
-    ctx.fillStyle = t('neon-green')
-    ctx.font = '700 48px Manrope, sans-serif'
-    ctx.fillText(content.billboardSubtitle, w / 2, h * 0.72)
+    ctx.textBaseline = 'middle'
+    ctx.font = `500 64px ${fonts.body}`
+    ctx.shadowColor = t('exit')
+    ctx.shadowBlur = 16
+    ctx.fillStyle = t('exit')
+    ;['E', 'X', 'I', 'T'].forEach((letter, i) => ctx.fillText(letter, w / 2, h * (0.17 + i * 0.22)))
   })
-  const main = billboard(t, { width: 10, height: 5.5, texture: mainTexture })
+  const exitSign = new Group()
+  exitSign.add(mesh(new BoxGeometry(0.8, 2.4, 0.35), mat(t('billboard-frame')), {}))
+  const exitFace = mesh(new PlaneGeometry(0.62, 2.2), new MeshStandardMaterial({ map: exitTexture, emissive: new Color('white'), emissiveMap: exitTexture, emissiveIntensity: 0.5 }), { z: 0.18, shadow: false })
+  exitSign.add(exitFace)
+  exitSign.position.set(-5.85, main.userData.screen.center.y + 1.2, 0)
+  exitSign.traverse((o) => (o.userData.boardAction = 'exit'))
+  main.add(exitSign)
+  main.userData.screen = { ...main.userData.screen, center: main.userData.screen.center.clone().setX(-0.35), width: 12.2 }
   main.position.set(0, 0, -10)
   scene.add(main)
-  register(main, 'billboard', 10.6, { screen: main.userData.screen })
+  register(main, 'billboard', frameTop + 1.6, { screen: main.userData.screen })
 
   // Resume stand kiosk
   const kiosk = new Group()
@@ -398,7 +437,7 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     })
     const board = billboard(t, { width: 5, height: 2.8, texture, emissive: 0.25 })
     board.scale.setScalar(0.9)
-    board.position.set(12.5 - i * 0.6, i === 0 ? 0 : 0, -7 - i * 4.2)
+    board.position.set(12.5, i === 0 ? 3.2 : 0, -8.5)
     board.rotation.y = -0.55
     scene.add(board)
     register(board, `video:${i}`, null)
@@ -435,8 +474,9 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
   })
 
   // Name in voxels with the headline on the ground
-  const name = voxelText(content.name, t('name'), 15)
-  name.position.set(-3, 0, 2)
+  const name = extrudedText(t, content.name, fonts, 17, 0.7)
+  name.position.set(-3.5, 0, 2.6)
+  name.rotation.set(-0.18, 0.05, 0)
   scene.add(name)
   const headlineTexture = canvasTexture(1024, 256, (ctx) => {
     ctx.fillStyle = t('paper')
@@ -452,6 +492,10 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
   pond.rotation.x = Math.PI / 2
   pond.scale.set(1, 1, 0.2)
   scene.add(pond)
+  const rim = mesh(new ExtrudeGeometry(pondShape(), { depth: 0.1, bevelEnabled: false }), mat(t('rim')), { x: 1.4, y: 0.0, z: 8.5, shadow: false })
+  rim.rotation.x = Math.PI / 2
+  rim.scale.set(1.1, 1.12, 0.15)
+  scene.add(rim)
   const lily = mat(t('lily'))
   ;[[0, 8], [1.1, 8.6], [-0.8, 9], [2.4, 8.2], [0.6, 9.6]].forEach(([x, z], i) =>
     scene.add(mesh(new CylinderGeometry(0.35 + (i % 2) * 0.15, 0.35, 0.05, 10), lily, { x, y: 0.1, z, shadow: false })),
@@ -574,7 +618,25 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     const hit = raycaster.intersectObjects(interactives, true)[0]
     let node = hit?.object
     while (node && !node.userData.action) node = node.parent
-    return node || null
+    return node ? { node, hit } : null
+  }
+
+  // Up close, taps on the billboard land on its menu: a tab, a project tile, "…more" or EXIT
+  function boardAction(picked) {
+    if (focus !== 'billboard' || picked?.node !== main) return null
+    const { object, uv } = picked.hit
+    if (object.userData.boardAction) return object.userData.boardAction
+    if (object !== main.userData.screenMesh || !uv) return 'none'
+    const x = uv.x * boardCanvas.width
+    const y = (1 - uv.y) * boardCanvas.height
+    const region = boardState.regions.find((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
+    return region?.action ?? 'none'
+  }
+  function setBoardHover(action) {
+    const next = action && action !== 'none' && action !== 'exit' ? action : null
+    if (next === boardState.hover) return
+    boardState.hover = next
+    redrawBoard()
   }
 
   function onPointerDown(event) {
@@ -587,7 +649,15 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
       spherical.polar = MathUtils.clamp(down.polar - (event.clientY - down.y) * 0.003, LIMITS.polarMin, LIMITS.polarMax)
     }
     if (event.pointerType !== 'mouse') return
-    const node = pick(event)
+    const picked = pick(event)
+    const onBoard = boardAction(picked)
+    if (onBoard) {
+      setBoardHover(onBoard)
+      renderer.domElement.style.cursor = onBoard === 'none' ? 'default' : 'pointer'
+      return
+    }
+    setBoardHover(null)
+    const node = picked?.node ?? null
     if (node !== hovered) {
       hovered = node
       renderer.domElement.style.cursor = node ? 'pointer' : 'grab'
@@ -599,8 +669,16 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     const moved = Math.hypot(event.clientX - down.x, event.clientY - down.y)
     down = null
     if (moved > 6) return
-    const node = pick(event)
-    if (node) onSelect?.(node.userData.action)
+    const picked = pick(event)
+    const onBoard = boardAction(picked)
+    if (onBoard) {
+      if (onBoard.startsWith('tab:')) {
+        boardState.tab = onBoard.slice(4)
+        redrawBoard()
+      } else if (onBoard !== 'none') onSelect?.(onBoard === 'more' ? 'projects-more' : onBoard)
+      return
+    }
+    if (picked) onSelect?.(picked.node.userData.action)
   }
   function onWheel(event) {
     if (focus) return
@@ -672,6 +750,16 @@ export function createParkScene(container, { content, night, reducedMotion, onSe
     setNight,
     setFocus(action) {
       focus = action && focusTargets[action] ? action : null
+      const open = focus === 'billboard'
+      if (open !== boardState.open) {
+        Object.assign(boardState, { open, tab: BOARD_TABS[0], hover: null })
+        redrawBoard()
+      }
+    },
+    setBoardTab(tab) {
+      if (!BOARD_TABS.includes(tab)) return
+      boardState.tab = tab
+      redrawBoard()
     },
     dispose() {
       cancelAnimationFrame(frame)
