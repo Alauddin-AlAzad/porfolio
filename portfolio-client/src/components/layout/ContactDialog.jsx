@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { api } from '../../data/api'
 import Button from '../ui/Button'
@@ -10,6 +10,7 @@ const fieldClass =
 /** "Let's Talk": a small dialog that sends a message to the admin inbox. */
 export default function ContactDialog({ open, onClose }) {
   const ref = useRef(null)
+  const titleId = useId()
   const [form, setForm] = useState(EMPTY)
   const send = useMutation({ mutationFn: api.sendContact, onSuccess: () => setForm(EMPTY) })
 
@@ -33,7 +34,7 @@ export default function ContactDialog({ open, onClose }) {
       ref={ref}
       onClose={close}
       onClick={(e) => e.target === ref.current && close()}
-      aria-labelledby="contact-title"
+      aria-labelledby={titleId}
       className="m-auto w-[min(92vw,28rem)] rounded-lg border border-border-default bg-bg-page p-0 text-text-strong backdrop:bg-bg-inverse/50"
     >
       <form
@@ -44,7 +45,7 @@ export default function ContactDialog({ open, onClose }) {
         }}
       >
         <div className="flex items-center justify-between">
-          <h2 id="contact-title" className="font-heading text-card font-semibold text-text-strong dark:text-text-primary">Let&apos;s talk</h2>
+          <h2 id={titleId} className="font-heading text-card font-semibold text-text-strong dark:text-text-primary">Let&apos;s talk</h2>
           <button type="button" onClick={close} aria-label="Close" className="text-text-muted hover:text-text-strong">✕</button>
         </div>
         {send.isSuccess ? (
