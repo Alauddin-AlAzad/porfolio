@@ -45,6 +45,23 @@ app.use((req, res, next) => {
   next();
 });
 
+// On Vercel each request waits for the database and routes from the first start of that instance.
+let started = null;
+const start = () =>
+  (started ??= run().catch((error) => {
+    started = null;
+    throw error;
+  }));
+app.use(async (req, res, next) => {
+  try {
+    await start();
+    next();
+  } catch (error) {
+    console.error(error);
+    res.status(503).send({ success: false, message: 'The server is starting, please try again' });
+  }
+});
+
 const { DB_USER, DB_PASS, DB_HOST } = process.env;
 const uri =
   process.env.MONGODB_URI || `mongodb+srv://${encodeURIComponent(DB_USER)}:${encodeURIComponent(DB_PASS)}@${DB_HOST}/`;
@@ -620,9 +637,11 @@ async function run() {
 
   app.use((req, res) => notFound(res, 'Route not found'));
 
-  app.listen(port, () => {
-    console.log(`Portfolio server listening on port ${port}`);
-  });
+  if (!process.env.VERCEL) {
+    app.listen(port, () => {
+      console.log(`Portfolio server listening on port ${port}`);
+    });
+  }
 }
 
 async function ensureAdmin(adminsCollection) {
@@ -717,7 +736,9 @@ async function seed(db) {
   }
 }
 
-run().catch((error) => {
+start().catch((error) => {
   console.dir(error);
-  process.exitCode = 1;
+  if (!process.env.VERCEL) process.exitCode = 1;
 });
+
+export default app;
