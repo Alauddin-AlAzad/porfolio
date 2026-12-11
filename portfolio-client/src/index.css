@@ -129,6 +129,47 @@
   --color-fj-rule: #a9bac6;
   --color-fj-accent: #a44032;
   --color-fj-live: #406847;
+  /* Fun side 3D park scene (read at runtime by components/fun/createParkScene.js). */
+  --color-scene-sky-top: #cf5c5c;
+  --color-scene-sky-middle: #d9a520;
+  --color-scene-sky-night-top: #140b2e;
+  --color-scene-sky-night-bottom: #3b2a63;
+  --color-scene-fog: #d98a4e;
+  --color-scene-sun: #fff1d6;
+  --color-scene-moon: #9fb4ff;
+  --color-scene-water: #5a7fb8;
+  --color-scene-water-light: #7dd3fc;
+  --color-scene-sand: #d9844a;
+  --color-scene-grass: #6aa84f;
+  --color-scene-grass-dark: #3f6e35;
+  --color-scene-stone: #b8a59a;
+  --color-scene-trunk: #6b3f2a;
+  --color-scene-pine: #3d5a2a;
+  --color-scene-leaf-1: #5a9e3a;
+  --color-scene-leaf-2: #7fb547;
+  --color-scene-wood: #8b2e2a;
+  --color-scene-metal: #2f2f38;
+  --color-scene-lamp-glow: #ffd166;
+  --color-scene-marker: #e879f9;
+  --color-scene-billboard-frame: #6b5b95;
+  --color-scene-screen: #0b0a2a;
+  --color-scene-card: #2a1f8f;
+  --color-scene-neon-pink: #ff4fd8;
+  --color-scene-neon-green: #b6f36b;
+  --color-scene-kiosk: #1f2433;
+  --color-scene-kiosk-ink: #4a1d1d;
+  --color-scene-paper: #f5efe6;
+  --color-scene-flag: #1f6f5c;
+  --color-scene-balloon-1: #1e3a8a;
+  --color-scene-balloon-2: #27272a;
+  --color-scene-balloon-3: #b91c1c;
+  --color-scene-balloon-ink: #f5efe6;
+  --color-scene-name: #c7c2d6;
+  --color-scene-lily: #4f9d3a;
+  --color-scene-lotus: #d946ef;
+  --color-scene-reed: #4d6b2f;
+  --color-scene-sign: #7a1f2b;
+  --color-scene-firefly: #fde68a;
 }
 
 .dark {
