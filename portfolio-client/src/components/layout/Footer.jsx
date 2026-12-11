@@ -7,7 +7,6 @@ import SocialLink from '../ui/SocialLink'
 import Container from './Container'
 import ContactDialog from './ContactDialog'
 import illustration from '../../assets/images/footer-illustration.png'
-import nameOutline from '../../assets/images/footer-name.svg'
 
 // Keep footer links in the order used by the Figma social row.
 const FOOTER_SOCIALS = ['linkedin', 'twitter', 'github', 'youtube', 'peerlist']
@@ -58,21 +57,11 @@ export default function Footer() {
       {/* Outlined name + copyright */}
       <div className="bg-[linear-gradient(to_bottom,transparent,transparent,var(--color-footer-glow))] pb-4">
         <div className="flex justify-center px-4 py-10">
-          <div
-            role="img"
-            aria-label={profile?.firstName ?? 'Prasoon'}
-            className="aspect-[700/115] w-[200px] bg-border-default sm:w-[300px] md:w-[700px] dark:bg-footer-name-dark"
-            style={{
-              maskImage: `url(${nameOutline})`,
-              WebkitMaskImage: `url(${nameOutline})`,
-              maskPosition: 'center',
-              WebkitMaskPosition: 'center',
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
-              maskSize: 'contain',
-              WebkitMaskSize: 'contain',
-            }}
-          />
+          {(profile?.firstName || profile?.name) && (
+            <p className="max-w-full truncate font-heading text-[56px] font-bold leading-none tracking-tight text-transparent [-webkit-text-stroke:1.5px_var(--color-border-default)] sm:text-[84px] md:text-[150px] dark:[-webkit-text-stroke-color:var(--color-footer-name-dark)]">
+              {profile.firstName || profile.name}
+            </p>
+          )}
         </div>
         {profile && (
           <div className="flex flex-wrap justify-between gap-2 px-4 font-body text-body font-medium text-text-subtle dark:text-text-secondary">

@@ -1,7 +1,5 @@
-import dns from 'node:dns';
-dns.setServers(['8.8.8.8', '1.1.1.1']);
-
 import 'dotenv/config';
+import dns from 'node:dns';
 import { readFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import express from 'express';
@@ -14,9 +12,16 @@ import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { MongoClient, ServerApiVersion } from 'mongodb';
 
+const dnsServers = (process.env.DNS_SERVERS || '')
+  .split(',')
+  .map((server) => server.trim())
+  .filter(Boolean);
+if (dnsServers.length) dns.setServers(dnsServers);
+
 const app = express();
 const port = process.env.PORT || 5000;
 const seeding = process.argv.includes('--seed');
+const production = process.env.NODE_ENV === 'production';
 
 const allowedOrigins = (process.env.CLIENT_URLS || '')
   .split(',')
@@ -24,6 +29,7 @@ const allowedOrigins = (process.env.CLIENT_URLS || '')
   .filter(Boolean);
 
 app.disable('x-powered-by');
+app.set('trust proxy', process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : production ? 1 : 0);
 app.set('query parser', 'simple');
 app.use(helmet());
 app.use(cors({ origin: allowedOrigins, credentials: true }));
@@ -53,7 +59,10 @@ const client = new MongoClient(uri, {
 
 const ok = (res, data, message = 'OK') => res.send({ success: true, message, data });
 const notFound = (res, message) => res.status(404).send({ success: false, message, data: null });
-const fail = (res, error) => res.status(500).send({ success: false, message: error.message });
+const fail = (res, error) => {
+  console.error(error);
+  res.status(500).send({ success: false, message: 'Something went wrong on the server' });
+};
 const hidden = { projection: { _id: 0 } };
 const invalid = (res, error) =>
   res.status(400).send({
@@ -250,11 +259,15 @@ async function run() {
 
   // admin auth
   const cookieName = 'pf_admin';
-  const production = process.env.NODE_ENV === 'production';
+  const sameSite = ['lax', 'strict', 'none'].includes(process.env.COOKIE_SAMESITE)
+    ? process.env.COOKIE_SAMESITE
+    : production
+      ? 'none'
+      : 'lax';
   const cookieOptions = {
     httpOnly: true,
-    secure: production,
-    sameSite: production ? 'none' : 'lax',
+    secure: production || sameSite === 'none',
+    sameSite,
     path: '/admin',
     maxAge: 12 * 60 * 60 * 1000,
   };
@@ -319,9 +332,22 @@ async function run() {
 
   // admin: profile, skills, streams, socials
   const text = (max = 300) => z.string().trim().max(max);
-  const link = z.string().trim().max(1000).nullable().optional();
+  const link = z
+    .string()
+    .trim()
+    .max(1000)
+    .refine((value) => {
+      if (value.startsWith('/')) return !value.startsWith('//');
+      try {
+        return new URL(value).protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }, 'Use an https:// link or a path that starts with /')
+    .nullable()
+    .optional();
   const singles = {
-    profile: z.looseObject({
+    profile: z.object({
       name: text(100).min(1),
       firstName: text(60).optional(),
       handle: text(60).optional(),
@@ -335,7 +361,7 @@ async function run() {
       funSideCta: text(80).optional(),
       funSideDisclaimer: text(200).optional(),
       footer: z
-        .looseObject({
+        .object({
           copyright: text(200).optional(),
           tagline: text(200).optional(),
         })
@@ -363,7 +389,7 @@ async function run() {
       channelUrl: link,
       videos: z
         .array(
-          z.looseObject({
+          z.object({
             id: z.number().int(),
             title: text(200).min(1),
             label: text(100).nullable().optional(),
@@ -435,7 +461,7 @@ async function run() {
   const lists = {
     career: {
       collection: careerCollection,
-      schema: z.looseObject({
+      schema: z.object({
         type: z.enum(['education', 'work']),
         organization: text(120).min(1),
         role: text(160).optional(),
@@ -448,7 +474,7 @@ async function run() {
     },
     projects: {
       collection: projectsCollection,
-      schema: z.looseObject({
+      schema: z.object({
         slug,
         title: text(120).min(1),
         description: text(500).optional(),
@@ -464,7 +490,7 @@ async function run() {
     },
     blogs: {
       collection: blogsCollection,
-      schema: z.looseObject({
+      schema: z.object({
         slug,
         title: text(160).min(1),
         subtitle: text(300).optional(),
@@ -476,7 +502,7 @@ async function run() {
     },
     certifications: {
       collection: certificationsCollection,
-      schema: z.looseObject({
+      schema: z.object({
         title: text(200).min(1),
         issuer: text(120).min(1),
         date,

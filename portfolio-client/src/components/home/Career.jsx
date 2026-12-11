@@ -117,9 +117,38 @@ function CareerCard({ item }) {
   )
 }
 
+function parseSeconds(value) {
+  if (!value) return 0
+  if (/^\d+$/.test(value)) return Number(value)
+  const match = value.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/)
+  return match ? Number(match[1] ?? 0) * 3600 + Number(match[2] ?? 0) * 60 + Number(match[3] ?? 0) : 0
+}
+
+function youtubeEmbedUrl(url) {
+  let parsed
+  try {
+    parsed = new URL(url)
+  } catch {
+    return null
+  }
+  const host = parsed.hostname.replace(/^(www\.|m\.)/, '')
+  let id = null
+  if (host === 'youtu.be') id = parsed.pathname.split('/')[1]
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    const [, kind, value] = parsed.pathname.split('/')
+    id = kind === 'watch' ? parsed.searchParams.get('v') : ['embed', 'shorts', 'live', 'v'].includes(kind) ? value : null
+  }
+  if (!id || !/^[\w-]{6,}$/.test(id)) return null
+  const start = parseSeconds(parsed.searchParams.get('t') ?? parsed.searchParams.get('start'))
+  return `https://www.youtube.com/embed/${id}${start ? `?start=${start}` : ''}`
+}
+
 function CareerVideoBack({ videoUrl, onFlipBack }) {
-  const hasRealVideo = Boolean(videoUrl && videoUrl !== '#')
-  const isYoutube = hasRealVideo && /youtube\.com|youtu\.be/i.test(videoUrl)
+  const hasUrl = Boolean(videoUrl && videoUrl !== '#')
+  const isYoutubeLink = hasUrl && /youtube\.com|youtu\.be|youtube-nocookie\.com/i.test(videoUrl)
+  const embedUrl = isYoutubeLink ? youtubeEmbedUrl(videoUrl) : null
+  const hasRealVideo = hasUrl && (!isYoutubeLink || Boolean(embedUrl))
+  const isYoutube = Boolean(embedUrl)
 
   return (
     <div className="flex aspect-video w-full max-h-full flex-col items-center justify-center overflow-hidden rounded-xl border border-border-default bg-bg-inverse text-text-on-inverse shadow-lg dark:border-banner-radial-dark">
@@ -127,7 +156,7 @@ function CareerVideoBack({ videoUrl, onFlipBack }) {
         <video src={videoUrl} controls className="size-full object-cover" />
       ) : hasRealVideo && isYoutube ? (
         <iframe
-          src={videoUrl.replace('watch?v=', 'embed/')}
+          src={embedUrl}
           title="Career story video"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen

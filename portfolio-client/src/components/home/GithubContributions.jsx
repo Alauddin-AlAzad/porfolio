@@ -46,7 +46,7 @@ function buildCalendar(weeks) {
       const count = typeof entry === 'number' ? entry : (entry?.count ?? 0)
       const fallbackDate = new Date(start)
       fallbackDate.setDate(start.getDate() + weekIndex * 7 + dayIndex)
-      const date = entry?.date ? new Date(entry.date) : fallbackDate
+      const date = entry?.date ? new Date(`${entry.date}T00:00:00`) : fallbackDate
       return { count, level: getLevel(count), date }
     }),
   )

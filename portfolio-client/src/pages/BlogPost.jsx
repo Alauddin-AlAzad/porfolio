@@ -11,12 +11,22 @@ function formatDate(dateStr) {
 
 export default function BlogPost() {
   const { slug } = useParams()
-  const { data: blog, isLoading } = useBlog(slug)
+  const { data: blog, isLoading, isError, refetch } = useBlog(slug)
 
   if (isLoading) {
     return (
       <Container as="section" className="px-3 pb-20 pt-8">
         <p className="font-body text-body text-text-muted" role="status">Loading note</p>
+      </Container>
+    )
+  }
+  if (isError) {
+    return (
+      <Container as="section" className="px-3 pb-20 pt-8">
+        <p className="font-body text-body text-text-muted" role="alert">This note couldn&apos;t load right now.</p>
+        <button type="button" onClick={() => refetch()} className="mt-3 font-body text-body text-text-accent underline">
+          Try again
+        </button>
       </Container>
     )
   }
