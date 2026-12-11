@@ -1,9 +1,9 @@
 // Site sound: a soft background tune and a short click on buttons and links.
 // Everything is made with the Web Audio API at run time, so there are no audio files.
-// Browsers only let a page start sound after the visitor clicks or presses a key,
-// so a saved "on" setting waits for the first click or key press on the page.
+// Sound is off on every visit until the visitor turns it on; the setting isn't remembered.
+// Browsers only let a page start sound after a click or key press, which the toggle is.
 
-const STORAGE_KEY = 'sound'
+const OLD_KEY = 'sound'
 const MUSIC_VOLUME = 0.16
 const CLICK_VOLUME = 0.12
 
@@ -18,21 +18,13 @@ const CHORDS = [
 const ARPEGGIO = [0, 1, 2, 1, 2, 1, 0, 2]
 
 const listeners = new Set()
-let enabled = readSaved()
+let enabled = false
 let ctx = null
 let master = null
 let musicBus = null
 let scheduler = 0
 let nextBarTime = 0
 let bar = 0
-
-function readSaved() {
-  try {
-    return typeof window !== 'undefined' && window.localStorage.getItem(STORAGE_KEY) === 'on'
-  } catch {
-    return false
-  }
-}
 
 const midiToHz = (note) => 440 * 2 ** ((note - 69) / 12)
 
@@ -140,11 +132,6 @@ export function isSoundEnabled() {
 
 export function setSoundEnabled(next) {
   enabled = Boolean(next)
-  try {
-    window.localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off')
-  } catch {
-    // Storage can be blocked; the setting then lasts for this visit only
-  }
   if (enabled) wake()
   else stopMusic()
   listeners.forEach((listener) => listener())
@@ -155,12 +142,17 @@ export function subscribeSound(listener) {
   return () => listeners.delete(listener)
 }
 
-// One page-wide listener: the first click or key press starts saved sound,
-// and every button or link press gives a click while sound is on
+// One page-wide listener: every button or link press gives a click while sound is on
 let installed = false
 export function installSound() {
   if (installed || typeof document === 'undefined') return
   installed = true
+  try {
+    // Older versions saved the setting; clear it so it can't come back
+    window.localStorage.removeItem(OLD_KEY)
+  } catch {
+    // Storage can be blocked; nothing to clear then
+  }
   document.addEventListener(
     'pointerdown',
     (event) => {
