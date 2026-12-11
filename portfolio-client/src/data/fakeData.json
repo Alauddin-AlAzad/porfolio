@@ -1,11 +1,11 @@
 {
   "profile": {
-    "name": "Prasoon Mahawar",
-    "firstName": "Prasoon",
+    "name": "Your Name",
+    "firstName": "Your",
     "headline": [
-      "Machine Learning Engineer",
-      "FullStack Engineer",
-      "F1 Enthusiast"
+      "Your main role",
+      "Your second role",
+      "Something you enjoy"
     ],
     "availableForHire": true,
     "email": null,
@@ -16,10 +16,10 @@
     "funSideCta": "Get to the fun side",
     "funSideDisclaimer": "Disclaimer: Interact with different object in the scene",
     "footer": {
-      "copyright": "© 2026 Prasoon Mahawar. All rights reserved.",
+      "copyright": "© 2026 Your Name. All rights reserved.",
       "tagline": "🤘🏻 Busy being awesome"
     },
-    "handle": "@prasoonmahawar"
+    "handle": "@yourhandle"
   },
   "socials": [
     {
@@ -52,12 +52,12 @@
     {
       "id": 1,
       "type": "education",
-      "organization": "Liverpool John Moores University",
-      "role": "Master of Science(MS) in AI&ML",
+      "organization": "Placeholder school 1",
+      "role": "Your degree",
       "start": "Jan 2023",
       "end": "Jul 2025",
-      "location": "Liverpool, UK (Remote)",
-      "logo": "/images/career/ljmu.png",
+      "location": "City, Country",
+      "logo": null,
       "links": {
         "website": null,
         "twitter": null,
@@ -67,56 +67,56 @@
     {
       "id": 2,
       "type": "work",
-      "organization": "Agilite",
-      "role": "Senior Software Developer",
+      "organization": "Placeholder company 2",
+      "role": "Your role",
       "start": "Jan 2023",
       "end": "Jul 2025",
-      "location": "Liverpool, UK (Remote)",
-      "logo": "/images/career/agilite.png",
+      "location": "City, Country",
+      "logo": null,
       "links": {}
     },
     {
       "id": 3,
       "type": "work",
-      "organization": "Maximl Labs",
-      "role": "Senior Software Developer",
+      "organization": "Placeholder company 3",
+      "role": "Your role",
       "start": "Jan 2023",
       "end": "Jul 2025",
-      "location": "Liverpool, UK (Remote)",
-      "logo": "/images/career/maximl-labs.png",
+      "location": "City, Country",
+      "logo": null,
       "links": {}
     },
     {
       "id": 4,
       "type": "work",
-      "organization": "Oracle Solution Services(India)",
-      "role": "Staff Consultant",
+      "organization": "Placeholder company 4",
+      "role": "Your role",
       "start": "Jan 2023",
       "end": "Jul 2025",
-      "location": "Liverpool, UK (Remote)",
-      "logo": "/images/career/oracle.png",
+      "location": "City, Country",
+      "logo": null,
       "links": {}
     },
     {
       "id": 5,
       "type": "work",
-      "organization": "ASM Enterprise Solutions",
-      "role": "Associate Consultant",
+      "organization": "Placeholder company 5",
+      "role": "Your role",
       "start": "Jan 2023",
       "end": "Jul 2025",
-      "location": "Liverpool, UK (Remote)",
-      "logo": "/images/career/asm-enterprise.svg",
+      "location": "City, Country",
+      "logo": null,
       "links": {}
     },
     {
       "id": 6,
       "type": "education",
-      "organization": "Poornima College of Engineering",
-      "role": "Bachelor of Technology (B.Tech), Computer Science",
+      "organization": "Placeholder school 6",
+      "role": "Your degree",
       "start": "Jan 2023",
       "end": "Jul 2025",
-      "location": "Liverpool, UK (Remote)",
-      "logo": "/images/career/poornima-college.png",
+      "location": "City, Country",
+      "logo": null,
       "links": {}
     }
   ],
@@ -221,10 +221,10 @@
   "projects": [
     {
       "id": 1,
-      "slug": "sudoresume",
+      "slug": "sample-project-1",
       "number": "no. 001",
-      "title": "SudoResume",
-      "description": "AI-Powered Platform for ATS-Friendly and Optimized Resumes.",
+      "title": "Sample Project 1",
+      "description": "Replace with a one-line description of your project.",
       "status": "live",
       "tags": [
         "NextJS",
@@ -235,9 +235,9 @@
         "HTML",
         "Langchain"
       ],
-      "image": "/images/projects/sudoresume.svg",
+      "image": null,
       "links": {
-        "live": "https://sudoresume.com/",
+        "live": null,
         "source": null
       },
       "featured": true,
@@ -247,10 +247,10 @@
     },
     {
       "id": 2,
-      "slug": "production-rag-pipeline",
+      "slug": "sample-project-2",
       "number": "no. 002",
-      "title": "Production RAG Pipeline",
-      "description": "A production-ready retrieval-augmented generation pipeline.",
+      "title": "Sample Project 2",
+      "description": "Replace with a one-line description of your project.",
       "status": "archived",
       "tags": [
         "Python",
@@ -261,10 +261,10 @@
         "LLM",
         "AI"
       ],
-      "image": "/images/projects/production-rag-pipeline.svg",
+      "image": null,
       "links": {
         "live": null,
-        "source": "https://github.com/prasoonmhwr/rag-pipeline"
+        "source": null
       },
       "featured": true,
       "comingSoon": true,
@@ -273,10 +273,10 @@
     },
     {
       "id": 3,
-      "slug": "ai-text-detection-model",
+      "slug": "sample-project-3",
       "number": "no. 003",
-      "title": "AI Text Detection Model",
-      "description": "A machine-learning model for detecting AI-generated text.",
+      "title": "Sample Project 3",
+      "description": "Replace with a one-line description of your project.",
       "status": "live",
       "tags": [
         "Pytorch",
@@ -286,10 +286,10 @@
         "Deep Learning",
         "Python"
       ],
-      "image": "/images/projects/ai-text-detection-model.svg",
+      "image": null,
       "links": {
-        "live": "https://realtext.vercel.app/",
-        "source": "#"
+        "live": null,
+        "source": null
       },
       "featured": true,
       "comingSoon": true,
@@ -298,10 +298,10 @@
     },
     {
       "id": 4,
-      "slug": "prompt-forge",
+      "slug": "sample-project-4",
       "number": "no. 004",
-      "title": "Prompt Forge",
-      "description": "Create, test and organize reusable prompts for LLM workflows.",
+      "title": "Sample Project 4",
+      "description": "Replace with a one-line description of your project.",
       "status": "live",
       "tags": [
         "TypeScript",
@@ -310,9 +310,9 @@
         "Tailwind",
         "Langchain"
       ],
-      "image": "/images/projects/prompt-forge.svg",
+      "image": null,
       "links": {
-        "live": "https://prompt-forge-v1.vercel.app/",
+        "live": null,
         "source": null
       },
       "featured": true,
@@ -322,9 +322,9 @@
     },
     {
       "id": 5,
-      "slug": "ask-the-web",
+      "slug": "sample-project-5",
       "number": "no. 005",
-      "title": "Ask the Web",
+      "title": "Sample Project 5",
       "description": "",
       "status": "live",
       "tags": [
@@ -337,7 +337,7 @@
       ],
       "image": null,
       "links": {
-        "live": "#",
+        "live": null,
         "source": null
       },
       "featured": false,
@@ -345,10 +345,10 @@
     },
     {
       "id": 6,
-      "slug": "melanoma-detection",
+      "slug": "sample-project-6",
       "number": "no. 006",
-      "title": "Melanoma Detection",
-      "description": "A deep-learning project for melanoma image detection.",
+      "title": "Sample Project 6",
+      "description": "Replace with a one-line description of your project.",
       "status": "archived",
       "tags": [
         "Machine Learning",
@@ -359,10 +359,10 @@
         "Pandas",
         "Keras"
       ],
-      "image": "/images/projects/melanoma-detection.svg",
+      "image": null,
       "links": {
         "live": null,
-        "source": "https://github.com/prasoonmhwr/Malenoma_Detection_Assignment"
+        "source": null
       },
       "featured": true,
       "comingSoon": true,
@@ -371,10 +371,10 @@
     },
     {
       "id": 7,
-      "slug": "news-recommendation-system",
+      "slug": "sample-project-7",
       "number": "no. 007",
-      "title": "News Recommendation System",
-      "description": "A personalized news recommender using machine-learning techniques.",
+      "title": "Sample Project 7",
+      "description": "Replace with a one-line description of your project.",
       "status": "archived",
       "tags": [
         "Pandas",
@@ -382,10 +382,10 @@
         "Machine Learning",
         "Python"
       ],
-      "image": "/images/projects/news-recommendation-system.svg",
+      "image": null,
       "links": {
         "live": null,
-        "source": "#"
+        "source": null
       },
       "featured": true,
       "comingSoon": true,
@@ -394,10 +394,10 @@
     },
     {
       "id": 8,
-      "slug": "quicktag",
+      "slug": "sample-project-8",
       "number": "no. 008",
-      "title": "QuickTag",
-      "description": "A quick tagging app built with a modern full-stack toolkit.",
+      "title": "Sample Project 8",
+      "description": "Replace with a one-line description of your project.",
       "status": "live",
       "tags": [
         "Postgres",
@@ -407,10 +407,10 @@
         "HTML",
         "Tailwind"
       ],
-      "image": "/images/projects/quicktag.svg",
+      "image": null,
       "links": {
-        "live": "https://quicktag.fyi/",
-        "source": "https://github.com/prasoonmhwr/quick-tag"
+        "live": null,
+        "source": null
       },
       "featured": true,
       "comingSoon": true,
@@ -419,9 +419,9 @@
     },
     {
       "id": 9,
-      "slug": "portfolio-version-1",
+      "slug": "sample-project-9",
       "number": "no. 009",
-      "title": "Portfolio Version 1",
+      "title": "Sample Project 9",
       "description": "",
       "status": "live",
       "tags": [
@@ -432,7 +432,7 @@
       ],
       "image": null,
       "links": {
-        "live": "#",
+        "live": null,
         "source": null
       },
       "featured": false,
@@ -440,9 +440,9 @@
     },
     {
       "id": 10,
-      "slug": "emotion-drive-music-recommendation",
+      "slug": "sample-project-10",
       "number": "no. 010",
-      "title": "Emotion Drive Music Recommendation",
+      "title": "Sample Project 10",
       "status": "archived",
       "description": "",
       "tags": [
@@ -453,16 +453,16 @@
       "image": null,
       "links": {
         "live": null,
-        "source": "#"
+        "source": null
       },
       "featured": false,
       "comingSoon": false
     },
     {
       "id": 11,
-      "slug": "background-remover",
+      "slug": "sample-project-11",
       "number": "no. 011",
-      "title": "Background Remover",
+      "title": "Sample Project 11",
       "status": "live",
       "description": "",
       "tags": [
@@ -473,7 +473,7 @@
       ],
       "image": null,
       "links": {
-        "live": "#",
+        "live": null,
         "source": null
       },
       "featured": false,
@@ -481,9 +481,9 @@
     },
     {
       "id": 12,
-      "slug": "telecom-churn",
+      "slug": "sample-project-12",
       "number": "no. 012",
-      "title": "Telecom Churn",
+      "title": "Sample Project 12",
       "status": "archived",
       "description": "",
       "tags": [
@@ -495,16 +495,16 @@
       "image": null,
       "links": {
         "live": null,
-        "source": "#"
+        "source": null
       },
       "featured": false,
       "comingSoon": false
     },
     {
       "id": 13,
-      "slug": "current-portfolio",
+      "slug": "sample-project-13",
       "number": "no. 013",
-      "title": "Current Portfolio",
+      "title": "Sample Project 13",
       "status": "live",
       "description": "",
       "tags": [
@@ -518,7 +518,7 @@
       ],
       "image": null,
       "links": {
-        "live": "#",
+        "live": null,
         "source": null
       },
       "featured": false,
@@ -526,9 +526,9 @@
     },
     {
       "id": 14,
-      "slug": "diablo",
+      "slug": "sample-project-14",
       "number": "no. 014",
-      "title": "Diablo",
+      "title": "Sample Project 14",
       "status": "archived",
       "description": "",
       "tags": [
@@ -537,7 +537,7 @@
       "image": null,
       "links": {
         "live": null,
-        "source": "#"
+        "source": null
       },
       "featured": false,
       "comingSoon": false
@@ -546,9 +546,9 @@
   "blogs": [
     {
       "id": 1,
-      "slug": "charting-your-course",
-      "title": "Charting Your Course",
-      "subtitle": "How to Launch an AI Research Career in 2026",
+      "slug": "sample-note-1",
+      "title": "Sample note 1",
+      "subtitle": "Replace with your own note.",
       "date": "2026-03-13",
       "tags": [
         "AI"
@@ -557,9 +557,9 @@
     },
     {
       "id": 2,
-      "slug": "how-not-to-do-a-research",
-      "title": "How not to do a research",
-      "subtitle": "The Anti-Handbook",
+      "slug": "sample-note-2",
+      "title": "Sample note 2",
+      "subtitle": "Replace with your own note.",
       "date": "2026-03-06",
       "tags": [
         "Research"
@@ -568,9 +568,9 @@
     },
     {
       "id": 3,
-      "slug": "sam-3d",
-      "title": "SAM 3D",
-      "subtitle": "Powerful 3D Reconstruction for Physical World Images",
+      "slug": "sample-note-3",
+      "title": "Sample note 3",
+      "subtitle": "Replace with your own note.",
       "date": "2026-03-04",
       "tags": [
         "3D Object Generation"
@@ -579,9 +579,9 @@
     },
     {
       "id": 4,
-      "slug": "beyond-the-prompt",
-      "title": "Beyond the Prompt",
-      "subtitle": "Unmasking AI Authorship Through Stylometry.",
+      "slug": "sample-note-4",
+      "title": "Sample note 4",
+      "subtitle": "Replace with your own note.",
       "date": "2025-01-04",
       "tags": [
         "AI Authorship"
@@ -590,9 +590,9 @@
     },
     {
       "id": 5,
-      "slug": "nginx",
-      "title": "Nginx",
-      "subtitle": "A beginners guide to Nginx.",
+      "slug": "sample-note-5",
+      "title": "Sample note 5",
+      "subtitle": "Replace with your own note.",
       "date": "2022-03-27",
       "tags": [
         "Nginx"
@@ -601,9 +601,9 @@
     },
     {
       "id": 6,
-      "slug": "introduction-to-git",
-      "title": "Introduction to Git",
-      "subtitle": "Introduction to Git.",
+      "slug": "sample-note-6",
+      "title": "Sample note 6",
+      "subtitle": "Replace with your own note.",
       "date": "2019-08-28",
       "tags": [
         "Git"
@@ -614,123 +614,123 @@
   "certifications": [
     {
       "id": 1,
-      "title": "Building Ambient Agents with LangGraph",
-      "issuer": "LangChain Academy",
+      "title": "Sample certification 1",
+      "issuer": "Issuer name",
       "date": "2025-07-26",
       "logo": null,
-      "url": "https://academy.langchain.com/certificates/h7mct4cfbg"
+      "url": null
     },
     {
       "id": 2,
-      "title": "Hugging Face Agents Course",
-      "issuer": "Hugging Face",
+      "title": "Sample certification 2",
+      "issuer": "Issuer name",
       "date": "2025-06-23",
       "logo": null,
-      "url": "https://cdn-uploads.huggingface.co/production/uploads/noauth/R6_9fP3HJXTKqFThVhsD6.webp"
+      "url": null
     },
     {
       "id": 3,
-      "title": "Three.js Journey",
-      "issuer": "threejs.journey",
+      "title": "Sample certification 3",
+      "issuer": "Issuer name",
       "date": "2024-12-08",
       "logo": null,
-      "url": "https://threejs-journey.com/certificate/view/6385"
+      "url": null
     },
     {
       "id": 4,
-      "title": "Fundamentals of Accelerated Computing with CUDA Python",
-      "issuer": "NVIDIA",
+      "title": "Sample certification 4",
+      "issuer": "Issuer name",
       "date": "2024-07-19",
       "logo": null,
-      "url": "https://learn.nvidia.com/certificates?id=N7f0NzfWQwGuVSO6WQKQNw"
+      "url": null
     },
     {
       "id": 5,
-      "title": "Front End Web Developer Nanodegree",
-      "issuer": "Udacity",
+      "title": "Sample certification 5",
+      "issuer": "Issuer name",
       "date": "2021-06-12",
       "logo": null,
-      "url": "https://www.udacity.com/certificate/WMANP5L4"
+      "url": null
     },
     {
       "id": 6,
-      "title": "Lyft Back-End Engineering Virtual Experience Program",
-      "issuer": "Forage",
+      "title": "Sample certification 6",
+      "issuer": "Issuer name",
       "date": "2022-08-21",
       "logo": null,
-      "url": "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Lyft/xSw9echtixLAoPdsH_Lyft_hJ4GMPqFuqSD4gZMr_1661103104218_completion_certificate.pdf"
+      "url": null
     },
     {
       "id": 7,
-      "title": "PostgreSQL for Everybody",
-      "issuer": "Coursera",
+      "title": "Sample certification 7",
+      "issuer": "Issuer name",
       "date": "2021-05-06",
       "logo": null,
-      "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/JP4R888BSDKL"
+      "url": null
     },
     {
       "id": 8,
-      "title": "[PCAP-31-03] PCAP – Certified Associate in Python Programming",
-      "issuer": "Python Institute",
+      "title": "Sample certification 8",
+      "issuer": "Issuer name",
       "date": "2021-02-01",
       "logo": null,
-      "url": "https://www.credly.com/badges/030f7c29-c305-45b0-ae36-9ecc7513dc64"
+      "url": null
     },
     {
       "id": 9,
-      "title": "Introduction to TensorFlow for Artificial Intelligence, ML, and DL",
-      "issuer": "Coursera",
+      "title": "Sample certification 9",
+      "issuer": "Issuer name",
       "date": "2020-07-12",
       "logo": null,
-      "url": "https://www.coursera.org/account/accomplishments/verify/RXBFHLSQ7K2N"
+      "url": null
     },
     {
       "id": 10,
-      "title": "Algorithm and Data Structures",
-      "issuer": "AlgoExpert",
+      "title": "Sample certification 10",
+      "issuer": "Issuer name",
       "date": "2020-04-24",
       "logo": null,
-      "url": "https://certificate.algoexpert.io/AlgoExpert%20Certificate%20AE-ef9887b724"
+      "url": null
     }
   ],
   "streams": {
-    "channelUrl": "https://youtube.com/@prasoonmahawarYT/",
+    "channelUrl": null,
     "videos": [
       {
         "id": 1,
-        "title": "GPU Kernel Engineering",
-        "label": "Series [Trailer]",
+        "title": "Sample video 1",
+        "label": null,
         "duration": "00:03:36",
         "track": "V3",
-        "thumbnail": "https://i.ytimg.com/vi/cibk7G-jHQw/maxresdefault.jpg",
-        "url": "https://www.youtube.com/watch?v=cibk7G-jHQw"
+        "thumbnail": null,
+        "url": null
       },
       {
         "id": 2,
-        "title": "Production RAG Pipeline",
+        "title": "Sample video 2",
         "label": null,
         "duration": "02:25:48",
         "track": "V2",
-        "thumbnail": "https://i.ytimg.com/vi/-GK1e4KZqhw/maxresdefault.jpg",
-        "url": "https://www.youtube.com/watch?v=-GK1e4KZqhw"
+        "thumbnail": null,
+        "url": null
       },
       {
         "id": 3,
-        "title": "Build Your Own LLM",
+        "title": "Sample video 3",
         "label": null,
         "duration": "01:51:16",
         "track": "V1",
-        "thumbnail": "https://i.ytimg.com/vi/w5jCfXLh6_I/maxresdefault.jpg",
-        "url": "https://youtube.com/watch?v=w5jCfXLh6_I"
+        "thumbnail": null,
+        "url": null
       },
       {
         "id": 4,
-        "title": "Google DeepMind's Embedding Gemma",
+        "title": "Sample video 4",
         "label": null,
         "duration": "01:44:09",
         "track": "V3",
-        "thumbnail": "https://i.ytimg.com/vi/rxOUmSJTQBk/maxresdefault.jpg",
-        "url": "https://www.youtube.com/watch?v=rxOUmSJTQBk"
+        "thumbnail": null,
+        "url": null
       }
     ]
   },
