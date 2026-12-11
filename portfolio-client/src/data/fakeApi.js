@@ -13,6 +13,7 @@ export const fakeApi = {
   getBlogBySlug: (slug) => respond(data.blogs.find((b) => b.slug === slug) ?? null),
   getCertifications: () => respond(data.certifications),
   getStreams: () => respond(data.streams),
+  // fakeData holds one rolling year, so there is no year list to pick from.
   getContributions: () => respond(data.contributions),
   sendContact: () => Promise.reject(new Error('The contact form needs the server (set VITE_API_URL).')),
 }
