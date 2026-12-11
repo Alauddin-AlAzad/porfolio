@@ -7,7 +7,9 @@ import { useProjects } from '../../hooks/useProjects'
 import { useSkills } from '../../hooks/useSkills'
 import { useCareer } from '../../hooks/useCareer'
 import { useCertifications } from '../../hooks/useCertifications'
-import { MoonIcon, SunIcon } from '../ui/icons'
+import { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon } from '../ui/icons'
+import { useSound } from '../../hooks/useSound'
+import { playClick } from '../../lib/sound'
 import { cn } from '../../lib/cn'
 import { createParkScene } from './createParkScene'
 import { BOARD_TABS } from './billboardScreen'
@@ -60,7 +62,7 @@ function StandLightbox({ view, education, certifications, onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute top-4 right-16 flex size-10 items-center justify-center rounded-full font-heading text-section text-scene-paper hover:bg-scene-screen/60"
+        className="absolute top-16 right-4 flex size-10 items-center justify-center rounded-full font-heading text-section text-scene-paper hover:bg-scene-screen/60"
       >
         ×
       </button>
@@ -79,6 +81,7 @@ export default function FunScene() {
   const [caption, setCaption] = useState(null)
   const [failed, setFailed] = useState(false)
   const [standView, setStandView] = useState(null)
+  const { soundEnabled, toggleSound } = useSound()
   const [fontsReady, setFontsReady] = useState(false)
 
   const { data: profile } = useProfile()
@@ -190,7 +193,10 @@ export default function FunScene() {
         content,
         night: document.documentElement.classList.contains('dark'),
         reducedMotion,
-        onSelect: (action) => selectRef.current(action),
+        onSelect: (action) => {
+          playClick()
+          selectRef.current(action)
+        },
         onHover: setHovered,
       })
     } catch {
@@ -260,6 +266,15 @@ export default function FunScene() {
         className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-scene-lamp-glow text-scene-screen shadow-lg transition-transform hover:scale-105"
       >
         {night ? <SunIcon /> : <MoonIcon />}
+      </button>
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'}
+        aria-pressed={soundEnabled}
+        className="absolute top-4 right-16 flex size-10 items-center justify-center rounded-full bg-scene-screen/70 text-scene-paper shadow-lg backdrop-blur transition-transform hover:scale-105"
+      >
+        {soundEnabled ? <SoundOnIcon className="size-5" /> : <SoundOffIcon className="size-5" />}
       </button>
 
       {focus === 'resume' && content && (

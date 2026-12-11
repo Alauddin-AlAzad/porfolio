@@ -3,10 +3,9 @@ import { useCallback, useEffect, useState } from 'react'
 const STORAGE_KEY = 'portfolio-theme'
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'light'
-  const saved = localStorage.getItem(STORAGE_KEY)
-  if (saved === 'light' || saved === 'dark') return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  if (typeof window === 'undefined') return 'dark'
+  // Dark by default; a visitor who picked light keeps it
+  return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark'
 }
 
 /** Toggles the `.dark` class on <html> and remembers the choice in localStorage. */
