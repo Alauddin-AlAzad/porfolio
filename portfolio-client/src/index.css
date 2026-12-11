@@ -170,6 +170,13 @@
   --color-scene-reed: #4d6b2f;
   --color-scene-sign: #7a1f2b;
   --color-scene-firefly: #fde68a;
+  --color-scene-board-bg: #05040c;
+  --color-scene-tile-from: #0d0b3d;
+  --color-scene-tile-to: #3b22c9;
+  --color-scene-tab-active: #a855f7;
+  --color-scene-name-side: #6e6880;
+  --color-scene-exit: #c026d3;
+  --color-scene-rim: #c9b8a8;
 }
 
 .dark {
