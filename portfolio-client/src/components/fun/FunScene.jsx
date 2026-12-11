@@ -10,6 +10,7 @@ import { useCertifications } from '../../hooks/useCertifications'
 import { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon } from '../ui/icons'
 import { useSound } from '../../hooks/useSound'
 import { playClick } from '../../lib/sound'
+import { downloadFile, fileBaseName } from '../../lib/download'
 import { cn } from '../../lib/cn'
 import { createParkScene } from './createParkScene'
 import { BOARD_TABS } from './billboardScreen'
@@ -153,7 +154,7 @@ export default function FunScene() {
   useEffect(() => {
     selectRef.current = (action) => {
       if (action === 'billboard' || action === 'resume') return setFocus(action)
-      if (action === 'stand:r') return isLink(profile?.resumeUrl) ? openLink(profile.resumeUrl) : showCaption('Add your résumé link in the admin panel')
+      if (action === 'stand:r') return isLink(profile?.resumeUrl) ? downloadFile(profile.resumeUrl, fileBaseName(profile.name)) : showCaption('Add your résumé link in the admin panel')
       if (action === 'stand:e') return setStandView('education')
       if (action === 'stand:c') return setStandView('certifications')
       if (action === 'minimal') return navigate('/')

@@ -4,6 +4,7 @@ import { loadMotionFeatures } from '../../lib/loadMotion'
 import { useCareer } from '../../hooks/useCareer'
 import { useProfile } from '../../hooks/useProfile'
 import { cn } from '../../lib/cn'
+import { downloadFile, fileBaseName } from '../../lib/download'
 import Container from '../layout/Container'
 import SectionHeader from '../ui/SectionHeader'
 import OutlineButton from '../ui/OutlineButton'
@@ -239,6 +240,12 @@ export default function Career() {
           <span className="font-body text-body text-text-subtle dark:text-text-secondary/70">Need a copy?</span>
           <OutlineButton
             href={profile?.resumeUrl || undefined}
+            download={profile?.resumeUrl ? '' : undefined}
+            onClick={(event) => {
+              if (!profile?.resumeUrl || event.metaKey || event.ctrlKey || event.shiftKey) return
+              event.preventDefault()
+              downloadFile(profile.resumeUrl, fileBaseName(profile.name))
+            }}
             className="h-9 w-24 gap-2 rounded-md border-border-strong bg-bg-muted px-2 font-body text-body font-normal text-text-strong shadow-none hover:bg-bg-muted/80 dark:border-border-strong dark:bg-bg-page dark:text-text-subtle dark:hover:bg-bg-muted"
           >
             <FileDownloadIcon className="size-3" />
