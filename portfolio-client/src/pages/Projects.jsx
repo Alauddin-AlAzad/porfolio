@@ -7,6 +7,7 @@ import { cn } from '../lib/cn'
 import { MoonIcon, SunIcon } from '../components/ui/icons'
 import SpecimenCard from '../components/projects/SpecimenCard'
 import VisitorPass from '../components/projects/VisitorPass'
+import { SITE_NAME } from '../config/site'
 
 const PAGE_SIZE = 9
 
@@ -19,7 +20,7 @@ export default function Projects() {
   const [filterOpen, setFilterOpen] = useState(false)
   const filterRef = useRef(null)
 
-  const name = profile?.name ?? ''
+  const name = profile?.name || SITE_NAME
   const query = params.get('q') ?? ''
   const activeTag = params.get('tag') ?? ''
 

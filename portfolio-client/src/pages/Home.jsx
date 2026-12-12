@@ -15,6 +15,7 @@ import PrefetchLink from '../components/layout/PrefetchLink'
 import Button from '../components/ui/Button'
 import SocialLink from '../components/ui/SocialLink'
 import avatar from '../assets/images/avatar.svg'
+import { FUN_SIDE_CTA, FUN_SIDE_PROMPT, SITE_NAME } from '../config/site'
 
 const AURA_CIRCLES = [
   // Top edge swells
@@ -158,7 +159,7 @@ export default function Home() {
         <div className="flex flex-col items-start border-x border-transparent px-3 pt-6 [border-image:linear-gradient(to_bottom,var(--color-border-default),transparent)_1] dark:[border-image:linear-gradient(to_bottom,var(--color-banner-radial-dark),transparent)_1]">
           <div className="overflow-hidden">
             <h1 className="move-up-ani font-heading text-[1.875rem] leading-9 font-bold text-text-strong sm:text-display">
-              {profile?.name}
+              {SITE_NAME}
             </h1>
           </div>
           <div className="overflow-hidden">
@@ -184,19 +185,27 @@ export default function Home() {
           </div>
           <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
 
-          {profile?.funSidePrompt && (
-            <div className="mt-6 hidden min-h-14 flex-wrap items-center gap-5 sm:flex sm:gap-10">
-              <p className="font-heading text-hero-title leading-7 font-thin tracking-wider text-text-subtle dark:text-text-secondary/70">
-                {profile.funSidePrompt}
-              </p>
-              <span className="fsb-wrap my-2 sm:mr-2">
-                <FunSideAura />
-                <PrefetchLink to="/interesting" className="fsb">
-                  <span>{profile.funSideCta}</span>
-                </PrefetchLink>
-              </span>
-            </div>
-          )}
+          {/* Phones: a compact button without the water aura */}
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:hidden">
+            <p className="font-heading text-body leading-6 font-thin tracking-wide text-text-subtle dark:text-text-secondary/70">
+              {profile?.funSidePrompt || FUN_SIDE_PROMPT}
+            </p>
+            <PrefetchLink to="/interesting" className="fsb fsb--sm shrink-0">
+              <span>{profile?.funSideCta || FUN_SIDE_CTA}</span>
+            </PrefetchLink>
+          </div>
+
+          <div className="mt-6 hidden min-h-14 flex-wrap items-center gap-5 sm:flex sm:gap-10">
+            <p className="font-heading text-hero-title leading-7 font-thin tracking-wider text-text-subtle dark:text-text-secondary/70">
+              {profile?.funSidePrompt || FUN_SIDE_PROMPT}
+            </p>
+            <span className="fsb-wrap my-2 sm:mr-2">
+              <FunSideAura />
+              <PrefetchLink to="/interesting" className="fsb">
+                <span>{profile?.funSideCta || FUN_SIDE_CTA}</span>
+              </PrefetchLink>
+            </span>
+          </div>
 
           {socials.length > 0 && (
             <div className="mt-5 mb-2 flex w-full flex-wrap items-center justify-center gap-6 border-y border-transparent py-3 [border-image:linear-gradient(to_right,transparent,var(--color-border-default),var(--color-border-default),transparent)_1] sm:mt-7 sm:flex-nowrap sm:gap-8 dark:[border-image:linear-gradient(to_right,transparent,var(--color-banner-radial-dark),var(--color-banner-radial-dark),transparent)_1]">
