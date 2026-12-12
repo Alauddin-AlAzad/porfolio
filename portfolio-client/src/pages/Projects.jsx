@@ -14,7 +14,7 @@ const PAGE_SIZE = 9
 
 /** /projects: the "Field Journal" index of every project, with its own nav, theme and footer. */
 export default function Projects() {
-  usePageMeta({ title: 'Projects', description: `Projects by ${SITE_NAME}, web developer: what each one does, the tools used, and links to the live site and source.` })
+  usePageMeta({ title: 'Projects', description: `Projects by ${SITE_NAME}, software engineer: what each one does, the tools used, and links to the live site and source.` })
   const { data: projects = [], isLoading } = useProjects()
   const { data: profile } = useProfile()
   const { isDark, toggleTheme } = useTheme()
