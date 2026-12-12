@@ -16,6 +16,7 @@ import Button from '../components/ui/Button'
 import SocialLink from '../components/ui/SocialLink'
 import avatar from '../assets/images/avatar.svg'
 import { FUN_SIDE_CTA, FUN_SIDE_PROMPT, SITE_NAME } from '../config/site'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 const AURA_CIRCLES = [
   // Top edge swells
@@ -127,6 +128,7 @@ function FunSideAura() {
 }
 
 export default function Home() {
+  usePageMeta()
   const { data: profile } = useProfile()
   const { data: socials = [] } = useSocials()
   const [contactOpen, setContactOpen] = useState(false)

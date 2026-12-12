@@ -6,6 +6,7 @@ import { adminApi } from '../../data/adminApi'
 import { usingFakeApi } from '../../data/api'
 import { useAdminMe } from '../../hooks/useAdmin'
 import { cn } from '../../lib/cn'
+import { usePageMeta } from '../../hooks/usePageMeta'
 
 const NAV = [
   ['/admin', 'Profile'],
@@ -31,6 +32,7 @@ export function NeedsServer() {
 
 /** Admin shell: signs out visitors who aren't logged in, sidebar on desktop, tabs on mobile. */
 export default function AdminLayout() {
+  usePageMeta({ title: 'Admin', noindex: true })
   const { data: me, isLoading, isError } = useAdminMe()
   const navigate = useNavigate()
   const location = useLocation()

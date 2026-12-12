@@ -1,12 +1,14 @@
 import { lazy, Suspense, useState } from 'react'
 import { useProfile } from '../hooks/useProfile'
 import Container from '../components/layout/Container'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 // three.js only downloads once the visitor presses Enter (or hovers it).
 const loadFunScene = () => import('../components/fun/FunScene.jsx')
 const FunScene = lazy(loadFunScene)
 
 export default function FunSide() {
+  usePageMeta({ title: 'Fun side', description: 'An interactive 3D version of the Alauddin Al Azad portfolio.' })
   const { data: profile } = useProfile()
   const [entered, setEntered] = useState(false)
 

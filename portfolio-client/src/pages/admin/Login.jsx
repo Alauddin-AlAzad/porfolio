@@ -7,8 +7,10 @@ import { usingFakeApi } from '../../data/api'
 import { inputClass } from '../../components/admin/formUtils'
 import { NeedsServer } from '../../components/admin/AdminLayout'
 import { PrimaryButton } from '../../components/admin/Editors'
+import { usePageMeta } from '../../hooks/usePageMeta'
 
 export default function Login() {
+  usePageMeta({ title: 'Admin login', noindex: true })
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)

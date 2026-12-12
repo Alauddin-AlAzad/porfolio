@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useBlogs } from '../hooks/useBlogs'
 import { cn } from '../lib/cn'
 import Container from '../components/layout/Container'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 function formatBlogDate(dateStr) {
   if (!dateStr) return ''
@@ -11,6 +12,7 @@ function formatBlogDate(dateStr) {
 }
 
 export default function Blogs() {
+  usePageMeta({ title: 'Notes', description: 'Notes and articles by Alauddin Al Azad on web development and things worth sharing.' })
   const { data: blogs = [], isLoading } = useBlogs()
   const [params, setParams] = useSearchParams()
   const selectedTag = params.get('tag') || 'all'
