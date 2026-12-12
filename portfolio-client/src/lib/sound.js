@@ -4,8 +4,12 @@
 // Browsers only let a page start sound after a click or key press, which the toggle is.
 
 const OLD_KEY = 'sound'
-const MUSIC_VOLUME = 0.16
+// Phone speakers can't play the low notes and the quiet mix that sound fine on a laptop,
+// so on touch devices the tune is played an octave higher, brighter and louder.
+const PHONE = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
+const MUSIC_VOLUME = PHONE ? 0.5 : 0.16
 const CLICK_VOLUME = 0.12
+const OCTAVE_SHIFT = PHONE ? 12 : 0
 
 // A slow four-chord loop (Am, F, C, G), two bars each at 76 bpm, with a gentle arpeggio on top
 const BEAT = 60 / 76
@@ -26,12 +30,18 @@ let scheduler = 0
 let nextBarTime = 0
 let bar = 0
 
-const midiToHz = (note) => 440 * 2 ** ((note - 69) / 12)
+const midiToHz = (note) => 440 * 2 ** ((note + OCTAVE_SHIFT - 69) / 12)
 
 function audio() {
   if (ctx) return ctx
   const AudioContextClass = window.AudioContext || window.webkitAudioContext
   if (!AudioContextClass) return null
+  // iPhone: play as media, so the silent switch doesn't mute the music (Safari 17+)
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'
+  } catch {
+    // Not supported; nothing to set
+  }
   ctx = new AudioContextClass()
   master = ctx.createGain()
   master.gain.value = 1
@@ -41,7 +51,7 @@ function audio() {
   musicBus.gain.value = 0
   const filter = ctx.createBiquadFilter()
   filter.type = 'lowpass'
-  filter.frequency.value = 1800
+  filter.frequency.value = PHONE ? 4200 : 1800
   const delay = ctx.createDelay(1)
   delay.delayTime.value = BEAT * 0.75
   const feedback = ctx.createGain()
@@ -102,16 +112,28 @@ function stopMusic() {
   musicBus.gain.setTargetAtTime(0, ctx.currentTime, 0.25)
 }
 
-// Starts sound if it is on; called from a click or key press, which browsers require
+// Mobile browsers (iOS above all) only start audio from a tap, click or key press,
+// and sometimes stay silent until a sound is played inside that same event.
+function resume() {
+  if (ctx.state !== 'running') {
+    ctx.resume().catch(() => {})
+    const silent = ctx.createBufferSource()
+    silent.buffer = ctx.createBuffer(1, 1, 22050)
+    silent.connect(ctx.destination)
+    silent.start(0)
+  }
+}
+
+// Starts sound if it is on; called from a click, tap or key press, which browsers require
 function wake() {
   if (!enabled || !audio()) return
-  if (ctx.state === 'suspended') ctx.resume()
+  resume()
   startMusic()
 }
 
 export function playClick() {
   if (!enabled || !audio()) return
-  if (ctx.state === 'suspended') ctx.resume()
+  resume()
   const now = ctx.currentTime
   const osc = ctx.createOscillator()
   const env = ctx.createGain()
@@ -162,4 +184,11 @@ export function installSound() {
     { capture: true },
   )
   document.addEventListener('keydown', wake, { capture: true })
+  // On phones a touch's pointerdown doesn't count as a user gesture; touchend and click do
+  document.addEventListener('touchend', wake, { capture: true, passive: true })
+  document.addEventListener('click', wake, { capture: true })
+  // iOS pauses audio when the tab is hidden or a call comes in; pick it back up on return
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && enabled && ctx && ctx.state !== 'running') ctx.resume().catch(() => {})
+  })
 }

@@ -7,6 +7,7 @@ import SocialLink from '../ui/SocialLink'
 import Container from './Container'
 import ContactDialog from './ContactDialog'
 import illustration from '../../assets/images/footer-illustration.png'
+import { SITE_NAME } from '../../config/site'
 
 // Keep footer links in the order used by the Figma social row.
 const FOOTER_SOCIALS = ['linkedin', 'twitter', 'github', 'youtube', 'peerlist']
@@ -57,11 +58,9 @@ export default function Footer() {
       {/* Outlined name + copyright */}
       <div className="bg-[linear-gradient(to_bottom,transparent,transparent,var(--color-footer-glow))] pb-4">
         <div className="flex justify-center px-4 py-10">
-          {(profile?.firstName || profile?.name) && (
-            <p className="max-w-full truncate font-heading text-[56px] font-bold leading-none tracking-tight text-transparent [-webkit-text-stroke:1.5px_var(--color-border-default)] sm:text-[84px] md:text-[150px] dark:[-webkit-text-stroke-color:var(--color-footer-name-dark)]">
-              {profile.firstName || profile.name}
-            </p>
-          )}
+          <p className="max-w-full truncate font-heading text-[56px] font-bold leading-none tracking-tight text-transparent [-webkit-text-stroke:1.5px_var(--color-border-default)] sm:text-[84px] md:text-[150px] dark:[-webkit-text-stroke-color:var(--color-footer-name-dark)]">
+            {profile?.firstName || SITE_NAME.split(' ')[0]}
+          </p>
         </div>
         {profile && (
           <div className="flex flex-wrap justify-between gap-2 px-4 font-body text-body font-medium text-text-subtle dark:text-text-secondary">
