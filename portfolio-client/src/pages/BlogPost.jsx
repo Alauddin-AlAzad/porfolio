@@ -3,6 +3,7 @@ import { useBlog } from '../hooks/useBlogs'
 import { Markdown } from '../lib/markdown'
 import Container from '../components/layout/Container'
 import NotFound from './NotFound.jsx'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 function formatDate(dateStr) {
   const date = new Date(`${dateStr}T00:00:00`)
@@ -12,6 +13,11 @@ function formatDate(dateStr) {
 export default function BlogPost() {
   const { slug } = useParams()
   const { data: blog, isLoading, isError, refetch } = useBlog(slug)
+  usePageMeta({
+    title: blog?.title || (isLoading ? 'Note' : 'Page not found'),
+    description: blog?.subtitle,
+    noindex: !isLoading && !isError && !blog,
+  })
 
   if (isLoading) {
     return (
