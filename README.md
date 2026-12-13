@@ -1,9 +1,28 @@
-# Portfolio
+# Alauddin Al Azad | Portfolio
 
-A personal portfolio site with an admin panel.
+Personal portfolio of Alauddin Al Azad, Software Engineer, with its own admin panel and a 3D "fun side".
+
+**Live site:** [www.alauddinalazad.tech](https://www.alauddinalazad.tech/)
 
 - `portfolio-client/`: the website (Vite, React, Tailwind CSS).
 - `portofolio-server/`: the API (Node, Express, MongoDB).
+
+## Features
+
+- **Home page:** hero with "Available for Hire" and "Email Me" buttons, career mountain with clickable peaks (each opens a card with role, dates and place, and a video on the flip side), skills radar charts (Web Development, ML / AI), featured projects carousel, GitHub contribution grid, streams timeline and certifications.
+- **Projects and blogs:** a projects page, a blog list with tag filter, and blog posts written in Markdown.
+- **Fun side (`/interesting`):** a 3D low-poly park built with three.js. Click the billboard to fly up to a Projects / Skills / Experience menu, visit the résumé stand (keys R, E, C for résumé, education and certificates), switch day and night, and see the Bangladesh flag. three.js loads only after Enter.
+- **Dark mode and sound:** dark by default with a header toggle; optional background tune and click sounds made with the Web Audio API (no audio files).
+- **Contact:** "Let's Talk" opens a form that saves messages to the database.
+- **Admin panel (`/admin`):** sign in to edit the profile, socials, skills, career, projects, blogs, certifications and streams, upload images to Cloudinary, and read contact messages.
+- **Works without the API:** with no `VITE_API_URL`, the site runs on the placeholder data in `fakeData.json`.
+- **SEO:** page title, description, Open Graph and Twitter cards, and structured data in `index.html`.
+
+## Tech stack
+
+- **Website:** React 19, Vite 8, Tailwind CSS 4, react-router-dom 7, @tanstack/react-query, axios, framer-motion, three.js, sonner, clsx, tailwind-merge, oxlint.
+- **API:** Node.js, Express 5, MongoDB (native driver, Atlas), zod, jsonwebtoken, bcryptjs, helmet, cors, express-rate-limit, cookie-parser, dotenv.
+- **Hosting:** Vercel for the website and the API, MongoDB Atlas for the database, Cloudinary for images.
 
 ## Run it locally
 
@@ -25,6 +44,22 @@ npm run dev
 `fakeData.json` holds placeholder content. Replace it with your own details before you seed the live database.
 
 `node check-db.js` in `portofolio-server` checks the database connection.
+
+## Environment variables
+
+Copy `.env.example` to `.env` in each folder. Never commit `.env`.
+
+- **Website (`portfolio-client/.env`):** `VITE_API_URL` (leave empty to use `fakeData.json`).
+- **API, database:** `DB_USER`, `DB_PASS`, `DB_HOST`, or `MONGODB_URI` instead; `DNS_SERVERS` (optional).
+- **API, server:** `PORT`, `CLIENT_URLS`, `NODE_ENV`, `TRUST_PROXY` (optional), `COOKIE_SAMESITE` (optional).
+- **API, admin:** `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`.
+- **API, GitHub contributions (optional):** `GITHUB_USERNAME`, `GITHUB_TOKEN`.
+- **API, image uploads (optional):** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER`.
+
+## Scripts
+
+- **Website:** `npm run dev`, `npm run build`, `npm run preview`, `npm run lint`.
+- **API:** `npm run dev`, `npm start`, `npm run seed`.
 
 ## Deploy
 
