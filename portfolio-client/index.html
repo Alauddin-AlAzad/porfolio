@@ -22,8 +22,16 @@
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
+        document.documentElement.classList.add('js');
       })();
     </script>
+    <!-- Each built page carries its text in #root for crawlers without JavaScript; React replaces it. -->
+    <style>
+      html.js [data-prerender] {
+        display: none;
+      }
+    </style>
+    <!-- seo:start: scripts/prerender.mjs rewrites this block for every page at build time -->
     <title>Alauddin Al Azad | Software Engineer</title>
     <meta
       name="description"
@@ -67,14 +75,10 @@
         "sameAs": ["https://github.com/Alauddin-AlAzad"]
       }
     </script>
+    <!-- seo:end -->
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <h1>Alauddin Al Azad</h1>
-      <p>Software Engineer. This portfolio shows projects, skills, experience, certifications and notes.</p>
-      <p><a href="/projects">Projects</a> · <a href="/blogs">Notes</a> · <a href="https://github.com/Alauddin-AlAzad">GitHub</a></p>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

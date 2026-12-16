@@ -150,7 +150,7 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-0 bg-hero-banner opacity-75 dark:opacity-100" aria-hidden="true" />
           <img
             src={avatar}
-            alt="Desk avatar illustration"
+            alt={`Illustration of ${SITE_NAME} at a desk`}
             width="121"
             height="144"
             className="relative z-10 h-28 w-auto mask-[linear-gradient(to_bottom,black,transparent)] sm:h-36"

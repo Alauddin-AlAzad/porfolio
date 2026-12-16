@@ -22,6 +22,7 @@ export default function FunSide() {
         aria-hidden="true"
       />
       <div className="relative z-10 flex flex-col items-center">
+        <h1 className="sr-only">Fun side: a 3D version of this portfolio</h1>
         <button
           type="button"
           onClick={() => setEntered(true)}
