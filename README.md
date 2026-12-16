@@ -16,7 +16,7 @@ Personal portfolio of Alauddin Al Azad, Software Engineer, with its own admin pa
 - **Contact:** "Let's Talk" opens a form that saves messages to the database.
 - **Admin panel (`/admin`):** sign in to edit the profile, socials, skills, career, projects, blogs, certifications and streams, upload images to Cloudinary, and read contact messages.
 - **Works without the API:** with no `VITE_API_URL`, the site runs on the placeholder data in `fakeData.json`.
-- **SEO:** page title, description, Open Graph and Twitter cards, and structured data in `index.html`.
+- **SEO:** at build time `portfolio-client/scripts/prerender.mjs` writes one HTML file per page (home, projects, notes, each note, fun side) with its own title, description, canonical link, link previews and structured data, and the page's text for crawlers that don't run JavaScript. It also writes `sitemap.xml` (with every note) and `404.html`. Notes added in the admin panel join the sitemap at the next deploy.
 
 ## Tech stack
 

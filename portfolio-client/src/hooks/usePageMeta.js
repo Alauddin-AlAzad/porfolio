@@ -11,7 +11,7 @@ function setMeta(selector, attribute, value) {
 
 /**
  * Keeps the tab title, description, canonical link and link-preview tags in step with the page.
- * index.html carries the same tags for the home page, so crawlers that don't run JavaScript still get them.
+ * scripts/prerender.mjs writes the same tags into each page's HTML at build time, for crawlers that don't run JavaScript.
  */
 export function usePageMeta({ title, description, noindex = false } = {}) {
   const { pathname } = useLocation()
@@ -23,7 +23,17 @@ export function usePageMeta({ title, description, noindex = false } = {}) {
 
     document.title = fullTitle
     setMeta('meta[name="description"]', 'content', text)
-    setMeta('link[rel="canonical"]', 'href', url)
+    let canonical = document.head.querySelector('link[rel="canonical"]')
+    if (noindex) {
+      canonical?.remove()
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.setAttribute('rel', 'canonical')
+        document.head.appendChild(canonical)
+      }
+      canonical.setAttribute('href', url)
+    }
     setMeta('meta[property="og:title"]', 'content', fullTitle)
     setMeta('meta[property="og:description"]', 'content', text)
     setMeta('meta[property="og:url"]', 'content', url)
